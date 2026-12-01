@@ -8,7 +8,7 @@ const SectionHeroSecondInfo = ({ content = {} }: { content?: any | {} }) => {
                 <div className="background-image">
                     <Image
                         src={imgLandscapeConfig(content.image)}
-                        className="h-100 banner-image"
+                        className="h-100 banner-image banner-overlay"
                         alt={
                             content.title ||
                             'The Lembongan Traveller - Your Guide to Nusa Lembongan'

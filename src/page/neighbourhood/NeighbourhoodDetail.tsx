@@ -14,6 +14,7 @@ import {
 } from '@/component/general/Button'
 import { WrapImageHoverOverlay } from '@/component/general/WrapImage'
 import { IconGuest } from '@/page/propertyVariant/component/PropertyVariantIcons'
+import RenderHtml from '@/component/general/RenderHtml'
 
 const thingsTodo = [
     {
@@ -117,69 +118,61 @@ const properties = [
     },
 ]
 
-const NeighbourhoodDetail = () => {
+const exploreFurthers = [
+    {
+        id: 1,
+        image: ImgCard,
+        title: 'MUSHROOM & SANDY BAY',
+        description:
+            "Sheltered bay with calm waters, easy access to Dream Beach and Devil's Tear.",
+    },
+    {
+        id: 2,
+        image: ImgCard,
+        title: 'MUSHROOM & SANDY BAY',
+        description:
+            "Sheltered bay with calm waters, easy access to Dream Beach and Devil's Tear.",
+    },
+    {
+        id: 3,
+        image: ImgCard,
+        title: 'MUSHROOM & SANDY BAY',
+        description:
+            "Sheltered bay with calm waters, easy access to Dream Beach and Devil's Tear.",
+    },
+]
+
+const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
+    // console.log(detail)
     return (
         <>
             <SectionHeroSecondInfo
                 content={{
-                    title: 'JUNGUTBATU',
-                    image: ImgDefault,
+                    title: detail?.name,
+                    image: detail?.banner,
                 }}
             />
             <div className="section-space-small">
                 <div className="container">
                     <div className="row g-5">
                         <div className="col-md-6">
-                            <h1 className="font-tt-drugs fs-48 text-uppercase mb-4 color-555">
-                                the vibrant, bustling heart of Nusa Lembongan
-                            </h1>
-                            <p className="fs-20 fw-light">
-                                Jungutbatu is Nusa Lembongan’s lively,
-                                easy-going hub and a great base for families and
-                                first-time visitors. Boats arrive directly on
-                                the beach, while the village is compact and easy
-                                to explore on foot, with restaurants, cafés and
-                                shops close by. The main street is lined with
-                                restaurants and cafés, with beachfront spots
-                                offering a front-row seat to the island’s
-                                sunsets.
-                            </p>
-                            <p className="fs-20 fw-light">
-                                Four surf breaks make the area popular with
-                                surfers, while accommodation includes family-run
-                                guesthouses and private villas with ocean views.
-                                Spend an afternoon at the Pontoon by Lago,
-                                wander along the beach or simply enjoy having so
-                                much within easy reach.
-                            </p>
+                            <div className="font-tt-drugs color-555">
+                                <RenderHtml html={detail?.description} />
+                            </div>
 
                             <div className="mt-5">
-                                <p className="m-0 fs-20 color-555 border-bottom py-4">
-                                    <span className="fw-medium">
-                                        Distance from the harbour:
-                                    </span>{' '}
-                                    Right on it. Jungutbatu is the harbour
-                                    village
-                                </p>
-                                <p className="m-0 fs-20 color-555 border-bottom py-4">
-                                    <span className="fw-medium">
-                                        Getting around:
-                                    </span>{' '}
-                                    Jungutbatu is walkable, but take a scooter,
-                                    buggy or local driver to explore further.
-                                </p>
-                                <p className="m-0 fs-20 color-555 border-bottom py-4">
-                                    <span className="fw-medium">
-                                        Boat Operators:
-                                    </span>{' '}
-                                    D'Stars, Setia Fast Ferry, Arthamas, Glory,
-                                    D'Camel, Scoot, Sekarjaya
-                                </p>
-                                <p className="m-0 fs-20 color-555 border-bottom py-4">
-                                    <span className="fw-medium">Good for:</span>{' '}
-                                    Surfers, first-time visitors, sunrise views
-                                    of Gunung Agung
-                                </p>
+                                {detail?.customInformations?.[0]?.customInformations?.map(
+                                    (info, idx) => (
+                                        <div
+                                            className="m-0 fs-20 color-555 border-bottom py-4"
+                                            key={idx}>
+                                            <span className="fw-medium text-nowrap">
+                                                {info.name}:
+                                            </span>
+                                            <RenderHtml html={info.value} />
+                                        </div>
+                                    ),
+                                )}
                             </div>
                         </div>
                         <div className="col-md-6">
@@ -192,7 +185,7 @@ const NeighbourhoodDetail = () => {
                                     }}>
                                     <ValidImage
                                         alt=""
-                                        src={ImgDefault}
+                                        src={detail?.featuredImage}
                                         fill
                                         className="object-fit-cover"
                                     />
@@ -207,7 +200,7 @@ const NeighbourhoodDetail = () => {
                                     }}>
                                     <ValidImage
                                         alt=""
-                                        src={ImgDefault}
+                                        src={detail?.banner}
                                         fill
                                         className="object-fit-cover"
                                     />
@@ -222,7 +215,7 @@ const NeighbourhoodDetail = () => {
                 <div
                     style={{ height: '620px', width: 'auto' }}
                     className="position-relative">
-                    <ValidImage alt="map" src={ImgDefault} />
+                    <ValidImage alt="map" src={detail?.mapImage} fill />
                 </div>
             </div>
 
@@ -530,6 +523,51 @@ const NeighbourhoodDetail = () => {
                     <h1 className="text-uppercase text-center fs-48 font-tt-drugs color-555">
                         Explore further
                     </h1>
+
+                    <div className="row mt-70 g-5">
+                        {exploreFurthers?.map((vm, idx) => (
+                            <div
+                                key={vm.id}
+                                className="col-md-4"
+                                style={{
+                                    marginTop:
+                                        (idx + 1) % 2 != 0 ? '150px' : '',
+                                }}>
+                                <div
+                                    style={{
+                                        width: 'auto',
+                                        height: '588px',
+                                    }}
+                                    className="overflow-hidden position-relative">
+                                    <WrapImageHoverOverlay
+                                        className="h-100"
+                                        contentOverlay={
+                                            <div className="h-100 w-100 d-flex justify-content-center align-items-center">
+                                                <BtnBasic className="btn-outline-white rounded-pill">
+                                                    <div className="hstack align-items-center gap-1">
+                                                        Explore{' '}
+                                                        <CodeIconArrow />
+                                                    </div>
+                                                </BtnBasic>
+                                            </div>
+                                        }>
+                                        <ValidImage
+                                            src={imgReelConfig(vm.image || '')}
+                                            alt={vm?.title || 'Experience'}
+                                            fill
+                                            className="object-fit-cover"
+                                        />
+                                    </WrapImageHoverOverlay>
+                                </div>
+                                <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
+                                    {vm?.title}
+                                </p>
+                                <p className="m-0 fs-16 fw-light color-555">
+                                    {vm?.description}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </>
