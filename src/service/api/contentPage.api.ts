@@ -1,6 +1,7 @@
 import {
     _shapeMethodGet,
     _shapeMethodGetSearch,
+    _shapeMethodPost,
 } from '@/service/api/@config/configAPIPublic'
 import {
     SrvContentHomePage,
@@ -8,6 +9,7 @@ import {
     SrvFaq,
     SrvMenus,
     SrvPartners,
+    SrvTrackVisitor,
 } from '@/service/api/_crm.endPoint'
 
 // Start Global Feature
@@ -51,3 +53,12 @@ export const getFAQHomePage = (
 
 export const getFAQList = (formSearch = {}, tc: string = 'tcSrvFaq') =>
     _shapeMethodGetSearch(SrvFaq, formSearch, tc)
+
+export const trackVisitor = (
+    contentType: 'blog' | 'property',
+    contentId: number,
+) =>
+    _shapeMethodPost(SrvTrackVisitor, {
+        contentType: contentType,
+        contentId: contentId,
+    })
