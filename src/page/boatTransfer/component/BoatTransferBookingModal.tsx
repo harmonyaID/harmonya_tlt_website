@@ -25,6 +25,8 @@ import actionModal from '@/helper/base/actionModal.helper'
 import { useRouter } from 'next/navigation'
 import { THANK_YOU_BOAT } from '@/config/pagePath.config'
 import SelectOptionGeneral from '@/common/dataForm/SelectOptionGeneral'
+import { pushToDataLayer } from '@/helper/gtm.helper'
+import { GTM_BOAT_BOOKED } from '@/config/gtm.config'
 
 const ONE_WAY = 'one_way'
 const RETURN = 'return'
@@ -142,6 +144,13 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
             .then((res) => {
                 if (isSuccess(res)) {
                     actionModal(MDBoatTransferBooking, true)
+
+                    pushToDataLayer({
+                        event: GTM_BOAT_BOOKED + boat?.seo?.slug,
+                        boat: boat,
+                        formData: formRequest,
+                    })
+
                     router.push(THANK_YOU_BOAT)
                 }
             })
