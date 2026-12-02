@@ -8,8 +8,26 @@ import { WrapImageHoverOverlay } from '@/component/general/WrapImage'
 import IconArrowLeft from '@/component/icon/IconArrowLeft'
 import IconArrowRight from '@/component/icon/IconArrowRight'
 import ValidImage from '@/component/general/ValidImage'
+import * as vm from 'node:vm'
 
-const SliderBannerWithTopNav = ({ list = [] }: { list?: any[] }) => {
+const SliderBannerWithTopNav = ({
+    list = [],
+    content,
+    breakpoints = {
+        576: { slidesPerView: 2, spaceBetween: 20, loop: true },
+        992: { slidesPerView: 3, spaceBetween: 24, loop: true },
+        1200: {
+            slidesPerView: 2.5,
+            spaceBetween: 24,
+            loopAdditionalSlides: 100,
+            loop: true,
+        },
+    },
+}: {
+    list?: any[]
+    content?: (vm) => React.ReactNode
+    breakpoints?: any
+}) => {
     const swiperRef = useRef<SwiperType | null>(null)
 
     useEffect(() => {
@@ -20,6 +38,22 @@ const SliderBannerWithTopNav = ({ list = [] }: { list?: any[] }) => {
             swiper.update()
         }
     }, [list])
+
+    const renderContent = (vm: any) => {
+        return content ? (
+            content(vm)
+        ) : (
+            <WrapImageHoverOverlay className="banner">
+                <ValidImage
+                    src={imgReelConfig(vm.photo || '')}
+                    alt={vm?.nickname || 'Experience'}
+                    fill
+                    className="object-fit-cover"
+                    priority
+                />
+            </WrapImageHoverOverlay>
+        )
+    }
 
     return (
         <div className="w-100 pb-5">
@@ -48,47 +82,14 @@ const SliderBannerWithTopNav = ({ list = [] }: { list?: any[] }) => {
                     loop: true,
                 }}
                 passUseRef={swiperRef}
-                breakpoints={{
-                    576: { slidesPerView: 2, spaceBetween: 20, loop: true },
-                    992: { slidesPerView: 3, spaceBetween: 24, loop: true },
-                    1200: {
-                        slidesPerView: 2.5,
-                        spaceBetween: 24,
-                        loopAdditionalSlides: 100,
-                        loop: true,
-                    },
-                }}
+                breakpoints={breakpoints}
                 contentElement={(dataElement: any) => {
                     // const dataTags = dataElement.tags || tags || []
 
                     return (
                         <>
                             <div className="w-100 property-card-slider wp-hover-image">
-                                <WrapImageHoverOverlay
-                                    className="banner"
-                                    // contentOverlay={
-                                    //     <div className="h-100 w-100 d-flex justify-content-center align-items-center">
-                                    //         <BtnBasic className="btn-outline-white rounded-pill">
-                                    //             <div className="hstack align-items-center gap-1">
-                                    //                 Explore <CodeIconArrow />
-                                    //             </div>
-                                    //         </BtnBasic>
-                                    //     </div>
-                                    // }
-                                >
-                                    <ValidImage
-                                        src={imgReelConfig(
-                                            dataElement.photo || '',
-                                        )}
-                                        alt={
-                                            dataElement?.nickname ||
-                                            'Experience'
-                                        }
-                                        fill
-                                        className="object-fit-cover"
-                                        priority
-                                    />
-                                </WrapImageHoverOverlay>
+                                {renderContent(dataElement)}
                             </div>
                         </>
                     )

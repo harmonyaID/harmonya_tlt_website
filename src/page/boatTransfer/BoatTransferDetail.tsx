@@ -25,6 +25,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { getBoatList } from '@/service/api/boatTransfer.api'
 import { isSuccess } from '@/helper/base/condition.helper'
 import ValidImage from '@/component/general/ValidImage'
+import { pushToDataLayer } from '@/helper/gtm.helper'
+import { GTM_BOAT_BEGIN_BOOKING, GTM_BOAT_VIEW } from '@/config/gtm.config'
 
 const BoatTransferDetail = ({ detail }: { detail: any }) => {
     const [otherBoats, setOtherBoats] = useState([])
@@ -50,8 +52,21 @@ const BoatTransferDetail = ({ detail }: { detail: any }) => {
         })
     }
 
+    const _handleBook = () => {
+        actionModal(MDBoatTransferBooking)
+        pushToDataLayer({
+            event: GTM_BOAT_BEGIN_BOOKING + detail?.seo?.slug,
+            boat: detail,
+        })
+    }
+
     useEffect(() => {
         _handleGetOtherBoats()
+
+        pushToDataLayer({
+            event: GTM_BOAT_VIEW + detail?.seo?.slug,
+            boat: detail,
+        })
     }, [])
 
     return (
@@ -97,9 +112,7 @@ const BoatTransferDetail = ({ detail }: { detail: any }) => {
                                 MORE DETAILS
                             </BtnLinkPrimary>
                             <BtnPrimary
-                                handle={() =>
-                                    actionModal(MDBoatTransferBooking)
-                                }
+                                handle={_handleBook}
                                 className="rounded-pill text-white fs-14 w-100 text-nowrap px-5">
                                 BOOK NOW
                             </BtnPrimary>

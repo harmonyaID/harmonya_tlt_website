@@ -17,6 +17,7 @@ import ShareBlog from '@/component/general/ShareBlog'
 import { useState, useEffect } from 'react'
 import ValidImage from '@/component/general/ValidImage'
 import Link from 'next/link'
+import { trackVisitor } from '@/service/api/contentPage.api'
 
 const SectionContent = ({
     children,
@@ -41,6 +42,8 @@ const SectionBlogDetail = ({ detail = {} }: { detail?: any }) => {
 
     useEffect(() => {
         setUrl(window.location.href)
+
+        trackVisitor('blog', detail?.id)
     }, [detail?.title])
 
     return (

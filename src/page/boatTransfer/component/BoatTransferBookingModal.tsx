@@ -25,6 +25,8 @@ import actionModal from '@/helper/base/actionModal.helper'
 import { useRouter } from 'next/navigation'
 import { THANK_YOU_BOAT } from '@/config/pagePath.config'
 import SelectOptionGeneral from '@/common/dataForm/SelectOptionGeneral'
+import { pushToDataLayer } from '@/helper/gtm.helper'
+import { GTM_BOAT_BOOKED } from '@/config/gtm.config'
 
 const ONE_WAY = 'one_way'
 const RETURN = 'return'
@@ -142,6 +144,13 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
             .then((res) => {
                 if (isSuccess(res)) {
                     actionModal(MDBoatTransferBooking, true)
+
+                    pushToDataLayer({
+                        event: GTM_BOAT_BOOKED + boat?.seo?.slug,
+                        boat: boat,
+                        formData: formRequest,
+                    })
+
                     router.push(THANK_YOU_BOAT)
                 }
             })
@@ -700,27 +709,30 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                         />
                                                                                     </div>
                                                                                 ) : null}
-                                                                                <div className="col-6">
-                                                                                    <FormTimePicker
-                                                                                        placeholder="12:33"
-                                                                                        name="departurePickupArrivalTime"
-                                                                                        value={
-                                                                                            formRequest.departurePickupArrivalTime
-                                                                                        }
-                                                                                        actions={{
-                                                                                            onChange:
-                                                                                                (
-                                                                                                    name,
-                                                                                                    value,
-                                                                                                ) => {
-                                                                                                    nestedForm._handleChange(
+                                                                                {formRequest.departurePickupPoint !=
+                                                                                    NOT_APPLICABLE && (
+                                                                                    <div className="col-6">
+                                                                                        <FormTimePicker
+                                                                                            placeholder="12:33"
+                                                                                            name="departurePickupArrivalTime"
+                                                                                            value={
+                                                                                                formRequest.departurePickupArrivalTime
+                                                                                            }
+                                                                                            actions={{
+                                                                                                onChange:
+                                                                                                    (
                                                                                                         name,
                                                                                                         value,
-                                                                                                    )
-                                                                                                },
-                                                                                        }}
-                                                                                    />
-                                                                                </div>
+                                                                                                    ) => {
+                                                                                                        nestedForm._handleChange(
+                                                                                                            name,
+                                                                                                            value,
+                                                                                                        )
+                                                                                                    },
+                                                                                            }}
+                                                                                        />
+                                                                                    </div>
+                                                                                )}
                                                                             </div>
                                                                         </div>
                                                                         <div>
@@ -770,27 +782,30 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                         />
                                                                                     </div>
                                                                                 ) : null}
-                                                                                <div className="col-6">
-                                                                                    <FormTimePicker
-                                                                                        placeholder="12:33"
-                                                                                        name="departureDropOffArrivalTime"
-                                                                                        value={
-                                                                                            formRequest.departureDropOffArrivalTime
-                                                                                        }
-                                                                                        actions={{
-                                                                                            onChange:
-                                                                                                (
-                                                                                                    name,
-                                                                                                    value,
-                                                                                                ) => {
-                                                                                                    nestedForm._handleChange(
+                                                                                {formRequest.departureDropOffPoint !=
+                                                                                    NOT_APPLICABLE && (
+                                                                                    <div className="col-6">
+                                                                                        <FormTimePicker
+                                                                                            placeholder="12:33"
+                                                                                            name="departureDropOffArrivalTime"
+                                                                                            value={
+                                                                                                formRequest.departureDropOffArrivalTime
+                                                                                            }
+                                                                                            actions={{
+                                                                                                onChange:
+                                                                                                    (
                                                                                                         name,
                                                                                                         value,
-                                                                                                    )
-                                                                                                },
-                                                                                        }}
-                                                                                    />
-                                                                                </div>
+                                                                                                    ) => {
+                                                                                                        nestedForm._handleChange(
+                                                                                                            name,
+                                                                                                            value,
+                                                                                                        )
+                                                                                                    },
+                                                                                            }}
+                                                                                        />
+                                                                                    </div>
+                                                                                )}
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -846,27 +861,30 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                             />
                                                                                         </div>
                                                                                     ) : null}
-                                                                                    <div className="col-6">
-                                                                                        <FormTimePicker
-                                                                                            placeholder="12:33"
-                                                                                            value={
-                                                                                                formRequest.returnPickupCheckoutTime
-                                                                                            }
-                                                                                            name="returnPickupCheckoutTime"
-                                                                                            actions={{
-                                                                                                onChange:
-                                                                                                    (
-                                                                                                        name,
-                                                                                                        value,
-                                                                                                    ) => {
-                                                                                                        nestedForm._handleChange(
+                                                                                    {formRequest.returnPickupPoint !=
+                                                                                        NOT_APPLICABLE && (
+                                                                                        <div className="col-6">
+                                                                                            <FormTimePicker
+                                                                                                placeholder="12:33"
+                                                                                                value={
+                                                                                                    formRequest.returnPickupCheckoutTime
+                                                                                                }
+                                                                                                name="returnPickupCheckoutTime"
+                                                                                                actions={{
+                                                                                                    onChange:
+                                                                                                        (
                                                                                                             name,
                                                                                                             value,
-                                                                                                        )
-                                                                                                    },
-                                                                                            }}
-                                                                                        />
-                                                                                    </div>
+                                                                                                        ) => {
+                                                                                                            nestedForm._handleChange(
+                                                                                                                name,
+                                                                                                                value,
+                                                                                                            )
+                                                                                                        },
+                                                                                                }}
+                                                                                            />
+                                                                                        </div>
+                                                                                    )}
                                                                                 </div>
                                                                             </div>
                                                                             <div>

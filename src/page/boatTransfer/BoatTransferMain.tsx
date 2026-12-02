@@ -17,6 +17,8 @@ import Pagination from '@/component/general/Pagination'
 import LoadingCardListData from '@/component/loading/LoadingCardListData'
 import { imgReelConfig } from '@/config/urlImage.config'
 import ValidImage from '@/component/general/ValidImage'
+import { pushToDataLayer } from '@/helper/gtm.helper'
+import { GTM_BOAT_BEGIN_BOOKING } from '@/config/gtm.config'
 
 const BoatTransferMain = ({
     SECTION2,
@@ -53,9 +55,15 @@ const BoatTransferMain = ({
         urlAPI: getBoatList,
     })
 
-    const _handleBook = (boatId: number) => {
-        setSelectedId(boatId)
+    const _handleBook = (boat: any) => {
+        setSelectedId(boat?.id)
+
         actionModal(MDBoatTransferBooking)
+
+        pushToDataLayer({
+            event: GTM_BOAT_BEGIN_BOOKING + boat?.seo?.slug,
+            boat: boat,
+        })
     }
 
     return (
@@ -95,7 +103,7 @@ const BoatTransferMain = ({
                                         key={boat.id}>
                                         <BoatTransferCard
                                             boat={boat}
-                                            onBook={() => _handleBook(boat.id)}
+                                            onBook={() => _handleBook(boat)}
                                         />
                                     </div>
                                 ))}
@@ -140,7 +148,7 @@ const BoatTransferMain = ({
                                         key={boat.id}>
                                         <BoatTransferCard
                                             boat={boat}
-                                            onBook={() => _handleBook(boat.id)}
+                                            onBook={() => _handleBook(boat)}
                                         />
                                     </div>
                                 ))}
