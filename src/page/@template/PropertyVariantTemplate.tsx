@@ -7,14 +7,9 @@ import SectionPropertyHighlight from '@/page/property/SectionPropertyHighlight'
 import SectionPropertyOffer from '@/page/property/SectionPropertyOffer'
 import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterStatic.layout'
 import FooterLayout from '@/component/layout/Footer.layout'
-import PropertyVariantMain from '@/page/propertyVariant/PropertyVariantMain'
+import PropertyVariantResult from '@/page/propertyVariant/PropertyVariantResult'
 
-const PropertyVariantTemplate = async ({
-    content,
-    query = {},
-}: PropsSectionContent & {
-    query?: { [key: string]: string | string[] | undefined }
-}) => {
+const PropertyVariantTemplate = async ({ content }: PropsSectionContent) => {
     const { SECTION1 = {}, SECTION2 = {} } = content?.content || {}
 
     console.log('content: ', content)
@@ -28,8 +23,8 @@ const PropertyVariantTemplate = async ({
             <NavbarLayout isBgTransparent />
             <SectionPropertyHero content={SECTION1} />
             {/*<SectionListProperty />*/}
-            {/* key: search baru -> list di-reset ke halaman 1 */}
-            <PropertyVariantMain key={JSON.stringify(query)} query={query} />
+            {/* filter search dari state hero (bukan query URL) */}
+            <PropertyVariantResult />
             <SectionPropertyHighlight />
             <SectionPropertyOffer list={offers} />
             <FooterNewsLatterStaticLayout />

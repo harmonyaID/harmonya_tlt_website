@@ -1,17 +1,41 @@
 'use client'
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { formatDateOnly } from '@/helper/formatDate.helper'
 import { PROPERTY_RESULT_PATH } from '@/config/pagePath.config'
+import usePropertySearchState, {
+    setPropertySearchState,
+} from '@/hook/usePropertySearchState.hook'
 
 const usePropertyHeroSearch = () => {
     const router = useRouter()
+    const pathname = usePathname()
+    const isResultPage = pathname === PROPERTY_RESULT_PATH
+
+    const { state: searchState } = usePropertySearchState()
+
     const [formSearch, setFormSearch] = useState({
         fromDate: '',
         toDate: '',
-        guest: '',
-        typeId: '',
+        guest: '' as string | number,
+        typeId: '' as string | number,
     })
+
+    // searchedAt dari state yang sudah diisikan ke form. Dipakai juga sebagai
+    // `key` datepicker -> remount agar vanillajs-datepicker membaca tanggal awal
+    const [prefillKey, setPrefillKey] = useState(0)
+
+    // halaman /property-result: isi otomatis form hero dari search terakhir
+    // (penyesuaian state saat render, bukan di useEffect)
+    if (isResultPage && searchState && searchState.searchedAt !== prefillKey) {
+        setPrefillKey(searchState.searchedAt)
+        setFormSearch({
+            fromDate: searchState.fromDate || '',
+            toDate: searchState.toDate || '',
+            guest: searchState.guest || '',
+            typeId: searchState.typeId || '',
+        })
+    }
 
     const _handleChange = (name: any, value: any) => {
         setFormSearch((prevState) => {
@@ -21,25 +45,26 @@ const usePropertyHeroSearch = () => {
         })
     }
 
-    // klik SEARCH -> /property-result?checkIn=..&checkOut=..&guests=..&typeId=..
+    // klik SEARCH / BOOK STAY -> filter dikirim lewat state, bukan query URL
     const _handleSearch = () => {
-        const query = new URLSearchParams()
-        const checkIn = formatDateOnly(formSearch.fromDate)
-        const checkOut = formatDateOnly(formSearch.toDate)
         const guests = parseInt(String(formSearch.guest), 10)
 
-        if (checkIn) query.set('checkIn', checkIn)
-        if (checkOut) query.set('checkOut', checkOut)
-        if (guests > 0) query.set('guests', String(guests))
-        if (formSearch.typeId) query.set('typeId', String(formSearch.typeId))
+        setPropertySearchState({
+            ...formSearch,
+            checkIn: formatDateOnly(formSearch.fromDate),
+            checkOut: formatDateOnly(formSearch.toDate),
+            guests: guests > 0 ? guests : 0,
+            searchedAt: Date.now(),
+        })
 
-        const qs = query.toString()
-        router.push(PROPERTY_RESULT_PATH + (qs ? `?${qs}` : ''))
+        // sudah di /property-result -> list ikut ter-update dari state
+        if (!isResultPage) router.push(PROPERTY_RESULT_PATH)
     }
 
     return {
         formSearch,
         setFormSearch,
+        prefillKey,
         _handleChange,
         _handleSearch,
     }
