@@ -1,0 +1,121 @@
+// =====================================================================
+// PROPERTY LIST - COMPARE
+// - .property-compare-toggle : tombol "COMPARE" di baris filter
+// - .property-compare-check  : checkbox di card property (mode compare)
+// - .property-compare-bar    : bar melayang berisi jumlah pilihan + tombol compare
+// - .property-compare-modal  : modal hasil compare
+// =====================================================================
+
+// ---------- Toggle ----------
+.property-compare-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $grey-400;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+
+    &:hover,
+    &.active {
+        color: $primary;
+    }
+}
+
+// ---------- Checkbox (dipakai di toggle & card) ----------
+.property-compare-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid $grey-400;
+    border-radius: 4px;
+    background: #fff;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &.checked {
+        border-color: $primary;
+        background: $primary;
+    }
+
+    &.disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+
+    &.small {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+// ---------- Floating bar ----------
+.property-compare-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 1000;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 10px 10px 24px;
+    border-radius: 50rem;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+
+    @media (max-width: 575.98px) {
+        bottom: 16px;
+        gap: 10px;
+        padding-left: 16px;
+    }
+}
+
+// ---------- Modal ----------
+.property-compare-modal {
+    .property-compare-col + .property-compare-col {
+        @media (min-width: 768px) {
+            border-left: 1px solid $green-100;
+        }
+
+        @media (max-width: 767.98px) {
+            border-top: 1px solid $green-100;
+        }
+    }
+
+    .property-compare-image {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+    }
+
+    .property-compare-remove {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.85);
+        color: $grey-400;
+
+        &:hover {
+            background: #fff;
+            color: $primary;
+        }
+    }
+}
