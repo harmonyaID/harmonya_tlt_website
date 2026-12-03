@@ -55,6 +55,29 @@
     }
 }
 
+// ---------- Checkbox di card (di luar <Link>) ----------
+// posisi sejajar judul: tinggi gambar card (440px) + gap-3 (1rem) + offset
+.property-compare-card-check {
+    position: absolute;
+    top: calc(440px + 1rem + 12px);
+    right: calc(var(--bs-gutter-x) * 0.5);
+    z-index: 2;
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    &:disabled {
+        cursor: not-allowed;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $primary;
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+}
+
 // ---------- Floating bar ----------
 .property-compare-bar {
     position: fixed;

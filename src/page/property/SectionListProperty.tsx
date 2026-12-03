@@ -186,7 +186,7 @@ const SectionListProperty = () => {
 
                                     return (
                                         <div
-                                            className="col-lg-4 col-md-6"
+                                            className="col-lg-4 col-md-6 position-relative"
                                             key={index}>
                                             <Link
                                                 className="w-100 vstack gap-3 text-grey-200 position-relative wp-hover-image overflow-hidden property-card-slider"
@@ -217,88 +217,24 @@ const SectionListProperty = () => {
                                                     />
                                                 </WrapImageHoverOverlay>
 
+                                                <div
+                                                    className={
+                                                        isCompareMode
+                                                            ? 'pe-5'
+                                                            : ''
+                                                    }>
+                                                    <p className="fs-20 text-primary mb-0">
+                                                        {dataElement?.type
+                                                            ?.name || ''}
+                                                    </p>
+
+                                                    <p className="fs-24 mb-1 wp-font-tt-drugs desc-two-line">
+                                                        {dataElement.nickname ||
+                                                            ''}
+                                                    </p>
+                                                </div>
+
                                                 <div className="">
-                                                    <div className="hstack align-items-start gap-3">
-                                                        <div
-                                                            className="flex-grow-1"
-                                                            style={{
-                                                                minWidth: 0,
-                                                            }}>
-                                                            <p className="fs-20 text-primary mb-0">
-                                                                {dataElement
-                                                                    ?.type
-                                                                    ?.name ||
-                                                                    ''}
-                                                            </p>
-
-                                                            <p className="fs-24 mb-1 wp-font-tt-drugs desc-two-line">
-                                                                {dataElement.nickname ||
-                                                                    ''}
-                                                            </p>
-                                                        </div>
-
-                                                        {isCompareMode ? (
-                                                            <span
-                                                                role="checkbox"
-                                                                aria-checked={
-                                                                    isSelected
-                                                                }
-                                                                aria-disabled={
-                                                                    isCompareDisabled
-                                                                }
-                                                                aria-label={`Compare ${dataElement.nickname || 'property'}`}
-                                                                title={
-                                                                    !guestyId
-                                                                        ? 'This property is not available for compare'
-                                                                        : isCompareDisabled
-                                                                          ? `Maximum ${MAX_PROPERTY_COMPARE} properties to compare`
-                                                                          : undefined
-                                                                }
-                                                                tabIndex={0}
-                                                                className="mt-3"
-                                                                onClick={(
-                                                                    e,
-                                                                ) => {
-                                                                    // jangan ikut navigasi Link
-                                                                    e.preventDefault()
-                                                                    e.stopPropagation()
-                                                                    if (
-                                                                        !isCompareDisabled
-                                                                    )
-                                                                        _toggleSelect(
-                                                                            guestyId,
-                                                                        )
-                                                                }}
-                                                                onKeyDown={(
-                                                                    e,
-                                                                ) => {
-                                                                    if (
-                                                                        e.key !==
-                                                                            ' ' &&
-                                                                        e.key !==
-                                                                            'Enter'
-                                                                    )
-                                                                        return
-                                                                    e.preventDefault()
-                                                                    e.stopPropagation()
-                                                                    if (
-                                                                        !isCompareDisabled
-                                                                    )
-                                                                        _toggleSelect(
-                                                                            guestyId,
-                                                                        )
-                                                                }}>
-                                                                <CompareCheck
-                                                                    checked={
-                                                                        isSelected
-                                                                    }
-                                                                    disabled={
-                                                                        isCompareDisabled
-                                                                    }
-                                                                />
-                                                            </span>
-                                                        ) : null}
-                                                    </div>
                                                     <p className="fs-13 wp-font-tt-drugs mb-3">
                                                         {dataElement.description ||
                                                             ''}
@@ -382,6 +318,34 @@ const SectionListProperty = () => {
                                                     </div>
                                                 </div>
                                             </Link>
+
+                                            {/* Checkbox compare di luar Link agar klik tidak memicu navigasi ke detail */}
+                                            {isCompareMode ? (
+                                                <button
+                                                    type="button"
+                                                    role="checkbox"
+                                                    aria-checked={isSelected}
+                                                    aria-label={`Compare ${dataElement.nickname || 'property'}`}
+                                                    title={
+                                                        !guestyId
+                                                            ? 'This property is not available for compare'
+                                                            : isCompareDisabled
+                                                              ? `Maximum ${MAX_PROPERTY_COMPARE} properties to compare`
+                                                              : undefined
+                                                    }
+                                                    disabled={isCompareDisabled}
+                                                    className="property-compare-card-check"
+                                                    onClick={() =>
+                                                        _toggleSelect(guestyId)
+                                                    }>
+                                                    <CompareCheck
+                                                        checked={isSelected}
+                                                        disabled={
+                                                            isCompareDisabled
+                                                        }
+                                                    />
+                                                </button>
+                                            ) : null}
                                         </div>
                                     )
                                 })}
