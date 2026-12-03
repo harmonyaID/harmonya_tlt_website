@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { imgReelConfig } from '@/config/urlImage.config'
 import PropertyVilla01 from '@/asset/image/villa/property-villa-01.png'
 import { WrapImageHoverOverlay } from '@/component/general/WrapImage'
-import { BtnBasic, CodeIconArrow } from '@/component/general/Button'
+import { BtnBasic, BtnPrimary, CodeIconArrow } from '@/component/general/Button'
 import IconPropertyBad from '@/component/icon/IconPropertyBad'
 import IconPropertyGuest from '@/component/icon/IconPropertyGuest'
 import IconPropertyEat from '@/component/icon/IconPropertyEat'
@@ -32,6 +32,32 @@ import { countTotalBeds } from '@/helper/count.helper'
 import PropertyFormSelectTreeType from '@/page/property/component/PropertyFormSelectTreeType'
 import PropertyFormSelectAmenities from '@/page/property/component/PropertyFormSelectAmenities'
 import ValidImage from '@/component/general/ValidImage'
+import { Check } from 'feather-icons-react'
+import usePropertyCompare, {
+    MAX_PROPERTY_COMPARE,
+} from '@/page/property/hook/usePropertyCompare'
+import PropertyCompareModal from '@/page/property/component/PropertyCompareModal'
+import joinClassNameHelper from '@/helper/joinClassName.helper'
+
+const CompareCheck = ({
+    checked = false,
+    disabled = false,
+    small = false,
+}: {
+    checked?: boolean
+    disabled?: boolean
+    small?: boolean
+}) => (
+    <span
+        className={joinClassNameHelper(
+            'property-compare-check',
+            checked ? 'checked' : '',
+            disabled ? 'disabled' : '',
+            small ? 'small' : '',
+        )}>
+        {checked ? <Check size={small ? 12 : 16} /> : null}
+    </span>
+)
 
 const SectionListProperty = () => {
     const pathname = usePathname() || '/'
@@ -44,6 +70,25 @@ const SectionListProperty = () => {
         search,
         _handleChange,
     } = usePropertyList()
+
+    const {
+        isCompareMode,
+        selectedIds,
+        isMaxSelected,
+        compareList,
+        isLoadingCompare,
+        _toggleCompareMode,
+        _isSelected,
+        _toggleSelect,
+        _clearSelected,
+        _handleCompare,
+        _removeFromCompare,
+    } = usePropertyCompare()
+
+    const _getDetailUrl = (property: any) => {
+        const slug = property?.seo?.slug
+        return slug ? pathname + '/' + slugify(slug) : '#'
+    }
 
     return (
         <>
@@ -93,6 +138,20 @@ const SectionListProperty = () => {
                                 </WrapFormContext>
                             </div>
                         </div>
+
+                        <div className="col-lg-auto">
+                            <button
+                                type="button"
+                                className={joinClassNameHelper(
+                                    'property-compare-toggle',
+                                    isCompareMode ? 'active' : '',
+                                )}
+                                aria-pressed={isCompareMode}
+                                onClick={_toggleCompareMode}>
+                                COMPARE
+                                <CompareCheck checked={isCompareMode} small />
+                            </button>
+                        </div>
                     </div>
 
                     {isLoading ? (
@@ -107,6 +166,13 @@ const SectionListProperty = () => {
                                     const listDetail = slug
                                         ? pathname + '/' + slugify(slug)
                                         : '#'
+
+                                    const guestyId = vm?.guestyId || ''
+                                    const isSelected = _isSelected(guestyId)
+                                    // tanpa guestyId tidak bisa di-compare
+                                    const isCompareDisabled =
+                                        !guestyId ||
+                                        (isMaxSelected && !isSelected)
 
                                     const fineAmenities = (
                                         passName: string,
@@ -152,15 +218,87 @@ const SectionListProperty = () => {
                                                 </WrapImageHoverOverlay>
 
                                                 <div className="">
-                                                    <p className="fs-20 text-primary mb-0">
-                                                        {dataElement?.type
-                                                            ?.name || ''}
-                                                    </p>
+                                                    <div className="hstack align-items-start gap-3">
+                                                        <div
+                                                            className="flex-grow-1"
+                                                            style={{
+                                                                minWidth: 0,
+                                                            }}>
+                                                            <p className="fs-20 text-primary mb-0">
+                                                                {dataElement
+                                                                    ?.type
+                                                                    ?.name ||
+                                                                    ''}
+                                                            </p>
 
-                                                    <p className="fs-24 mb-1 wp-font-tt-drugs desc-two-line">
-                                                        {dataElement.nickname ||
-                                                            ''}
-                                                    </p>
+                                                            <p className="fs-24 mb-1 wp-font-tt-drugs desc-two-line">
+                                                                {dataElement.nickname ||
+                                                                    ''}
+                                                            </p>
+                                                        </div>
+
+                                                        {isCompareMode ? (
+                                                            <span
+                                                                role="checkbox"
+                                                                aria-checked={
+                                                                    isSelected
+                                                                }
+                                                                aria-disabled={
+                                                                    isCompareDisabled
+                                                                }
+                                                                aria-label={`Compare ${dataElement.nickname || 'property'}`}
+                                                                title={
+                                                                    !guestyId
+                                                                        ? 'This property is not available for compare'
+                                                                        : isCompareDisabled
+                                                                          ? `Maximum ${MAX_PROPERTY_COMPARE} properties to compare`
+                                                                          : undefined
+                                                                }
+                                                                tabIndex={0}
+                                                                className="mt-3"
+                                                                onClick={(
+                                                                    e,
+                                                                ) => {
+                                                                    // jangan ikut navigasi Link
+                                                                    e.preventDefault()
+                                                                    e.stopPropagation()
+                                                                    if (
+                                                                        !isCompareDisabled
+                                                                    )
+                                                                        _toggleSelect(
+                                                                            guestyId,
+                                                                        )
+                                                                }}
+                                                                onKeyDown={(
+                                                                    e,
+                                                                ) => {
+                                                                    if (
+                                                                        e.key !==
+                                                                            ' ' &&
+                                                                        e.key !==
+                                                                            'Enter'
+                                                                    )
+                                                                        return
+                                                                    e.preventDefault()
+                                                                    e.stopPropagation()
+                                                                    if (
+                                                                        !isCompareDisabled
+                                                                    )
+                                                                        _toggleSelect(
+                                                                            guestyId,
+                                                                        )
+                                                                }}>
+                                                                <CompareCheck
+                                                                    checked={
+                                                                        isSelected
+                                                                    }
+                                                                    disabled={
+                                                                        isCompareDisabled
+                                                                    }
+                                                                />
+                                                            </span>
+                                                        ) : null}
+                                                    </div>
                                                     <p className="fs-13 wp-font-tt-drugs mb-3">
                                                         {dataElement.description ||
                                                             ''}
@@ -264,6 +402,35 @@ const SectionListProperty = () => {
                     )}
                 </div>
             </section>
+
+            {isCompareMode ? (
+                <div className="property-compare-bar font-tt-drugs">
+                    <p className="mb-0 fs-14 text-grey-400">
+                        {selectedIds.length}/{MAX_PROPERTY_COMPARE} selected
+                    </p>
+                    {selectedIds.length ? (
+                        <button
+                            type="button"
+                            className="btn btn-link p-0 fs-14 text-grey-400"
+                            onClick={_clearSelected}>
+                            Clear
+                        </button>
+                    ) : null}
+                    <BtnPrimary
+                        className="rounded-pill px-4 text-uppercase fs-14"
+                        isDisabled={selectedIds.length < 2}
+                        handle={_handleCompare}>
+                        Compare
+                    </BtnPrimary>
+                </div>
+            ) : null}
+
+            <PropertyCompareModal
+                list={compareList}
+                isLoading={isLoadingCompare}
+                onRemove={_removeFromCompare}
+                getDetailUrl={_getDetailUrl}
+            />
         </>
     )
 }
