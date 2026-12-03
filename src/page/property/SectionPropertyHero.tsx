@@ -11,7 +11,8 @@ import PropertyFormSelectTreeOption from '@/page/property/component/PropertyForm
 import ValidImage from '@/component/general/ValidImage'
 
 const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
-    const { formSearch, _handleChange, _handleSearch } = usePropertyHeroSearch()
+    const { formSearch, prefillKey, _handleChange, _handleSearch } =
+        usePropertyHeroSearch()
 
     return (
         <>
@@ -68,6 +69,13 @@ const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
                                                     {/*/>*/}
 
                                                     <FormRangeDatepicker
+                                                        // remount saat form diisi otomatis dari state search
+                                                        key={prefillKey}
+                                                        value={{
+                                                            fromDate:
+                                                                formSearch.fromDate,
+                                                            toDate: formSearch.toDate,
+                                                        }}
                                                         className="form-property"
                                                         id="inputDates"
                                                         config={{
