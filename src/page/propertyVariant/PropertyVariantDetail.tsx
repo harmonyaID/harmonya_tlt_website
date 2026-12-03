@@ -22,6 +22,8 @@ import {
     SOURCE_TYPE_BOOKEASY_ID,
     SOURCE_TYPE_GUESTY_ID,
 } from '@/config/property.config'
+import { useEffect } from 'react'
+import { trackVisitor } from '@/service/api/contentPage.api'
 
 const TitleSection = ({ title }: { title: string }) => (
     <>
@@ -89,6 +91,10 @@ const PropertyVariantDetail = ({
             <PropertyVariantBooking propertyVariant={detail} />
         ),
     }
+
+    useEffect(() => {
+        trackVisitor('property', detail?.id)
+    }, [])
 
     return (
         <>
