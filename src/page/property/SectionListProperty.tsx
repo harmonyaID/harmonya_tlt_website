@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { imgReelConfig } from '@/config/urlImage.config'
 import PropertyVilla01 from '@/asset/image/villa/property-villa-01.png'
 import { WrapImageHoverOverlay } from '@/component/general/WrapImage'
-import { BtnBasic, CodeIconArrow } from '@/component/general/Button'
+import { BtnBasic, BtnPrimary, CodeIconArrow } from '@/component/general/Button'
 import IconPropertyBad from '@/component/icon/IconPropertyBad'
 import IconPropertyGuest from '@/component/icon/IconPropertyGuest'
 import IconPropertyEat from '@/component/icon/IconPropertyEat'
@@ -32,6 +32,32 @@ import { countTotalBeds } from '@/helper/count.helper'
 import PropertyFormSelectTreeType from '@/page/property/component/PropertyFormSelectTreeType'
 import PropertyFormSelectAmenities from '@/page/property/component/PropertyFormSelectAmenities'
 import ValidImage from '@/component/general/ValidImage'
+import { Check } from 'feather-icons-react'
+import usePropertyCompare, {
+    MAX_PROPERTY_COMPARE,
+} from '@/page/property/hook/usePropertyCompare'
+import PropertyCompareModal from '@/page/property/component/PropertyCompareModal'
+import joinClassNameHelper from '@/helper/joinClassName.helper'
+
+const CompareCheck = ({
+    checked = false,
+    disabled = false,
+    small = false,
+}: {
+    checked?: boolean
+    disabled?: boolean
+    small?: boolean
+}) => (
+    <span
+        className={joinClassNameHelper(
+            'property-compare-check',
+            checked ? 'checked' : '',
+            disabled ? 'disabled' : '',
+            small ? 'small' : '',
+        )}>
+        {checked ? <Check size={small ? 12 : 16} /> : null}
+    </span>
+)
 
 const SectionListProperty = () => {
     const pathname = usePathname() || '/'
@@ -44,6 +70,25 @@ const SectionListProperty = () => {
         search,
         _handleChange,
     } = usePropertyList()
+
+    const {
+        isCompareMode,
+        selectedIds,
+        isMaxSelected,
+        compareList,
+        isLoadingCompare,
+        _toggleCompareMode,
+        _isSelected,
+        _toggleSelect,
+        _clearSelected,
+        _handleCompare,
+        _removeFromCompare,
+    } = usePropertyCompare()
+
+    const _getDetailUrl = (property: any) => {
+        const slug = property?.seo?.slug
+        return slug ? pathname + '/' + slugify(slug) : '#'
+    }
 
     return (
         <>
@@ -93,6 +138,20 @@ const SectionListProperty = () => {
                                 </WrapFormContext>
                             </div>
                         </div>
+
+                        <div className="col-lg-auto">
+                            <button
+                                type="button"
+                                className={joinClassNameHelper(
+                                    'property-compare-toggle',
+                                    isCompareMode ? 'active' : '',
+                                )}
+                                aria-pressed={isCompareMode}
+                                onClick={_toggleCompareMode}>
+                                COMPARE
+                                <CompareCheck checked={isCompareMode} small />
+                            </button>
+                        </div>
                     </div>
 
                     {isLoading ? (
@@ -108,6 +167,13 @@ const SectionListProperty = () => {
                                         ? pathname + '/' + slugify(slug)
                                         : '#'
 
+                                    const guestyId = vm?.guestyId || ''
+                                    const isSelected = _isSelected(guestyId)
+                                    // tanpa guestyId tidak bisa di-compare
+                                    const isCompareDisabled =
+                                        !guestyId ||
+                                        (isMaxSelected && !isSelected)
+
                                     const fineAmenities = (
                                         passName: string,
                                     ) => {
@@ -120,7 +186,7 @@ const SectionListProperty = () => {
 
                                     return (
                                         <div
-                                            className="col-lg-4 col-md-6"
+                                            className="col-lg-4 col-md-6 position-relative"
                                             key={index}>
                                             <Link
                                                 className="w-100 vstack gap-3 text-grey-200 position-relative wp-hover-image overflow-hidden property-card-slider"
@@ -151,7 +217,12 @@ const SectionListProperty = () => {
                                                     />
                                                 </WrapImageHoverOverlay>
 
-                                                <div className="">
+                                                <div
+                                                    className={
+                                                        isCompareMode
+                                                            ? 'pe-5'
+                                                            : ''
+                                                    }>
                                                     <p className="fs-20 text-primary mb-0">
                                                         {dataElement?.type
                                                             ?.name || ''}
@@ -161,6 +232,9 @@ const SectionListProperty = () => {
                                                         {dataElement.nickname ||
                                                             ''}
                                                     </p>
+                                                </div>
+
+                                                <div className="">
                                                     <p className="fs-13 wp-font-tt-drugs mb-3">
                                                         {dataElement.description ||
                                                             ''}
@@ -244,6 +318,34 @@ const SectionListProperty = () => {
                                                     </div>
                                                 </div>
                                             </Link>
+
+                                            {/* Checkbox compare di luar Link agar klik tidak memicu navigasi ke detail */}
+                                            {isCompareMode ? (
+                                                <button
+                                                    type="button"
+                                                    role="checkbox"
+                                                    aria-checked={isSelected}
+                                                    aria-label={`Compare ${dataElement.nickname || 'property'}`}
+                                                    title={
+                                                        !guestyId
+                                                            ? 'This property is not available for compare'
+                                                            : isCompareDisabled
+                                                              ? `Maximum ${MAX_PROPERTY_COMPARE} properties to compare`
+                                                              : undefined
+                                                    }
+                                                    disabled={isCompareDisabled}
+                                                    className="property-compare-card-check"
+                                                    onClick={() =>
+                                                        _toggleSelect(guestyId)
+                                                    }>
+                                                    <CompareCheck
+                                                        checked={isSelected}
+                                                        disabled={
+                                                            isCompareDisabled
+                                                        }
+                                                    />
+                                                </button>
+                                            ) : null}
                                         </div>
                                     )
                                 })}
@@ -264,6 +366,35 @@ const SectionListProperty = () => {
                     )}
                 </div>
             </section>
+
+            {isCompareMode ? (
+                <div className="property-compare-bar font-tt-drugs">
+                    <p className="mb-0 fs-14 text-grey-400">
+                        {selectedIds.length}/{MAX_PROPERTY_COMPARE} selected
+                    </p>
+                    {selectedIds.length ? (
+                        <button
+                            type="button"
+                            className="btn btn-link p-0 fs-14 text-grey-400"
+                            onClick={_clearSelected}>
+                            Clear
+                        </button>
+                    ) : null}
+                    <BtnPrimary
+                        className="rounded-pill px-4 text-uppercase fs-14"
+                        isDisabled={selectedIds.length < 2}
+                        handle={_handleCompare}>
+                        Compare
+                    </BtnPrimary>
+                </div>
+            ) : null}
+
+            <PropertyCompareModal
+                list={compareList}
+                isLoading={isLoadingCompare}
+                onRemove={_removeFromCompare}
+                getDetailUrl={_getDetailUrl}
+            />
         </>
     )
 }
