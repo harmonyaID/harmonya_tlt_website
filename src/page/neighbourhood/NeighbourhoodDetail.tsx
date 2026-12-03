@@ -15,6 +15,22 @@ import {
 import { WrapImageHoverOverlay } from '@/component/general/WrapImage'
 import { IconGuest } from '@/page/propertyVariant/component/PropertyVariantIcons'
 import RenderHtml from '@/component/general/RenderHtml'
+import PropertyAmities from '@/page/property/component/PropertyAmities'
+import IconPropertyBad from '@/component/icon/IconPropertyBad'
+import { countTotalBeds } from '@/helper/count.helper'
+import IconPropertyGuest from '@/component/icon/IconPropertyGuest'
+import IconPropertyEat from '@/component/icon/IconPropertyEat'
+import IconPropertyPool from '@/component/icon/IconPropertyPool'
+import {
+    IconPropertyBestPrice,
+    IconPropertyNewResort,
+} from '@/component/general/IconSvg'
+import Link from 'next/link'
+import { slugify } from '@/helper/slugify.helper'
+import { PROPERTY_PATH } from '@/config/pagePath.config'
+import { getListExpArea } from '@/service/api/experience.api'
+import { isSuccess } from '@/helper/base/condition.helper'
+import { useEffect, useState } from 'react'
 
 const thingsTodo = [
     {
@@ -143,7 +159,24 @@ const exploreFurthers = [
 ]
 
 const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
-    // console.log(detail)
+    const [otherAreas, setOtherAreas] = useState([])
+
+    const _handleGetOtherArea = () => {
+        getListExpArea({
+            isRandom: 1,
+            limit: 3,
+            page: 1,
+        }).then((res) => {
+            if (isSuccess(res)) {
+                setOtherAreas(res.result)
+            }
+        })
+    }
+
+    useEffect(() => {
+        _handleGetOtherArea()
+    }, [])
+
     return (
         <>
             <SectionHeroSecondInfo
@@ -236,7 +269,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
 
                     <div>
                         <SliderBannerWithTopNav
-                            list={thingsTodo}
+                            list={detail?.experienceSection1}
                             breakpoints={{
                                 576: {
                                     slidesPerView: 2,
@@ -258,7 +291,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                             content={(vm) => (
                                 <div
                                     key={vm.id}
-                                    className="overflow-hidden vstack gap-2">
+                                    className="overflow-hidden vstack gap-2 h-100">
                                     <div
                                         style={{
                                             width: 'auto',
@@ -279,19 +312,19 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                             }>
                                             <ValidImage
                                                 src={imgReelConfig(
-                                                    vm.image || '',
+                                                    vm.thumbnail || '',
                                                 )}
-                                                alt={vm?.title || 'Experience'}
+                                                alt={vm?.name || 'Experience'}
                                                 fill
                                                 className="object-fit-cover"
                                             />
                                         </WrapImageHoverOverlay>
                                     </div>
-                                    <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
-                                        {vm?.title}
+                                    <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2 text-truncate">
+                                        {vm?.name}
                                     </p>
-                                    <p className="m-0 fs-16 fw-light color-555">
-                                        {vm?.description}
+                                    <p className="m-0 fs-16 fw-light color-555 desc-two-line">
+                                        {vm?.excerpt}
                                     </p>
                                 </div>
                             )}
@@ -325,7 +358,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
 
                     <div>
                         <SliderBannerWithTopNav
-                            list={placeWeLove}
+                            list={detail?.experienceSection2}
                             breakpoints={{
                                 576: {
                                     slidesPerView: 2,
@@ -345,7 +378,8 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                 },
                             }}
                             content={(vm) => (
-                                <div
+                                <Link
+                                    href={''}
                                     key={vm.id}
                                     className="overflow-hidden vstack gap-2">
                                     <div
@@ -368,16 +402,16 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                             }>
                                             <ValidImage
                                                 src={imgReelConfig(
-                                                    vm.image || '',
+                                                    vm.thumbnsil || '',
                                                 )}
-                                                alt={vm?.title || 'Experience'}
+                                                alt={vm?.name || 'Experience'}
                                                 fill
                                                 className="object-fit-cover"
                                             />
                                         </WrapImageHoverOverlay>
                                     </div>
                                     <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
-                                        {vm?.title}
+                                        {vm?.name}
                                     </p>
                                     <div className="hstack gap-3">
                                         {vm?.tags?.map((tag, idx) => (
@@ -393,7 +427,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                             </div>
                                         ))}
                                     </div>
-                                </div>
+                                </Link>
                             )}
                         />
                     </div>
@@ -425,7 +459,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
 
                     <div>
                         <SliderBannerWithTopNav
-                            list={properties}
+                            list={detail?.properties || []}
                             breakpoints={{
                                 576: {
                                     slidesPerView: 2,
@@ -444,75 +478,124 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                     loop: true,
                                 },
                             }}
-                            content={(vm) => (
-                                <div
-                                    key={vm.id}
-                                    className="overflow-hidden vstack gap-3">
-                                    <div
-                                        style={{
-                                            width: 'auto',
-                                            height: '445px',
-                                        }}
-                                        className="overflow-hidden position-relative">
-                                        <WrapImageHoverOverlay
-                                            className="h-100"
-                                            contentOverlay={
-                                                <div className="h-100 w-100 d-flex justify-content-center align-items-center">
-                                                    <BtnBasic className="btn-outline-white rounded-pill">
-                                                        <div className="hstack align-items-center gap-1">
-                                                            Explore{' '}
-                                                            <CodeIconArrow />
-                                                        </div>
-                                                    </BtnBasic>
-                                                </div>
-                                            }>
-                                            <ValidImage
-                                                src={imgReelConfig(
-                                                    vm.image || '',
-                                                )}
-                                                alt={vm?.title || 'Experience'}
-                                                fill
-                                                className="object-fit-cover"
+                            content={(vm) => {
+                                const { slug } = vm.seo || {}
+                                const listDetail = slug
+                                    ? 'stay/' + slugify(slug)
+                                    : '#'
+
+                                const fineAmenities = (passName: string) => {
+                                    return vm?.fineAmenities
+                                        ? vm.fineAmenities.some(
+                                              (v) => v.name === passName,
+                                          )
+                                        : false
+                                }
+
+                                return (
+                                    <Link
+                                        className="w-100 vstack gap-3 text-grey-200 position-relative wp-hover-image overflow-hidden property-card-slider"
+                                        key={vm.id}
+                                        href={listDetail || '#'}>
+                                        <div
+                                            style={{
+                                                width: 'auto',
+                                                height: '445px',
+                                            }}
+                                            className="overflow-hidden position-relative">
+                                            <WrapImageHoverOverlay
+                                                className="h-100"
+                                                contentOverlay={
+                                                    <div className="h-100 w-100 d-flex justify-content-center align-items-center">
+                                                        <BtnBasic className="btn-outline-white rounded-pill">
+                                                            <div className="hstack align-items-center gap-1">
+                                                                Explore{' '}
+                                                                <CodeIconArrow />
+                                                            </div>
+                                                        </BtnBasic>
+                                                    </div>
+                                                }>
+                                                <ValidImage
+                                                    src={imgReelConfig(
+                                                        vm.coverPhoto || '',
+                                                    )}
+                                                    alt={
+                                                        vm?.nickname ||
+                                                        'Experience'
+                                                    }
+                                                    fill
+                                                    className="object-fit-cover"
+                                                />
+                                            </WrapImageHoverOverlay>
+                                        </div>
+                                        <div>
+                                            <p className="m-0 fs-20 text-primary">
+                                                {vm.type?.name}
+                                            </p>
+                                            <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
+                                                {vm?.nickname}
+                                            </p>
+                                            {/*<p className="m-0 fs-14 text-neutral-400">*/}
+                                            {/*    {vm.location}*/}
+                                            {/*</p>*/}
+                                        </div>
+                                        <div className="hstack gap-3 flex-wrap mb-3 text-grey-200">
+                                            <PropertyAmities
+                                                icon={<IconPropertyBad />}
+                                                value={
+                                                    vm?.rooms
+                                                        ? countTotalBeds(
+                                                              vm.rooms,
+                                                          )
+                                                        : '0'
+                                                }
                                             />
-                                        </WrapImageHoverOverlay>
-                                    </div>
-                                    <div>
-                                        <p className="m-0 fs-20 text-primary">
-                                            {vm.category}
-                                        </p>
-                                        <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
-                                            {vm?.title}
-                                        </p>
-                                        <p className="m-0 fs-14 text-neutral-400">
-                                            {vm.location}
-                                        </p>
-                                    </div>
-                                    <div className="hstack gap-3">
-                                        {vm?.icons?.map((icon, idx) => (
-                                            <div
-                                                key={idx}
-                                                className="hstack gap-2 fs-18 justify-content-center align-items-center">
-                                                <IconGuest />
-                                                {icon}
+                                            <PropertyAmities
+                                                icon={<IconPropertyGuest />}
+                                                value={vm.occupancy || '0'}
+                                            />
+                                            {fineAmenities('Dine In') ? (
+                                                <PropertyAmities
+                                                    icon={<IconPropertyEat />}
+                                                    value="Dine In"
+                                                />
+                                            ) : null}
+                                            {fineAmenities('Pool') ? (
+                                                <PropertyAmities
+                                                    icon={<IconPropertyPool />}
+                                                    value="Pool"
+                                                />
+                                            ) : null}
+                                        </div>
+                                        <div className="hstack gap-3 flex-wrap">
+                                            {vm?.tags?.map((tag, idx) => (
+                                                <div
+                                                    key={idx}
+                                                    className="badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2"
+                                                    style={{
+                                                        background:
+                                                            'rgba(85, 186, 181, 0.12)',
+                                                        color: '#555555',
+                                                    }}>
+                                                    {tag.name}
+                                                </div>
+                                            ))}
+                                        </div>
+
+                                        {/*Label*/}
+                                        <div className="position-absolute top-0 end-0 pe-3">
+                                            <div className="hstack gap-3">
+                                                {vm.isPopular ? (
+                                                    <IconPropertyBestPrice />
+                                                ) : null}
+                                                {vm.isNewVilla ? (
+                                                    <IconPropertyNewResort />
+                                                ) : null}
                                             </div>
-                                        ))}
-                                    </div>
-                                    <div className="hstack gap-3">
-                                        {vm?.tags?.map((tag, idx) => (
-                                            <div
-                                                key={idx}
-                                                className="badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2"
-                                                style={{
-                                                    background:
-                                                        'rgba(85, 186, 181, 0.12)',
-                                                    color: '#555555',
-                                                }}>
-                                                {tag}
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
+                                        </div>
+                                    </Link>
+                                )
+                            }}
                         />
                     </div>
                 </div>
@@ -525,7 +608,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                     </h1>
 
                     <div className="row mt-70 g-5">
-                        {exploreFurthers?.map((vm, idx) => (
+                        {otherAreas?.map((vm, idx) => (
                             <div
                                 key={vm.id}
                                 className="col-md-4"
@@ -552,19 +635,21 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                             </div>
                                         }>
                                         <ValidImage
-                                            src={imgReelConfig(vm.image || '')}
-                                            alt={vm?.title || 'Experience'}
+                                            src={imgReelConfig(
+                                                vm.featuredImage || '',
+                                            )}
+                                            alt={vm?.name || 'Experience'}
                                             fill
                                             className="object-fit-cover"
                                         />
                                     </WrapImageHoverOverlay>
                                 </div>
                                 <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
-                                    {vm?.title}
+                                    {vm?.name}
                                 </p>
-                                <p className="m-0 fs-16 fw-light color-555">
-                                    {vm?.description}
-                                </p>
+                                <div className="m-0 fs-16 fw-light color-555 desc-two-line">
+                                    <RenderHtml html={vm?.description} />
+                                </div>
                             </div>
                         ))}
                     </div>
