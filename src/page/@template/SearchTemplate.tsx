@@ -4,6 +4,7 @@ import SectionHeroHalfScreen from '@/component/general/SectionHeroHalfScreen'
 import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterStatic.layout'
 import SearchMainList from '@/page/search/SearchMainList'
 import { unslugify } from '@/helper/slugify.helper'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const SearchTemplate = async ({
     slug,
@@ -16,6 +17,7 @@ const SearchTemplate = async ({
 
     return (
         <>
+            <SEOBasicGeneral seo={content?.seo || {}} />
             <SectionHeroHalfScreen
                 content={{
                     title: SECTION1.title,
