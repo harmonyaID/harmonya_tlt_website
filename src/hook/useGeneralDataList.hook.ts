@@ -63,10 +63,11 @@ const useGeneralDataList = ({
         if (isAutoGet) {
             _handleGet(search)
         }
-    }, [])
+    }, [search])
 
     return {
         list,
+        search,
         setList,
         isLoading,
         pagination,
