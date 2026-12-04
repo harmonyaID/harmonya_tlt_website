@@ -4,18 +4,24 @@ const nextConfig: NextConfig = {
     /* config options here */
     reactCompiler: true,
     env: {
+        // CMS_BASE_API: 'https://dev.api.thelembongantraveller.harmonya-technologies.com/api/public',
         CMS_BASE_API:
-            'https://dev.api.thelembongantraveller.harmonya-technologies.com/api/public',
+            'https://api.gateway.thelembongantraveller.com/api/public',
     },
 
     // Image Source
     images: {
         dangerouslyAllowLocalIP: process.env.NODE_ENV === 'development',
         remotePatterns: [
+            // {
+            //     protocol: 'https',
+            //     hostname:
+            //         'dev.api.thelembongantraveller.harmonya-technologies.com',
+            //     pathname: '/storage/images/**',
+            // },
             {
                 protocol: 'https',
-                hostname:
-                    'dev.api.thelembongantraveller.harmonya-technologies.com',
+                hostname: 'api.gateway.thelembongantraveller.com',
                 pathname: '/storage/images/**',
             },
         ],
