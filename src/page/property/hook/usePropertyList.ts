@@ -25,8 +25,11 @@ const usePropertyList = () => {
 
     const _handleGet = (passSearch: any = {}) => {
         setIsLoading(true)
+        const { bathroom, bedroom, ...rest } = passSearch
         getPropertyList({
-            ...passSearch,
+            ...rest,
+            ...(bathroom ? { bathroomMax: bathroom, bathroomMin: 0 } : {}),
+            ...(bedroom ? { bedroomMax: bedroom, bedroomMin: 0 } : {}),
             propertyTypeIds: _handleParamSearch(passSearch?.typeId),
             amenitiesCategoryIds: _handleParamSearch(passSearch?.amenitiesId),
         })
