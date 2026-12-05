@@ -294,7 +294,7 @@ const AboutUsMain = ({
                                     </div>
 
                                     <BtnLinkPrimary
-                                        href={SECTION3?.SubSection3?.file}
+                                        href={SECTION3?.SubSection3?.file || ''}
                                         target="_blank"
                                         isIconArrow
                                         className="width-fit-content rounded-pill text-uppercase">

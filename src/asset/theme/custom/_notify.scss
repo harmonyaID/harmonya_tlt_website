@@ -1,0 +1,35 @@
+// Notification helper (src/helper/base/notify.helper.ts)
+// Muted (low-saturation) background colors, white text. Override the CSS
+// variables globally here, or per notification via the `color` option.
+
+.notify-container {
+  --notify-success: #3f7f72;
+  --notify-error: #a5524b;
+  --notify-warning: #8f6f2e;
+  --notify-info: #4f7f96;
+  --notify-primary: #3a7f7f;
+
+  z-index: 2000;
+  pointer-events: none;
+
+  .toast {
+    --notify-color: var(--notify-primary);
+    pointer-events: auto;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--notify-color);
+    color: #fff;
+    min-width: 280px;
+    font-size: 16px;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15);
+
+    &.notify-success { --notify-color: var(--notify-success); }
+    &.notify-error { --notify-color: var(--notify-error); }
+    &.notify-warning { --notify-color: var(--notify-warning); }
+    &.notify-info { --notify-color: var(--notify-info); }
+
+    .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+  }
+
+  .notify-title { font-weight: 600; }
+}

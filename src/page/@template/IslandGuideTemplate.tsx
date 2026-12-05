@@ -7,6 +7,7 @@ import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterSta
 import FooterLayout from '@/component/layout/Footer.layout'
 import SectionHorizontalTitleAndDesc from '@/component/section/SectionHorizontalTitleAndDesc'
 import IslandGuideTypeList from '@/page/islandGuide/container/IslandGuideTypeList'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const IslandGuideTemplate = async ({ content }: PropsSectionContent) => {
     const typeislandGuides = await getListIslandGuideTypes({
@@ -18,6 +19,7 @@ const IslandGuideTemplate = async ({ content }: PropsSectionContent) => {
 
     return (
         <>
+            <SEOBasicGeneral seo={content?.seo || {}} />
             <NavbarLayout isBgTransparent />
             <SectionHeroHalfScreen
                 content={{

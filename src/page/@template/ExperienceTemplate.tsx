@@ -6,6 +6,7 @@ import SectionExpMain from '@/page/experience/SectionExpMain'
 import SectionExpDataInfo from '@/page/experience/SectionExpDataInfo'
 import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterStatic.layout'
 import FooterLayout from '@/component/layout/Footer.layout'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const ExperienceTemplate = async ({ content }: PropsSectionContent) => {
     const typeExperiences = await getListExpTypes({ limit: 50, page: 1 }).then(
@@ -16,6 +17,7 @@ const ExperienceTemplate = async ({ content }: PropsSectionContent) => {
 
     return (
         <>
+            <SEOBasicGeneral seo={content?.seo || {}} />
             <NavbarLayout isBgTransparent />
             <SectionHeroHalfScreen
                 content={{
