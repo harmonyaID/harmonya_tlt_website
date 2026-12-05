@@ -5,12 +5,14 @@ import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterSta
 import FooterLayout from '@/component/layout/Footer.layout'
 import Breadcrumb from '@/component/general/Breadcrumb'
 import AboutUsMain from '@/page/about/AboutUsMain'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const AboutUsTemplate = async ({ content }: PropsSectionContent) => {
     const { SECTION1, SECTION2, SECTION3, SECTION4 } = content?.content || {}
 
     return (
         <>
+            <SEOBasicGeneral seo={content?.seo || {}} />
             <NavbarLayout isBgTransparent />
             <SectionHeroHalfScreen
                 content={{

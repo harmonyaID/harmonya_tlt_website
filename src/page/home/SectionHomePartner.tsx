@@ -46,7 +46,7 @@ const SectionHomePartner = ({
                                 <div className="position-relative section-home-logo-partner">
                                     <ValidImage
                                         src={dataElement.logo || ''}
-                                        alt={''}
+                                        alt={'TLT Lembongan'}
                                         className="h-auto mh-100 w-100 position-relative"
                                         fill
                                     />

@@ -93,6 +93,23 @@ const SectionExpList = ({ slug = '' }: { slug?: string | number }) => {
                                                         {vm.name || ''}
                                                     </p>
                                                 </div>
+                                                <div className="hstack gap-3">
+                                                    {vm?.tags?.map(
+                                                        (tag, idx) => (
+                                                            <div
+                                                                key={idx}
+                                                                className="badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2"
+                                                                style={{
+                                                                    background:
+                                                                        '#EBF7F6',
+                                                                    border: '1px solid #98C9C9',
+                                                                    color: '#555555',
+                                                                }}>
+                                                                {tag?.name}
+                                                            </div>
+                                                        ),
+                                                    )}
+                                                </div>
                                             </Link>
                                         </div>
                                     )
