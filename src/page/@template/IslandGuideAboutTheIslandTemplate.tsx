@@ -5,6 +5,7 @@ import FooterLayout from '@/component/layout/Footer.layout'
 import Breadcrumb from '@/component/general/Breadcrumb'
 import IslandGuideAboutTheIsland from '@/page/islandGuide/IslandGuideAboutTheIsland'
 import WhatsAppChat from '@/component/general/WhatsappChat'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const IslandGuideAboutTheIslandTemplate = async ({
     content,
@@ -15,6 +16,7 @@ const IslandGuideAboutTheIslandTemplate = async ({
 
     return (
         <>
+            <SEOBasicGeneral seo={content?.seo || {}} />
             <NavbarLayout isBgTransparent />
             <SectionHeroHalfScreen
                 content={{

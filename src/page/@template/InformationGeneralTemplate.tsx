@@ -2,6 +2,7 @@ import { PropsSectionContent } from '@/type/sectionContent.type'
 import TemplatePageBaseLayout from '@/component/layout/TemplatePageBase.layout'
 import RenderHtml from '@/component/general/RenderHtml'
 import SectionContent from '@/component/general/SectionContent'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const InformationGeneralTemplate = async ({ content }: PropsSectionContent) => {
     const { SECTION1 = {}, SECTION2 = {} } = content?.content || {}
@@ -10,6 +11,7 @@ const InformationGeneralTemplate = async ({ content }: PropsSectionContent) => {
         <TemplatePageBaseLayout
             title={SECTION1?.title || ''}
             backgroundImage={SECTION1.backgroundImage}>
+            <SEOBasicGeneral seo={content?.seo || {}} />
             <section className="section-space-small-top">
                 <div className="container">
                     <div className="row justify-content-center">

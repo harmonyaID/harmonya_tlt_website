@@ -5,6 +5,7 @@ import SectionHeroHalfScreen from '@/component/general/SectionHeroHalfScreen'
 import SectionOfferMainInfo from '@/page/offer/SectionOfferMainInfo'
 import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterStatic.layout'
 import FooterLayout from '@/component/layout/Footer.layout'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const OfferTemplate = async ({
     content,
@@ -27,6 +28,7 @@ const OfferTemplate = async ({
 
     return (
         <>
+            <SEOBasicGeneral seo={content?.seo || {}} />
             <NavbarLayout isBgTransparent />
             <SectionHeroHalfScreen
                 content={{

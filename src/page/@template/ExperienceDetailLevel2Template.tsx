@@ -5,6 +5,7 @@ import FooterLayout from '@/component/layout/Footer.layout'
 import SectionHeroSecondSmall from '@/component/general/SectionHeroSecondSmall'
 import { getDetailExpArea } from '@/service/api/experience.api'
 import ExpMainList from '@/page/experience/container/ExpMainList'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const ExperienceDetailLevel2Template = async ({
     slug,
@@ -17,12 +18,11 @@ const ExperienceDetailLevel2Template = async ({
         (res) => res?.result || {},
     )
 
-    console.log('areaDetail: ', areaDetail)
-
-    const { name, banner, id, type, featuredImage } = areaDetail || {}
+    const { name, banner, id, type, featuredImage, seo = {} } = areaDetail || {}
 
     return (
         <>
+            <SEOBasicGeneral seo={seo || {}} />
             <NavbarLayout isBgTransparent={false} isStartFix={false} />
             <SectionHeroSecondSmall
                 content={{
