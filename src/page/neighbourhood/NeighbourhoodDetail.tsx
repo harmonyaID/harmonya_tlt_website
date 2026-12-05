@@ -32,132 +32,6 @@ import { getListExpArea } from '@/service/api/experience.api'
 import { isSuccess } from '@/helper/base/condition.helper'
 import { useEffect, useState } from 'react'
 
-const thingsTodo = [
-    {
-        id: 1,
-        title: 'Things to do',
-        description: 'Explore the vibrant, bustling heart of Nusa Lembongan',
-        image: ImgCard,
-    },
-    {
-        id: 2,
-        title: 'Things to do',
-        description: 'Explore the vibrant, bustling heart of Nusa Lembongan',
-        image: ImgCard,
-    },
-    {
-        id: 3,
-        title: 'Things to do',
-        description: 'Explore the vibrant, bustling heart of Nusa Lembongan',
-        image: ImgCard,
-    },
-    {
-        id: 4,
-        title: 'Things to do',
-        description: 'Explore the vibrant, bustling heart of Nusa Lembongan',
-        image: ImgCard,
-    },
-]
-
-const placeWeLove = [
-    {
-        id: 1,
-        image: ImgCard,
-        title: '3 monkeys beach club',
-        tags: ['Night Club', 'Delivery', 'Wellness'],
-    },
-    {
-        id: 2,
-        image: ImgCard,
-        title: '3 monkeys beach club',
-        tags: ['Night Club', 'Delivery', 'Wellness'],
-    },
-    {
-        id: 3,
-        image: ImgCard,
-        title: '3 monkeys beach club',
-        tags: ['Night Club', 'Delivery', 'Wellness'],
-    },
-]
-
-const exploreFurther = [
-    {
-        id: 1,
-        image: ImgCard,
-        title: 'MUSHROOM & \n' + 'SANDY BAY',
-        description:
-            "Sheltered bay with calm waters, easy access to Dream Beach and Devil's Tear.",
-    },
-    {
-        id: 2,
-        image: ImgCard,
-        title: 'MUSHROOM & \n' + 'SANDY BAY',
-        description:
-            "Sheltered bay with calm waters, easy access to Dream Beach and Devil's Tear.",
-    },
-    {
-        id: 3,
-        image: ImgCard,
-        title: 'MUSHROOM & \n' + 'SANDY BAY',
-        description:
-            "Sheltered bay with calm waters, easy access to Dream Beach and Devil's Tear.",
-    },
-]
-
-const properties = [
-    {
-        id: 1,
-        image: ImgCard,
-        category: 'Villa',
-        title: 'Villa tanjung',
-        tags: ['Night Club', 'Delivery', 'Wellness'],
-        location: 'Jungutbatu',
-        icons: ['6', '10', 'Dine In', 'Pool'],
-    },
-    {
-        id: 2,
-        image: ImgCard,
-        category: 'Villa',
-        title: 'Villa tanjung',
-        tags: ['Night Club', 'Delivery', 'Wellness'],
-        location: 'Jungutbatu',
-        icons: ['6', '10', 'Dine In', 'Pool'],
-    },
-    {
-        id: 3,
-        image: ImgCard,
-        category: 'Villa',
-        title: 'Villa tanjung',
-        tags: ['Night Club', 'Delivery', 'Wellness'],
-        location: 'Jungutbatu',
-        icons: ['6', '10', 'Dine In', 'Pool'],
-    },
-]
-
-const exploreFurthers = [
-    {
-        id: 1,
-        image: ImgCard,
-        title: 'MUSHROOM & SANDY BAY',
-        description:
-            "Sheltered bay with calm waters, easy access to Dream Beach and Devil's Tear.",
-    },
-    {
-        id: 2,
-        image: ImgCard,
-        title: 'MUSHROOM & SANDY BAY',
-        description:
-            "Sheltered bay with calm waters, easy access to Dream Beach and Devil's Tear.",
-    },
-    {
-        id: 3,
-        image: ImgCard,
-        title: 'MUSHROOM & SANDY BAY',
-        description:
-            "Sheltered bay with calm waters, easy access to Dream Beach and Devil's Tear.",
-    },
-]
-
 const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
     const [otherAreas, setOtherAreas] = useState([])
 
@@ -171,6 +45,14 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                 setOtherAreas(res.result)
             }
         })
+    }
+
+    const _handleStripHtml = (html?: string): string => {
+        if (!html) {
+            return null
+        }
+
+        return html.replace(/<[^>]*>/g, '').trim()
     }
 
     useEffect(() => {
@@ -535,9 +417,9 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                             <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
                                                 {vm?.nickname}
                                             </p>
-                                            {/*<p className="m-0 fs-14 text-neutral-400">*/}
-                                            {/*    {vm.location}*/}
-                                            {/*</p>*/}
+                                            <p className="m-0 fs-14 text-neutral-400">
+                                                {vm.area?.name}
+                                            </p>
                                         </div>
                                         <div className="hstack gap-3 flex-wrap mb-3 text-grey-200">
                                             <PropertyAmities
@@ -648,7 +530,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                     {vm?.name}
                                 </p>
                                 <div className="m-0 fs-16 fw-light color-555 desc-two-line">
-                                    <RenderHtml html={vm?.description} />
+                                    {_handleStripHtml(vm?.description)}
                                 </div>
                             </div>
                         ))}

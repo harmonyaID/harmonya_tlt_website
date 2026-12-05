@@ -27,7 +27,7 @@ const PressAndMediaList = () => {
     } = useGeneralDataList({
         urlAPI: getMediaPartner,
         configSearch: {
-            orderDir: 'desc',
+            orderBy: 'desc',
         },
     })
 
@@ -49,7 +49,7 @@ const PressAndMediaList = () => {
                             }}>
                             <SelectOptionGeneral
                                 className="rounded-pill"
-                                name="orderDir"
+                                name="orderBy"
                                 options={[
                                     { label: 'Newest Article', value: 'desc' },
                                     { label: 'Oldest Article', value: 'asc' },
