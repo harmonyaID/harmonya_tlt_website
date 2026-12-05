@@ -118,11 +118,13 @@ const SectionOfferDetail = ({ detail = {} }: { detail?: any }) => {
                                                                 <IconPropertyBad />
                                                             }
                                                             value={
-                                                                vm?.rooms
-                                                                    ? countTotalBeds(
-                                                                          vm.rooms,
-                                                                      )
-                                                                    : '0'
+                                                                // vm?.rooms
+                                                                //     ? countTotalBeds(
+                                                                //           vm.rooms,
+                                                                //       )
+                                                                //     : '0'
+                                                                vm?.bedrooms ||
+                                                                '0'
                                                             }
                                                         />
                                                         <PropertyAmities

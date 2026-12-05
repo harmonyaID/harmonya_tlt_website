@@ -41,8 +41,10 @@ const usePropertyVariantMainHook = (query: QueryParams = {}) => {
         return passData ? [passData] : []
     }
 
-    const _filterParams = (passSearch: any = {}) => ({
+    const _filterParams = ({ bathroom, bedroom, ...passSearch }: any = {}) => ({
         ...passSearch,
+        ...(bathroom ? { bathroomMax: bathroom, bathroomMin: 0 } : {}),
+        ...(bedroom ? { bedroomMax: bedroom, bedroomMin: 0 } : {}),
         propertyTypeIds: _handleParamSearch(passSearch?.typeId),
         amenitiesCategoryIds: _handleParamSearch(passSearch?.amenitiesId),
     })
