@@ -305,7 +305,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                                     border: '1px solid #98C9C9',
                                                     color: '#555555',
                                                 }}>
-                                                {tag}
+                                                {tag?.name}
                                             </div>
                                         ))}
                                     </div>
