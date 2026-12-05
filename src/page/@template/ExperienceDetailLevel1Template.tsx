@@ -7,6 +7,7 @@ import RenderHtml from '@/component/general/RenderHtml'
 import { getDetailExpTypes } from '@/service/api/experience.api'
 import SectionExpAreaList from '@/page/experience/SectionExpAreaList'
 import SectionExpList from '@/page/experience/SectionExpList'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const ExperienceDetailLevel1Template = async ({ slug }: { slug?: string }) => {
     const typeDetail = await getDetailExpTypes(
@@ -14,12 +15,11 @@ const ExperienceDetailLevel1Template = async ({ slug }: { slug?: string }) => {
         'tcSrvContentExpTypeDetail',
     ).then((res) => res?.result || {})
 
-    const { name, banner, description, title = '' } = typeDetail || {}
-
-    console.log('typeDetail: ', typeDetail)
+    const { name, banner, description, title = '', seo = {} } = typeDetail || {}
 
     return (
         <>
+            <SEOBasicGeneral seo={seo || {}} />
             <NavbarLayout isBgTransparent={false} isStartFix={false} />
             <SectionHeroSecondInfo
                 content={{

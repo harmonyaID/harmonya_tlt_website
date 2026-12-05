@@ -18,6 +18,7 @@ import { URL_WHATSAPP } from '@/config/url.config'
 import Breadcrumb from '@/component/general/Breadcrumb'
 import { IMAGE_EMPTY } from '@/config/asset.config'
 import ValidImage from '@/component/general/ValidImage'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const IslandGuideDetailLevel1 = ({ detail = {} }: { detail?: any }) => {
     const pathname = usePathname() || '/'
@@ -35,6 +36,7 @@ const IslandGuideDetailLevel1 = ({ detail = {} }: { detail?: any }) => {
 
     return (
         <>
+            <SEOBasicGeneral seo={detail?.seo || {}} />
             <NavbarLayout isBgTransparent={false} isStartFix={false} />
             <SectionHeroSecondInfo
                 content={{

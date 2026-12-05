@@ -6,6 +6,7 @@ import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterSta
 import FooterLayout from '@/component/layout/Footer.layout'
 import Breadcrumb from '@/component/general/Breadcrumb'
 import IslandGuideDetailMain from '@/page/islandGuide/IslandGuideDetailMain'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const IslandGuideDetailLevel2Template = async ({
     slug,
@@ -18,10 +19,18 @@ const IslandGuideDetailLevel2Template = async ({
         (res) => res?.result || {},
     )
 
-    const { name, thumbnail, id, type, featuredImage } = islandGuideDetail || {}
+    const {
+        name,
+        thumbnail,
+        id,
+        type,
+        featuredImage,
+        seo = {},
+    } = islandGuideDetail || {}
 
     return (
         <>
+            <SEOBasicGeneral seo={seo || {}} />
             <NavbarLayout isBgTransparent={false} isStartFix={false} />
             <SectionHeroSecondInfo
                 content={{

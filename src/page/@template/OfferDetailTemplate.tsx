@@ -5,16 +5,16 @@ import SectionOfferDetail from '@/page/offer/SectionOfferDetail'
 import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterStatic.layout'
 import FooterLayout from '@/component/layout/Footer.layout'
 import { getDetailOffers } from '@/service/api/offer.api'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const OfferDetailTemplate = async ({ slug }: { slug: string }) => {
     const dataOffer = await getDetailOffers(slug, 'tcGetOfferDetail').then(
         (res) => res?.result || {},
     )
 
-    console.log('dataOffer: ', dataOffer)
-
     return (
         <>
+            <SEOBasicGeneral seo={dataOffer?.seo || {}} />
             <NavbarLayout isBgTransparent />
             <SectionHeroHalfScreen
                 content={{

@@ -24,6 +24,7 @@ import { getPropertyHomePage } from '@/service/api/property.api'
 import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterStatic.layout'
 import { getListExpTypes } from '@/service/api/experience.api'
 import { getListOffers } from '@/service/api/offer.api'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 export const dynamic = 'force-dynamic'
 
@@ -63,6 +64,7 @@ const Home = async () => {
 
     return (
         <>
+            <SEOBasicGeneral seo={content?.seo || {}} />
             <NavbarLayout menus={menus} isBgTransparent />
             <SectionHomeHero content={value?.SECTION1 || {}} />
             <SectionHomeAbout content={value?.SECTION2 || {}} />

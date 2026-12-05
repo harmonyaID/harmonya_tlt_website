@@ -49,6 +49,13 @@ const PropertyOther = ({ allSlug = [] }: { allSlug?: any }) => {
                             const dataElement: any = vm
                             const dataTags = vm?.tags || []
 
+                            const fineAmenities = (passName: string) =>
+                                vm?.fineAmenities
+                                    ? vm.fineAmenities.some(
+                                          (v: any) => v.name === passName,
+                                      )
+                                    : false
+
                             const link =
                                 allSlug && allSlug[0] && slug
                                     ? '/' + allSlug[0] + '/' + slugify(slug)
@@ -79,6 +86,7 @@ const PropertyOther = ({ allSlug = [] }: { allSlug?: any }) => {
                                             }>
                                             <ValidImage
                                                 src={dataElement?.coverPhoto}
+                                                fallbackSrc={imgReelConfig()}
                                                 alt={
                                                     dataElement.nickname ||
                                                     'Property'
@@ -90,13 +98,17 @@ const PropertyOther = ({ allSlug = [] }: { allSlug?: any }) => {
 
                                         <div className="">
                                             <p className="fs-20 text-primary mb-0">
-                                                {dataElement?.category?.name ||
-                                                    ''}
+                                                {dataElement?.type?.name || ''}
                                             </p>
 
-                                            <p className="fs-24 mb-1 wp-font-tt-drugs desc-two-line">
+                                            <p className="fs-24 mb-1 font-tt-drugs desc-two-line">
                                                 {dataElement?.nickname || ''}
                                             </p>
+                                            {dataElement?.area?.name && (
+                                                <p className="fs-13 font-tt-drugs mb-0">
+                                                    {dataElement.area.name}
+                                                </p>
+                                            )}
                                             <p className="fs-13 wp-font-tt-drugs mb-3">
                                                 {dataElement?.description || ''}
                                             </p>
@@ -115,16 +127,24 @@ const PropertyOther = ({ allSlug = [] }: { allSlug?: any }) => {
                                                 />
                                                 <PropertyAmities
                                                     icon={<IconPropertyGuest />}
-                                                    value={vm.occupancy}
+                                                    value={vm.occupancy || '0'}
                                                 />
-                                                <PropertyAmities
-                                                    icon={<IconPropertyEat />}
-                                                    value="Dine In"
-                                                />
-                                                <PropertyAmities
-                                                    icon={<IconPropertyPool />}
-                                                    value="Pool"
-                                                />
+                                                {fineAmenities('Dine In') ? (
+                                                    <PropertyAmities
+                                                        icon={
+                                                            <IconPropertyEat />
+                                                        }
+                                                        value="Dine In"
+                                                    />
+                                                ) : null}
+                                                {fineAmenities('Pool') ? (
+                                                    <PropertyAmities
+                                                        icon={
+                                                            <IconPropertyPool />
+                                                        }
+                                                        value="Pool"
+                                                    />
+                                                ) : null}
                                             </div>
 
                                             <div className="hstack gap-2 flex-wrap">
