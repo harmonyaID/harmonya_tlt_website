@@ -3,6 +3,7 @@ import TemplatePageBaseLayout from '@/component/layout/TemplatePageBase.layout'
 import { getBlogDetail } from '@/service/api/blog.api'
 import { getFAQList } from '@/service/api/contentPage.api'
 import FAQList from '@/page/faq/component/FAQList'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const FAQTemplate = async ({ content }: PropsSectionContent) => {
     const { SECTION1 = {}, SECTION2 = {} } = content?.content || {}
@@ -19,6 +20,8 @@ const FAQTemplate = async ({ content }: PropsSectionContent) => {
         <TemplatePageBaseLayout
             title={SECTION1?.title || ''}
             backgroundImage={SECTION1.backgroundImage}>
+            <SEOBasicGeneral seo={content?.seo || {}} />
+
             <section className="section-space-small">
                 <div className="container">
                     <div className="row justify-content-center">

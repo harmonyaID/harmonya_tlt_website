@@ -7,6 +7,7 @@ import SectionPropertyOffer from '@/page/property/SectionPropertyOffer'
 import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterStatic.layout'
 import FooterLayout from '@/component/layout/Footer.layout'
 import { PropsSectionContent } from '@/type/sectionContent.type'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const PropertyTemplate = async ({ content }: PropsSectionContent) => {
     const { SECTION1 = {}, SECTION2 = {} } = content?.content || {}
@@ -19,6 +20,7 @@ const PropertyTemplate = async ({ content }: PropsSectionContent) => {
 
     return (
         <>
+            <SEOBasicGeneral seo={content?.seo || {}} />
             <NavbarLayout isBgTransparent />
             <SectionPropertyHero content={SECTION1} />
             <SectionListProperty />

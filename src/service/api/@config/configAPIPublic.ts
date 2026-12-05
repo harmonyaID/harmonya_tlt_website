@@ -5,6 +5,7 @@ import {
     queryFilter,
 } from '@/service/api/@config/configAxios'
 import { isSuccess } from '@/helper/base/condition.helper'
+import notify from '@/helper/base/notify.helper'
 
 export const _configHeadBody = () => ({
     // Authorization: `Bearer ${getLocalStorage(LS_TOKEN) || ''}`,
@@ -80,6 +81,11 @@ export const _shapeMethodPost = (url: string, formRequest: any = {}) => {
             //     }
             // }
 
-            console.log('err: ', err)
+            if (err.response?.data?.status?.attributes?.length) {
+                const message = err.response?.data?.status?.attributes?.[0]?.msg
+                notify.error(message)
+            }
+
+            console.log('err: ', err.response?.data?.status)
         })
 }

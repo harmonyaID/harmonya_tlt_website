@@ -77,9 +77,20 @@ const SectionBlogDetail = ({ detail = {} }: { detail?: any }) => {
                                 ) : null}
                                 <H1 className="fs-48 pb-3">{detail.title}</H1>
 
-                                {detail?.tags ? (
-                                    <BadgeRow badges={detail.tags} />
-                                ) : null}
+                                <div className="hstack gap-3 flex-wrap">
+                                    {detail?.categories?.map((cat) => (
+                                        <div
+                                            key={cat.id}
+                                            className="badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2"
+                                            style={{
+                                                background: '#EBF7F6',
+                                                border: '1px solid #98C9C9',
+                                                color: '#555555',
+                                            }}>
+                                            {cat.name}
+                                        </div>
+                                    ))}
+                                </div>
                             </SectionContent>
                         </>
                     ) : null}

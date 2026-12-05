@@ -17,7 +17,7 @@ import canonicalURLHelper from '@/helper/canonicalURL.helper'
 import ValidImage from '@/component/general/ValidImage'
 
 const SectionPropertyOffer = ({ list = [] }: { list?: [] }) => {
-    console.log('list: ', list)
+    // console.log('list: ', list)
     return (
         <>
             <SectionGeneral>

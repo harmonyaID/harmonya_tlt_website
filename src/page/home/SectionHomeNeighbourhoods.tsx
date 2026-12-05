@@ -10,7 +10,7 @@ import ValidImage from '@/component/general/ValidImage'
 
 const SectionHomeNeighbourhoods = ({ content = {} }: PropsSectionContent) => {
     const contentItems = content?.items || []
-
+    console.log('contentItems', contentItems)
     return (
         <section className="section-space-small overflow-hidden">
             <div className="container">

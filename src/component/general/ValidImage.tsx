@@ -21,7 +21,7 @@ const ValidImage = ({
     return (
         <Image
             {...props}
-            alt={alt}
+            alt={alt || 'The Lembongan Traveller'}
             src={imageSrc}
             onError={(e) => {
                 setHasError(true)
