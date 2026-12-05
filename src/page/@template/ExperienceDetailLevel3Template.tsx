@@ -6,6 +6,7 @@ import FooterLayout from '@/component/layout/Footer.layout'
 import Breadcrumb from '@/component/general/Breadcrumb'
 import SectionExpDetailInfo from '@/page/experience/SectionExpDetailInfo'
 import ExpOtherList from '@/page/experience/container/ExpOtherList'
+import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const ExperienceDetailLevel3Template = async ({
     slug,
@@ -18,12 +19,17 @@ const ExperienceDetailLevel3Template = async ({
         (res) => res?.result || {},
     )
 
-    console.log('experienceDetail: ', experienceDetail)
-
-    const { name, thumbnail, area = {}, type = {} } = experienceDetail || {}
+    const {
+        name,
+        thumbnail,
+        area = {},
+        type = {},
+        seo = {},
+    } = experienceDetail || {}
 
     return (
         <>
+            <SEOBasicGeneral seo={seo || {}} />
             <NavbarLayout isBgTransparent={false} isStartFix={false} />
             <SectionHeroSecondInfo
                 content={{

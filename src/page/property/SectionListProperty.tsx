@@ -228,10 +228,19 @@ const SectionListProperty = () => {
                                                             ?.name || ''}
                                                     </p>
 
-                                                    <p className="fs-24 mb-1 wp-font-tt-drugs desc-two-line">
+                                                    <p className="fs-24 mb-1 font-tt-drugs desc-two-line">
                                                         {dataElement.nickname ||
                                                             ''}
                                                     </p>
+                                                    {dataElement?.area
+                                                        ?.name && (
+                                                        <p className="fs-13 font-tt-drugs mb-0">
+                                                            {
+                                                                dataElement.area
+                                                                    .name
+                                                            }
+                                                        </p>
+                                                    )}
                                                 </div>
 
                                                 <div className="">
