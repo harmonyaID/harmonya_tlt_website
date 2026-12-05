@@ -246,11 +246,12 @@ const SectionListProperty = () => {
                                                                 <IconPropertyBad />
                                                             }
                                                             value={
-                                                                vm?.rooms
-                                                                    ? countTotalBeds(
-                                                                          vm.rooms,
-                                                                      )
-                                                                    : '0'
+                                                                // vm?.rooms
+                                                                //     ? countTotalBeds(
+                                                                //           vm.rooms,
+                                                                //       )
+                                                                vm?.bedrooms ||
+                                                                '0'
                                                             }
                                                         />
                                                         <PropertyAmities

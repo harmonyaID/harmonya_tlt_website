@@ -180,11 +180,13 @@ const SectionHomeExclusiveStay = ({
                                                 <Amities
                                                     icon={<IconPropertyBad />}
                                                     value={
-                                                        dataElement.rooms
-                                                            ? countTotalBeds(
-                                                                  dataElement.rooms,
-                                                              )
-                                                            : '0'
+                                                        // dataElement.rooms
+                                                        //     ? countTotalBeds(
+                                                        //           dataElement.rooms,
+                                                        //       )
+                                                        //     : '0'
+                                                        dataElement?.bedrooms ||
+                                                        '0'
                                                     }
                                                 />
                                                 <Amities
