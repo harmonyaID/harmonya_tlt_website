@@ -11,21 +11,59 @@ import { BtnBasic, BtnIcon, BtnLinkBasic } from '@/component/general/Button'
 import { actionFormatDateStrict } from '@/helper/actionFormatDate.helper'
 import Pagination from '@/component/general/Pagination'
 import ValidImage from '@/component/general/ValidImage'
+import SelectOptionGeneral from '@/common/dataForm/SelectOptionGeneral'
+import { WrapFormContext } from '@/context/Form.Context'
+import IconFilter from '@/component/icon/IconFilter'
 
 const PressAndMediaList = () => {
-    const { list, setList, isLoading, pagination, _handleChangePage } =
-        useGeneralDataList({
-            urlAPI: getMediaPartner,
-        })
+    const {
+        list,
+        setList,
+        search,
+        isLoading,
+        pagination,
+        _handleChange,
+        _handleChangePage,
+    } = useGeneralDataList({
+        urlAPI: getMediaPartner,
+        configSearch: {
+            orderBy: 'desc',
+        },
+    })
 
     return (
         <section className="section-space-small">
             <div className="container">
+                <div className="hstack justify-content-between align-items-center">
+                    <h1 className="text-uppercase fs-48 font-tt-drugs color-555">
+                        All Articles
+                    </h1>
+
+                    <div className="hstack gap-3">
+                        <IconFilter />
+                        <p className="m-0 fs-20 font-tt-drugs">Sort By</p>
+                        <WrapFormContext
+                            formRequest={search}
+                            actions={{
+                                change: _handleChange,
+                            }}>
+                            <SelectOptionGeneral
+                                className="rounded-pill"
+                                name="orderBy"
+                                options={[
+                                    { label: 'Newest Article', value: 'desc' },
+                                    { label: 'Oldest Article', value: 'asc' },
+                                ]}
+                            />
+                        </WrapFormContext>
+                    </div>
+                </div>
+
                 {isLoading ? (
                     <LoadingCardListData />
                 ) : !isEmpty(list) ? (
                     <>
-                        <div className="row g-4 gy-5">
+                        <div className="row g-4 gy-5 mt-3">
                             {list.map((vm: any, index) => {
                                 return (
                                     <div className="col-md-3" key={index}>
@@ -60,7 +98,7 @@ const PressAndMediaList = () => {
                                                     <p className="fs-20 font-tt-drugs text-gray-400 mb-0 text-uppercase mt-3">
                                                         {vm.title}
                                                     </p>
-                                                    <p className="fs-16 text-neutral-500 fw-300 mb-0 fw-light">
+                                                    <p className="fs-16 text-neutral-500 fw-300 mb-0 fw-light desc-two-line">
                                                         {vm.description}
                                                     </p>
 

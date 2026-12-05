@@ -5,8 +5,16 @@ import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterSta
 import { getDetailExpArea } from '@/service/api/experience.api'
 import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
-const NeigbourhoodPage = async ({ slug }: { slug }) => {
-    const detail = await getDetailExpArea('nusa-ceningan').then((res) => {
+interface PageProps {
+    params: Promise<{
+        slug: string
+    }>
+}
+
+const NeigbourhoodPage = async ({ params }: PageProps) => {
+    const { slug } = await params
+
+    const detail = await getDetailExpArea(slug).then((res) => {
         return res?.result || {}
     })
 
