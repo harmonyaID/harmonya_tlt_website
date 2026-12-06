@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { getPropertyList } from '@/service/api/property.api'
+import { getPropertyStayFilter } from '@/hook/usePropertyStayFilter.hook'
 
 const usePropertyList = () => {
     const [list, setList] = useState([])
@@ -18,6 +19,9 @@ const usePropertyList = () => {
     })
 
     const [isLoading, setIsLoading] = useState(false)
+
+    // true bila filter Type datang dari home (auto filter) -> dipakai auto scroll
+    const [isPrefilled, setIsPrefilled] = useState(false)
 
     const _handleParamSearch = (passData: any) => {
         return passData ? [passData] : []
@@ -69,12 +73,21 @@ const usePropertyList = () => {
     }
 
     useEffect(() => {
-        _handleGet(search)
+        // filter Type dari home (sessionStorage), tanpa nilai -> tidak difilter
+        const typeId = getPropertyStayFilter()
+        const initial = typeId ? { ...search, typeId } : search
+
+        if (typeId) {
+            setSearch(initial)
+            setIsPrefilled(true)
+        }
+        _handleGet(initial)
     }, [])
 
     return {
         list,
         isLoading,
+        isPrefilled,
         pagination,
         _handleChangePage,
         search,
