@@ -1,4 +1,5 @@
 'use client'
+import { useEffect, useRef } from 'react'
 import usePropertyList from '@/page/property/hook/usePropertyList'
 import PropertyLoadingList from '@/page/property/component/PropertyLoadingList'
 import { isEmpty } from 'lodash'
@@ -35,6 +36,8 @@ import ValidImage from '@/component/general/ValidImage'
 import { Check } from 'feather-icons-react'
 import usePropertyCompare, {
     MAX_PROPERTY_COMPARE,
+    MIN_PROPERTY_COMPARE,
+    getCompareId,
 } from '@/page/property/hook/usePropertyCompare'
 import PropertyCompareModal from '@/page/property/component/PropertyCompareModal'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
@@ -65,11 +68,25 @@ const SectionListProperty = () => {
     const {
         list,
         isLoading,
+        isPrefilled,
         pagination,
         _handleChangePage,
         search,
         _handleChange,
     } = usePropertyList()
+
+    // auto filter dari home -> scroll ke ALL PROPERTIES setelah list tampil (sekali)
+    const sectionRef = useRef<HTMLElement>(null)
+    const hasScrolled = useRef(false)
+
+    useEffect(() => {
+        if (!isPrefilled || isLoading || hasScrolled.current) return
+        hasScrolled.current = true
+        sectionRef.current?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+        })
+    }, [isPrefilled, isLoading])
 
     const {
         isCompareMode,
@@ -92,7 +109,10 @@ const SectionListProperty = () => {
 
     return (
         <>
-            <section className="section-space-small">
+            <section
+                id="all-properties"
+                ref={sectionRef}
+                className="section-space-small">
                 <div className="container">
                     <SectionTitle className="font-tt-drugs mb-4 fs-md-48 fs-32">
                         ALL PROPERTIES
@@ -167,7 +187,7 @@ const SectionListProperty = () => {
                                         ? pathname + '/' + slugify(slug)
                                         : '#'
 
-                                    const guestyId = vm?.guestyId || ''
+                                    const guestyId = getCompareId(vm)
                                     const isSelected = _isSelected(guestyId)
                                     // tanpa guestyId tidak bisa di-compare
                                     const isCompareDisabled =
@@ -190,7 +210,14 @@ const SectionListProperty = () => {
                                             key={index}>
                                             <Link
                                                 className="w-100 vstack gap-3 text-grey-200 position-relative wp-hover-image overflow-hidden property-card-slider"
-                                                href={listDetail || '#'}>
+                                                href={listDetail || '#'}
+                                                onClick={(e) => {
+                                                    // mode compare: klik card = pilih/batal pilih, bukan ke detail
+                                                    if (!isCompareMode) return
+                                                    e.preventDefault()
+                                                    if (!isCompareDisabled)
+                                                        _toggleSelect(guestyId)
+                                                }}>
                                                 <WrapImageHoverOverlay
                                                     className="banner"
                                                     contentOverlay={
@@ -381,6 +408,7 @@ const SectionListProperty = () => {
                 <div className="property-compare-bar font-tt-drugs">
                     <p className="mb-0 fs-14 text-grey-400">
                         {selectedIds.length}/{MAX_PROPERTY_COMPARE} selected
+                        (min {MIN_PROPERTY_COMPARE})
                     </p>
                     {selectedIds.length ? (
                         <button
@@ -392,7 +420,7 @@ const SectionListProperty = () => {
                     ) : null}
                     <BtnPrimary
                         className="rounded-pill px-4 text-uppercase fs-14"
-                        isDisabled={selectedIds.length < 2}
+                        isDisabled={selectedIds.length < MIN_PROPERTY_COMPARE}
                         handle={_handleCompare}>
                         Compare
                     </BtnPrimary>

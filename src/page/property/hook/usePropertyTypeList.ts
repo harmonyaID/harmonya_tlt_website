@@ -1,30 +1,64 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { getPropertyType } from '@/service/api/property.api'
 
-const usePropertyTypeList = () => {
-    const [typeList, setTypeList] = useState<any>([])
+// ---------------------------------------------------------------------
+// Store + cache daftar Collection (property type) untuk semua select:
+// hero home, hero property, filter list property / property variant.
+// - fetch cuma sekali (request yang sedang jalan dipakai bersama)
+// - semua komponen membaca data yang sama, jadi opsi selalu sinkron
+// - value dibuat string -> cocok dengan typeId dari sessionStorage /
+//   query (string) sehingga select otomatis terisi saat di-redirect
+// ---------------------------------------------------------------------
 
-    const _handleGet = () => {
-        getPropertyType('tcUseGetPropertyType').then((res) => {
+type TypeOption = { value: string; label: string }
+
+const EMPTY: TypeOption[] = []
+
+let cache: TypeOption[] = EMPTY
+let inflight: Promise<void> | null = null
+const listeners = new Set<() => void>()
+
+const emit = () => listeners.forEach((fn) => fn())
+
+const load = () => {
+    if (cache.length || inflight) return
+
+    inflight = getPropertyType('tcUseGetPropertyType')
+        .then((res) => {
             if (res) {
-                setTypeList(
-                    res?.result?.map((vm) => ({
-                        value: vm.id,
+                cache =
+                    res?.result?.map((vm: any) => ({
+                        value: String(vm.id),
                         label: vm.name,
-                    })) || [],
-                )
+                    })) || EMPTY
+                emit()
             }
         })
+        .finally(() => {
+            inflight = null
+        })
+}
+
+const subscribe = (cb: () => void) => {
+    listeners.add(cb)
+    return () => {
+        listeners.delete(cb)
     }
+}
+
+const usePropertyTypeList = () => {
+    const typeList = useSyncExternalStore(
+        subscribe,
+        () => cache,
+        () => EMPTY,
+    )
 
     useEffect(() => {
-        _handleGet()
+        load()
     }, [])
 
-    return {
-        typeList,
-    }
+    return { typeList }
 }
 
 export default usePropertyTypeList
