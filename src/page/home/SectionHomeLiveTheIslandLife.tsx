@@ -8,6 +8,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { imgReelConfig } from '@/config/urlImage.config'
 import ValidImage from '@/component/general/ValidImage'
+import { setPropertyStayFilter } from '@/hook/usePropertyStayFilter.hook'
 
 const SectionHomeLiveTheIslandLife = ({
     content = {},
@@ -81,6 +82,13 @@ const SectionHomeLiveTheIslandLife = ({
                                                 href={
                                                     dataElement.buttonLink ||
                                                     '#'
+                                                }
+                                                // simpan filter Type untuk halaman stay
+                                                // (tanpa propertyTypeId -> dikosongkan)
+                                                onClick={() =>
+                                                    setPropertyStayFilter(
+                                                        dataElement.propertyTypeId,
+                                                    )
                                                 }>
                                                 <WrapImageHoverOverlay
                                                     className="section-blog-banner-reel"

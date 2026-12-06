@@ -33,7 +33,7 @@ const usePropertyHeroSearch = () => {
             fromDate: searchState.fromDate || '',
             toDate: searchState.toDate || '',
             guest: searchState.guest || '',
-            typeId: searchState.typeId || '',
+            typeId: searchState.typeId ? String(searchState.typeId) : '',
         })
     }
 
