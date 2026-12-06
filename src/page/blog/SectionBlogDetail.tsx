@@ -144,7 +144,7 @@ const SectionBlogDetail = ({ detail = {} }: { detail?: any }) => {
                                             {detail?.properties?.map((vm) => {
                                                 const { slug } = vm.seo || {}
                                                 const listDetail = slug
-                                                    ? 'stay/' + slugify(slug)
+                                                    ? '/stay/' + slugify(slug)
                                                     : '#'
 
                                                 const fineAmenities = (

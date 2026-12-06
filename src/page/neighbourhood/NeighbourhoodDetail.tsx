@@ -378,7 +378,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                             content={(vm) => {
                                 const { slug } = vm.seo || {}
                                 const listDetail = slug
-                                    ? 'stay/' + slugify(slug)
+                                    ? '/stay/' + slugify(slug)
                                     : '#'
 
                                 const fineAmenities = (passName: string) => {
