@@ -81,7 +81,7 @@ const AboutUsMain = ({
                                         className="w-100 vstack gap-3 text-grey-200 wp-hover-image"
                                         href={dataElement.buttonLink || '#'}>
                                         <WrapImageHoverOverlay
-                                            className="section-boat-banner-reel"
+                                            className="section-about-banner-reel"
                                             contentOverlay={null}>
                                             <ValidImage
                                                 src={imgReelConfig(
