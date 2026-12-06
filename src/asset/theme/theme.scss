@@ -550,6 +550,13 @@ a {text-decoration: none;}
   width: 100%;
 }
 
+.section-about-banner-reel {
+  height: 585px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  @extend .img-cover-general;
+}
 
 @import 'base/_typography';
 @import 'base/_navbar';
