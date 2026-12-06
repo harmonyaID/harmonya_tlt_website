@@ -6,7 +6,7 @@ import { ReactNode } from 'react'
 import FormInput from '@/component/form/FormInput'
 import usePropertyVariantBooking from '@/page/propertyVariant/hook/usePropertyVariantBooking.hook'
 import { formatMoney } from '@/helper/guestyBooking.helper'
-import { formatAUD } from '@/helper/currency.helper'
+import { currencyHelper } from '@/helper/currency.helper'
 import FormCheckbox from '@/component/form/FormCheckBox'
 import {
     IconCalendar,
@@ -113,7 +113,13 @@ const PropertyVariantBookingBookeasy = ({
                                 <div className="border-bottom hstack justify-content-between py-2">
                                     <LabelForm>Price</LabelForm>
                                     <p className="m-0 fs-20 fw-semibold font-tt-drugs color-555">
-                                        {formatAUD(formRequest.pricePerNight)}
+                                        {currencyHelper(
+                                            formRequest.pricePerNight,
+                                            {
+                                                currency:
+                                                    propertyVariant.currency,
+                                            },
+                                        )}
                                         <span className="fw-light fs-16">
                                             /Night
                                         </span>
@@ -179,7 +185,9 @@ const PropertyVariantBookingBookeasy = ({
                                 <LabelForm>Total</LabelForm>
                                 <div className="text-end">
                                     <p className="m-0 fs-24 fw-semibold font-tt-drugs color-555">
-                                        {formatAUD(formRequest.total)}
+                                        {currencyHelper(formRequest.total, {
+                                            currency: propertyVariant.currency,
+                                        })}
                                     </p>
                                     <p
                                         className="m-0 fs-14 fw-light"
@@ -204,12 +212,14 @@ const PropertyVariantBookingBookeasy = ({
                                     </div>
                                     <p className="m-0 fs-14 color-555">
                                         You&#39;ll pay{' '}
-                                        {formatAUD(formRequest.total)}. The
-                                        price displayed is an estimation based
-                                        on the current exchange rate. The amount
-                                        you&#39;ll pay may change based on the
-                                        exchange rate at the moment of the final
-                                        payment.
+                                        {currencyHelper(formRequest.total, {
+                                            currency: propertyVariant.currency,
+                                        })}
+                                        . The price displayed is an estimation
+                                        based on the current exchange rate. The
+                                        amount you&#39;ll pay may change based
+                                        on the exchange rate at the moment of
+                                        the final payment.
                                     </p>
                                 </div>
                             )}

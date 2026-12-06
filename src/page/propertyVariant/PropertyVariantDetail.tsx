@@ -16,7 +16,7 @@ import PropertyVariantBooking from '@/page/propertyVariant/container/PropertyVar
 import AvailabilityCalendar from '@/component/general/AvailabilityCalendar'
 import usePropertyAvailabilityCalendar from '@/page/property/hook/usePropertyAvailabilityCalendar'
 import useLocationCoordinate from '@/hook/useLocationCoordinate.hook'
-import PropertySectionTab from '@/page/property/component/PropertySectionTab'
+import PropertySectionTab from '@/common/dataFeature/tab/PropertySectionTab'
 import PropertyVariantBookingBookeasy from '@/page/propertyVariant/container/PropertyVariantBookingBookeasy'
 import {
     SOURCE_TYPE_BOOKEASY_ID,

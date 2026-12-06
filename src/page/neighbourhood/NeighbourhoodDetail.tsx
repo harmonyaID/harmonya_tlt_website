@@ -31,6 +31,7 @@ import { PROPERTY_PATH } from '@/config/pagePath.config'
 import { getListExpArea } from '@/service/api/experience.api'
 import { isSuccess } from '@/helper/base/condition.helper'
 import { useEffect, useState } from 'react'
+import PropertySectionTab from '@/common/dataFeature/tab/PropertySectionTab'
 
 const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
     const [otherAreas, setOtherAreas] = useState([])
@@ -55,6 +56,18 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
         return html.replace(/<[^>]*>/g, '').trim()
     }
 
+    const tabs = [
+        { id: 'gettingHere', label: 'Getting Here', show: true },
+        { id: 'thingsToSeeAndDo', label: 'Things to See & Do', show: true },
+        { id: 'eatAndDrink', label: 'Eat & Drink', show: true },
+        { id: 'stay', label: 'Stay', show: true },
+        {
+            id: 'exploreNeighbourhood',
+            label: 'Explore Neighborhood',
+            show: true,
+        },
+    ]
+
     useEffect(() => {
         _handleGetOtherArea()
     }, [])
@@ -67,7 +80,12 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                     image: detail?.banner,
                 }}
             />
-            <div className="section-space-small">
+
+            <div className="mt-5">
+                <PropertySectionTab tabs={tabs} isCenter />
+            </div>
+
+            <div className="section-space-small mt-70" id="gettingHere">
                 <div className="container">
                     <div className="row g-5">
                         <div className="col-md-6">
@@ -79,47 +97,44 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                 {detail?.customInformations?.[0]?.customInformations?.map(
                                     (info, idx) => (
                                         <div
-                                            className="m-0 fs-20 color-555 border-bottom py-4"
+                                            className="m-0 fs-20 color-555 border-bottom py-4 hstack gap-4"
                                             key={idx}>
-                                            <span className="fw-medium text-nowrap">
-                                                {info.name}:
-                                            </span>
-                                            <RenderHtml html={info.value} />
+                                            <div>
+                                                <ValidImage
+                                                    alt={info.name}
+                                                    src={info.icon}
+                                                    width={45}
+                                                    height={45}
+                                                />
+                                            </div>
+                                            <div>
+                                                <span
+                                                    className="text-nowrap"
+                                                    style={{
+                                                        fontWeight: '700',
+                                                    }}>
+                                                    {info.name}:
+                                                </span>{' '}
+                                                {info.value}
+                                            </div>
                                         </div>
                                     ),
                                 )}
                             </div>
                         </div>
                         <div className="col-md-6">
-                            <div className="position-relative">
-                                <div
-                                    className="overflow-hidden position-relative"
-                                    style={{
-                                        maxWidth: '520px',
-                                        height: '583px',
-                                    }}>
-                                    <ValidImage
-                                        alt=""
-                                        src={detail?.featuredImage}
-                                        fill
-                                        className="object-fit-cover"
-                                    />
-                                </div>
-                                <div
-                                    className="overflow-hidden position-absolute"
-                                    style={{
-                                        width: '383px',
-                                        height: '261px',
-                                        right: '0',
-                                        bottom: '-100px',
-                                    }}>
-                                    <ValidImage
-                                        alt=""
-                                        src={detail?.banner}
-                                        fill
-                                        className="object-fit-cover"
-                                    />
-                                </div>
+                            <div
+                                className="overflow-hidden position-relative"
+                                style={{
+                                    maxWidth: '658px',
+                                    height: '771px',
+                                }}>
+                                <ValidImage
+                                    alt=""
+                                    src={detail?.featuredImage}
+                                    fill
+                                    className="object-fit-cover"
+                                />
                             </div>
                         </div>
                     </div>
@@ -134,7 +149,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                 </div>
             </div>
 
-            <div className="section-space-small">
+            <div className="section-space-small" id="thingsToSeeAndDo">
                 <div className="container">
                     <div className="w-75">
                         <h1 className="fs-48 font-tt-drugs text-uppercase color-555">
@@ -215,7 +230,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                 </div>
             </div>
 
-            <div className="section-space-small">
+            <div className="section-space-small" id="eatAndDrink">
                 <div className="container">
                     <div className="hstack justify-content-between">
                         <h1 className="text-uppercase fs-48 font-tt-drugs color-555">
@@ -316,7 +331,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                 </div>
             </div>
 
-            <div className="section-space-small bg-neutral-100">
+            <div className="section-space-small bg-neutral-100" id="stay">
                 <div className="container">
                     <div className="hstack justify-content-between">
                         <h1 className="text-uppercase fs-48 font-tt-drugs color-555">
@@ -363,7 +378,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                             content={(vm) => {
                                 const { slug } = vm.seo || {}
                                 const listDetail = slug
-                                    ? 'stay/' + slugify(slug)
+                                    ? '/stay/' + slugify(slug)
                                     : '#'
 
                                 const fineAmenities = (passName: string) => {
@@ -484,7 +499,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                 </div>
             </div>
 
-            <div className="section-space-small">
+            <div className="section-space-small" id="exploreNeighbourhood">
                 <div className="container">
                     <h1 className="text-uppercase text-center fs-48 font-tt-drugs color-555">
                         Explore further

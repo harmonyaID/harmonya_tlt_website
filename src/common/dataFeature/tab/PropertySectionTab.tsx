@@ -21,8 +21,10 @@ const getNavbarOffset = () => {
 
 const PropertySectionTab = ({
     tabs = [],
+    isCenter = false,
 }: {
     tabs?: PropertySectionTabItem[]
+    isCenter?: boolean
 }) => {
     const [activeId, setActiveId] = useState(tabs[0]?.id || '')
     const listRef = useRef<HTMLDivElement>(null)
@@ -103,7 +105,13 @@ const PropertySectionTab = ({
     return (
         <div className="property-section-tab">
             <div className="container">
-                <div className="property-section-tab-list" ref={listRef}>
+                <div
+                    className={
+                        isCenter
+                            ? 'property-section-tab-list-center'
+                            : 'property-section-tab-list'
+                    }
+                    ref={listRef}>
                     {tabs.map((tab) => (
                         <button
                             type="button"

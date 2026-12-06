@@ -22,7 +22,7 @@ import { URL_GOOGLE_MAPS_DIRECTION } from '@/config/url.config'
 import PropertyAccommodation from '@/page/property/component/PropertyAccommodation'
 import PropertyFeatureList from '@/page/property/component/PropertyFeatureList'
 import PropertyReviewSlider from '@/page/property/component/PropertyReviewSlider'
-import PropertySectionTab from '@/page/property/component/PropertySectionTab'
+import PropertySectionTab from '@/common/dataFeature/tab/PropertySectionTab'
 import PropertyVariantBookingBookeasy from '@/page/propertyVariant/container/PropertyVariantBookingBookeasy'
 import {
     SOURCE_TYPE_BOOKEASY_ID,
