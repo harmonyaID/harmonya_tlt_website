@@ -140,42 +140,46 @@ const SectionContentAndImage = ({
 
 const SectionExpMain = ({ list = [] }: { list?: any }) => {
     const pathname = usePathname() || '/'
-    console.log('list: ', list)
-    console.log('pathname: ', pathname)
+    // console.log('list: ', list)
+    // console.log('pathname: ', pathname)
 
     return (
         <>
             {list.length > 0 ? (
                 <>
-                    {list.map((vm: any, index: number) => {
-                        const number = index + 1
-                        const isSectionImageAndContent = number % 2 !== 0
-                        const { slug } = vm?.seo || {}
+                    {list
+                        ?.sort((a, b) => a.order - b.order)
+                        ?.map((vm: any, index: number) => {
+                            const number = index + 1
+                            const isSectionImageAndContent = number % 2 !== 0
+                            const { slug } = vm?.seo || {}
 
-                        const dataProps = {
-                            title: vm.name || '',
-                            subTitle: '',
-                            description: vm.description || '',
-                            link: slug ? pathname + '/' + slugify(slug) : '#',
-                            image: vm.featuredImage || '',
-                        }
+                            const dataProps = {
+                                title: vm.name || '',
+                                subTitle: '',
+                                description: vm.description || '',
+                                link: slug
+                                    ? pathname + '/' + slugify(slug)
+                                    : '#',
+                                image: vm.featuredImage || '',
+                            }
 
-                        if (isSectionImageAndContent) {
+                            if (isSectionImageAndContent) {
+                                return (
+                                    <SectionImageAndContent
+                                        key={index}
+                                        {...dataProps}
+                                    />
+                                )
+                            }
+
                             return (
-                                <SectionImageAndContent
+                                <SectionContentAndImage
                                     key={index}
                                     {...dataProps}
                                 />
                             )
-                        }
-
-                        return (
-                            <SectionContentAndImage
-                                key={index}
-                                {...dataProps}
-                            />
-                        )
-                    })}
+                        })}
                 </>
             ) : null}
 
