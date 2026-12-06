@@ -8,7 +8,10 @@ import IconPropertyBad from '@/component/icon/IconPropertyBad'
 import IconPropertyBath from '@/component/icon/IconPropertyBath'
 import IconPropertyGuest from '@/component/icon/IconPropertyGuest'
 import PropertyAmities from '@/page/property/component/PropertyAmities'
-import { MAX_PROPERTY_COMPARE } from '@/page/property/hook/usePropertyCompare'
+import {
+    MAX_PROPERTY_COMPARE,
+    getCompareId,
+} from '@/page/property/hook/usePropertyCompare'
 import actionModal from '@/helper/base/actionModal.helper'
 
 const plural = (value: number, label: string) =>
@@ -90,7 +93,7 @@ const PropertyCompareModal = ({
                                 {list.map((vm) => (
                                     <div
                                         className="col-md-4 property-compare-col"
-                                        key={vm.guestyId}>
+                                        key={getCompareId(vm)}>
                                         <div className="vstack h-100 px-md-3 py-3 py-md-0">
                                             <div className="property-compare-image">
                                                 <ValidImage
@@ -108,7 +111,7 @@ const PropertyCompareModal = ({
                                                     className="property-compare-remove"
                                                     aria-label="Remove from compare"
                                                     onClick={() =>
-                                                        onRemove(vm.guestyId)
+                                                        onRemove(getCompareId(vm))
                                                     }>
                                                     <X size={14} />
                                                 </button>

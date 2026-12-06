@@ -35,6 +35,8 @@ import ValidImage from '@/component/general/ValidImage'
 import { Check } from 'feather-icons-react'
 import usePropertyCompare, {
     MAX_PROPERTY_COMPARE,
+    MIN_PROPERTY_COMPARE,
+    getCompareId,
 } from '@/page/property/hook/usePropertyCompare'
 import PropertyCompareModal from '@/page/property/component/PropertyCompareModal'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
@@ -167,7 +169,7 @@ const SectionListProperty = () => {
                                         ? pathname + '/' + slugify(slug)
                                         : '#'
 
-                                    const guestyId = vm?.guestyId || ''
+                                    const guestyId = getCompareId(vm)
                                     const isSelected = _isSelected(guestyId)
                                     // tanpa guestyId tidak bisa di-compare
                                     const isCompareDisabled =
@@ -190,7 +192,14 @@ const SectionListProperty = () => {
                                             key={index}>
                                             <Link
                                                 className="w-100 vstack gap-3 text-grey-200 position-relative wp-hover-image overflow-hidden property-card-slider"
-                                                href={listDetail || '#'}>
+                                                href={listDetail || '#'}
+                                                onClick={(e) => {
+                                                    // mode compare: klik card = pilih/batal pilih, bukan ke detail
+                                                    if (!isCompareMode) return
+                                                    e.preventDefault()
+                                                    if (!isCompareDisabled)
+                                                        _toggleSelect(guestyId)
+                                                }}>
                                                 <WrapImageHoverOverlay
                                                     className="banner"
                                                     contentOverlay={
@@ -380,7 +389,8 @@ const SectionListProperty = () => {
             {isCompareMode ? (
                 <div className="property-compare-bar font-tt-drugs">
                     <p className="mb-0 fs-14 text-grey-400">
-                        {selectedIds.length}/{MAX_PROPERTY_COMPARE} selected
+                        {selectedIds.length}/{MAX_PROPERTY_COMPARE} selected (min{' '}
+                        {MIN_PROPERTY_COMPARE})
                     </p>
                     {selectedIds.length ? (
                         <button
@@ -392,7 +402,9 @@ const SectionListProperty = () => {
                     ) : null}
                     <BtnPrimary
                         className="rounded-pill px-4 text-uppercase fs-14"
-                        isDisabled={selectedIds.length < 2}
+                        isDisabled={
+                            selectedIds.length < MIN_PROPERTY_COMPARE
+                        }
                         handle={_handleCompare}>
                         Compare
                     </BtnPrimary>
