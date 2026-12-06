@@ -165,15 +165,14 @@ const SectionHomeExclusiveStay = ({
 
                                         <div className="">
                                             <p className="fs-20 text-primary mb-0">
-                                                {dataElement?.category?.name ||
-                                                    ''}
+                                                {dataElement?.type?.name || ''}
                                             </p>
 
                                             <p className="fs-24 mb-1 wp-font-tt-drugs desc-two-line">
                                                 {dataElement?.nickname || ''}
                                             </p>
                                             <p className="fs-13 wp-font-tt-drugs mb-3">
-                                                {dataElement?.description || ''}
+                                                {dataElement?.area?.name || ''}
                                             </p>
 
                                             <div className="hstack gap-3 flex-wrap mb-3 text-grey-200">
