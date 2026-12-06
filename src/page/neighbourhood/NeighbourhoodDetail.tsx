@@ -77,7 +77,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
             <SectionHeroSecondInfo
                 content={{
                     title: detail?.name,
-                    image: detail?.banner,
+                    image: detail?.featuredImage,
                 }}
             />
 
@@ -131,7 +131,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                 }}>
                                 <ValidImage
                                     alt=""
-                                    src={detail?.featuredImage}
+                                    src={detail?.banner}
                                     fill
                                     className="object-fit-cover"
                                 />
