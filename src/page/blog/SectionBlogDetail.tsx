@@ -18,6 +18,21 @@ import { useState, useEffect } from 'react'
 import ValidImage from '@/component/general/ValidImage'
 import Link from 'next/link'
 import { trackVisitor } from '@/service/api/contentPage.api'
+import SliderBannerWithTopNav from '@/component/swiperSlide/SliderBannerWithTopNav'
+import { slugify } from '@/helper/slugify.helper'
+import { WrapImageHoverOverlay } from '@/component/general/WrapImage'
+import { BtnBasic, CodeIconArrow } from '@/component/general/Button'
+import { imgReelConfig } from '@/config/urlImage.config'
+import PropertyAmities from '@/page/property/component/PropertyAmities'
+import IconPropertyBad from '@/component/icon/IconPropertyBad'
+import IconPropertyGuest from '@/component/icon/IconPropertyGuest'
+import IconPropertyEat from '@/component/icon/IconPropertyEat'
+import IconPropertyPool from '@/component/icon/IconPropertyPool'
+import {
+    IconPropertyBestPrice,
+    IconPropertyNewResort,
+} from '@/component/general/IconSvg'
+import { currencyHelper } from '@/helper/currency.helper'
 
 const SectionContent = ({
     children,
@@ -111,6 +126,169 @@ const SectionBlogDetail = ({ detail = {} }: { detail?: any }) => {
                                     className="render-content"
                                     html={detail?.content || ''}
                                 />
+
+                                {detail.properties?.length && (
+                                    <div className="vstack gap-3">
+                                        <h1 className="fs-32 font-tt-drugs">
+                                            Where to Stay{' '}
+                                        </h1>
+                                        <p className="m-0">
+                                            Whether you’re travelling solo, as a
+                                            couple, or with a group,we have
+                                            stays to match your pace. Wherever
+                                            you stay, everything you need is
+                                            within easy reach.
+                                        </p>
+
+                                        <div className="row g-4 p-5">
+                                            {detail?.properties?.map((vm) => {
+                                                const { slug } = vm.seo || {}
+                                                const listDetail = slug
+                                                    ? 'stay/' + slugify(slug)
+                                                    : '#'
+
+                                                const fineAmenities = (
+                                                    passName: string,
+                                                ) => {
+                                                    return vm?.fineAmenities
+                                                        ? vm.fineAmenities.some(
+                                                              (v) =>
+                                                                  v.name ===
+                                                                  passName,
+                                                          )
+                                                        : false
+                                                }
+
+                                                return (
+                                                    <div
+                                                        key={vm.id}
+                                                        className="col-md-4">
+                                                        <Link
+                                                            className="w-100 vstack gap-3 text-grey-200 position-relative wp-hover-image overflow-hidden property-card-slider"
+                                                            href={
+                                                                listDetail ||
+                                                                '#'
+                                                            }>
+                                                            <div
+                                                                style={{
+                                                                    width: 'auto',
+                                                                    height: '177px',
+                                                                }}
+                                                                className="overflow-hidden position-relative">
+                                                                <WrapImageHoverOverlay
+                                                                    className="h-100"
+                                                                    contentOverlay={
+                                                                        <div className="h-100 w-100 d-flex justify-content-center align-items-center">
+                                                                            <BtnBasic className="btn-outline-white rounded-pill">
+                                                                                <div className="hstack align-items-center gap-1">
+                                                                                    Explore{' '}
+                                                                                    <CodeIconArrow />
+                                                                                </div>
+                                                                            </BtnBasic>
+                                                                        </div>
+                                                                    }>
+                                                                    <ValidImage
+                                                                        src={imgReelConfig(
+                                                                            vm.coverPhoto ||
+                                                                                '',
+                                                                        )}
+                                                                        alt={
+                                                                            vm?.nickname ||
+                                                                            'Experience'
+                                                                        }
+                                                                        fill
+                                                                        className="object-fit-cover"
+                                                                    />
+                                                                </WrapImageHoverOverlay>
+                                                            </div>
+                                                            <div>
+                                                                <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2 text-truncate">
+                                                                    {
+                                                                        vm?.nickname
+                                                                    }
+                                                                </p>
+                                                            </div>
+                                                            <div className="hstack gap-3 flex-wrap mb-1 text-grey-200">
+                                                                <PropertyAmities
+                                                                    icon={
+                                                                        <IconPropertyBad />
+                                                                    }
+                                                                    value={
+                                                                        // vm?.rooms
+                                                                        //     ? countTotalBeds(
+                                                                        //           vm.rooms,
+                                                                        //       )
+                                                                        //     : '0'
+                                                                        vm?.bedrooms ||
+                                                                        '0'
+                                                                    }
+                                                                />
+                                                                <PropertyAmities
+                                                                    icon={
+                                                                        <IconPropertyGuest />
+                                                                    }
+                                                                    value={
+                                                                        vm.occupancy ||
+                                                                        '0'
+                                                                    }
+                                                                />
+                                                                {fineAmenities(
+                                                                    'Dine In',
+                                                                ) ? (
+                                                                    <PropertyAmities
+                                                                        icon={
+                                                                            <IconPropertyEat />
+                                                                        }
+                                                                        value="Dine In"
+                                                                    />
+                                                                ) : null}
+                                                                {fineAmenities(
+                                                                    'Pool',
+                                                                ) ? (
+                                                                    <PropertyAmities
+                                                                        icon={
+                                                                            <IconPropertyPool />
+                                                                        }
+                                                                        value="Pool"
+                                                                    />
+                                                                ) : null}
+                                                            </div>
+                                                            <div>
+                                                                <p className="m-0 fs-14 color-555">
+                                                                    Starting
+                                                                    From
+                                                                </p>
+                                                                <p className="m-0 fs-20 font-tt-drugs">
+                                                                    {currencyHelper(
+                                                                        vm
+                                                                            ?.price
+                                                                            ?.weekdayBasePrice,
+                                                                        {
+                                                                            currency:
+                                                                                vm.currency,
+                                                                        },
+                                                                    )}
+                                                                </p>
+                                                            </div>
+
+                                                            {/*Label*/}
+                                                            <div className="position-absolute top-0 end-0 pe-3">
+                                                                <div className="hstack gap-3">
+                                                                    {vm.isPopular ? (
+                                                                        <IconPropertyBestPrice />
+                                                                    ) : null}
+                                                                    {vm.isNewVilla ? (
+                                                                        <IconPropertyNewResort />
+                                                                    ) : null}
+                                                                </div>
+                                                            </div>
+                                                        </Link>
+                                                    </div>
+                                                )
+                                            })}
+                                        </div>
+                                    </div>
+                                )}
                             </SectionContent>
 
                             <div className="row gx-3 gy-4 pt-5 align-items-center justify-content-between text-grey-500">
