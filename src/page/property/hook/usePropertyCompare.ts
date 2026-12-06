@@ -5,12 +5,20 @@ import { getPropertyList } from '@/service/api/property.api'
 import actionModal from '@/helper/base/actionModal.helper'
 import { MDPropertyCompare } from '@/config/modal.config'
 
+export const MIN_PROPERTY_COMPARE = 2
 export const MAX_PROPERTY_COMPARE = 3
+
+// Identifier yang dipakai untuk compare: 'propertyIds' (id CRM) atau
+// 'guestyIds' (id Guesty). Ganti nilai ini untuk beralih.
+export const COMPARE_PARAM: 'propertyIds' | 'guestyIds' = 'propertyIds'
+
+export const getCompareId = (vm: any): string =>
+    String((COMPARE_PARAM === 'propertyIds' ? vm?.id : vm?.guestyId) ?? '')
 
 const usePropertyCompare = () => {
     const [isCompareMode, setIsCompareMode] = useState(false)
 
-    // guestyId property yang dipilih untuk dibandingkan (maks 3)
+    // id property (sesuai COMPARE_PARAM) yang dipilih untuk dibandingkan (maks 3)
     const [selectedIds, setSelectedIds] = useState<string[]>([])
 
     const [compareList, setCompareList] = useState<any[]>([])
@@ -44,7 +52,7 @@ const usePropertyCompare = () => {
     const _clearSelected = () => setSelectedIds([])
 
     const _handleCompare = () => {
-        if (!selectedIds.length) return
+        if (selectedIds.length < MIN_PROPERTY_COMPARE) return
 
         setIsLoadingCompare(true)
         setCompareList([])
@@ -53,14 +61,14 @@ const usePropertyCompare = () => {
         getPropertyList({
             page: 1,
             limit: MAX_PROPERTY_COMPARE,
-            guestyIds: selectedIds,
+            [COMPARE_PARAM]: selectedIds,
         })
             .then((res) => {
                 const result: any[] = res?.result || []
 
                 // urutkan sesuai urutan user memilih
                 const sorted = selectedIds
-                    .map((id) => result.find((v) => v?.guestyId === id))
+                    .map((id) => result.find((v) => getCompareId(v) === id))
                     .filter(Boolean)
 
                 setCompareList(sorted)
@@ -76,7 +84,7 @@ const usePropertyCompare = () => {
     const _removeFromCompare = (guestyId?: string | null) => {
         if (!guestyId) return
 
-        const nextList = compareList.filter((v) => v?.guestyId !== guestyId)
+        const nextList = compareList.filter((v) => getCompareId(v) !== guestyId)
 
         setCompareList(nextList)
         setSelectedIds((prev) => prev.filter((id) => id !== guestyId))
