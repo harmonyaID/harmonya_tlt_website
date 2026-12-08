@@ -8,6 +8,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { imgReelConfig } from '@/config/urlImage.config'
 import ValidImage from '@/component/general/ValidImage'
+import { Navigation, Pagination } from 'swiper/modules'
+import 'swiper/css/pagination'
 import { setPropertyStayFilter } from '@/hook/usePropertyStayFilter.hook'
 
 const SectionHomeLiveTheIslandLife = ({
@@ -72,8 +74,30 @@ const SectionHomeLiveTheIslandLife = ({
                                 aria-labelledby="profile-tab">
                                 <SwipeSlideBanner
                                     items={vm.items}
+                                    // mobile (< 768px): panah diganti dots, card preview 1.5
+                                    classNameArrowLeft="d-none d-md-block"
+                                    classNameArrowRight="d-none d-md-block"
+                                    className="home-island-slider"
+                                    breakpoints={{
+                                        768: {
+                                            slidesPerView: 2,
+                                            spaceBetween: 20,
+                                        },
+                                        992: {
+                                            slidesPerView: 3,
+                                            spaceBetween: 24,
+                                        },
+                                        1200: {
+                                            slidesPerView: 4,
+                                            spaceBetween: 24,
+                                        },
+                                    }}
                                     swiperConfig={{
                                         loop: true,
+                                        slidesPerView: 1.5,
+                                        spaceBetween: 16,
+                                        modules: [Navigation, Pagination],
+                                        pagination: { clickable: true },
                                     }}
                                     contentElement={(dataElement: any) => (
                                         <>
@@ -112,10 +136,10 @@ const SectionHomeLiveTheIslandLife = ({
                                                 </WrapImageHoverOverlay>
 
                                                 <div className="">
-                                                    <p className="fs-24 wp-font-tt-drugs desc-two-line">
+                                                    <p className="fs-20 wp-font-tt-drugs font-tt-drugs desc-two-line">
                                                         {dataElement.title}
                                                     </p>
-                                                    <p className="fs-13 wp-font-tt-drugs mb-0">
+                                                    <p className="fs-13 text-grey-100 mb-0">
                                                         {
                                                             dataElement.description
                                                         }

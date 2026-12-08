@@ -16,7 +16,7 @@ const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
 
     return (
         <>
-            <section className="section-hero-general bg-green-800">
+            <section className="section-hero-general section-home-hero bg-green-800">
                 <div className="general-hero-full-screen">
                     <ValidImage
                         src={content.backgroundImage}
@@ -33,7 +33,7 @@ const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
                     <div className="row justify-content-center">
                         <div className="col-lg-12 text-white">
                             <div
-                                className="wp-font-tt-drugs wp-fw-300 fs-md-48 fs-32"
+                                className="wp-font-tt-drugs wp-fw-300 fs-md-48 fs-32 home-hero-title"
                                 dangerouslySetInnerHTML={{
                                     __html: content?.content || '',
                                 }}
@@ -155,7 +155,7 @@ const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
                                                 <BtnPrimary
                                                     type="button"
                                                     handle={_handleSearch}
-                                                    className="rounded-pill">
+                                                    className="rounded-pill home-hero-search-btn">
                                                     {content?.buttonText ||
                                                         'SEARCH'}
                                                 </BtnPrimary>

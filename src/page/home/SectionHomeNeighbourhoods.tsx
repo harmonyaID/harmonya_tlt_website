@@ -48,10 +48,10 @@ const SectionHomeNeighbourhoods = ({ content = {} }: PropsSectionContent) => {
                                     </WrapImageHoverOverlay>
 
                                     <div className="">
-                                        <p className="fs-24 wp-font-tt-drugs desc-two-line">
+                                        <p className="fs-20 wp-font-tt-drugs font-tt-drugs desc-two-line">
                                             {vm.title}
                                         </p>
-                                        <p className="fs-13 wp-font-tt-drugs mb-0">
+                                        <p className="fs-13 text-grey-100 mb-0">
                                             {vm.description}
                                         </p>
                                     </div>
