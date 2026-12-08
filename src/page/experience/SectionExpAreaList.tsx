@@ -23,7 +23,7 @@ const SectionExpAreaList = ({
             },
         })
 
-    console.log('list: ', list)
+    // console.log('list: ', list)
 
     return (
         <>
@@ -47,7 +47,7 @@ const SectionExpAreaList = ({
                                             <div className="exp-area-card-img wp-hover-image">
                                                 <ValidImage
                                                     src={imgReelConfig(
-                                                        vm.banner,
+                                                        vm.featuredImage,
                                                     )}
                                                     alt={vm.name || 'Area'}
                                                     fill
