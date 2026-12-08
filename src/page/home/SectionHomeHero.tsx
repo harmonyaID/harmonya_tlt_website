@@ -14,7 +14,7 @@ const SectionHomeHero = ({ content = {} }: { content?: any | {} }) => {
     console.log('SectionHomeHero: ', content)
 
     return (
-        <section className="section-hero-general bg-green-800">
+        <section className="section-hero-general section-home-hero bg-green-800">
             <VideoBackground
                 src={
                     content.isVideo &&
@@ -31,7 +31,7 @@ const SectionHomeHero = ({ content = {} }: { content?: any | {} }) => {
                 <div className="row justify-content-center">
                     <div className="col-lg-9 text-white">
                         <div
-                            className="wp-font-tt-drugs wp-fw-300"
+                            className="wp-font-tt-drugs wp-fw-300 home-hero-title"
                             dangerouslySetInnerHTML={{
                                 __html:
                                     content?.content ||
@@ -158,7 +158,7 @@ const SectionHomeHero = ({ content = {} }: { content?: any | {} }) => {
                                             <BtnPrimary
                                                 type="button"
                                                 handle={_handleSearch}
-                                                className="rounded-pill">
+                                                className="rounded-pill home-hero-search-btn">
                                                 {content?.buttonText ||
                                                     'SEARCH'}
                                             </BtnPrimary>

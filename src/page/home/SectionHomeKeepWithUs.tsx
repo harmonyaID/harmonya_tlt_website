@@ -48,7 +48,7 @@ const CardImage = ({
 const UIMoreInfo = ({ name = '' }: { name?: string }) => (
     <div className="position-absolute second-info top-0 end-0 pt-3 pe-3">
         <div className="">
-            <div className="bg-green-500 rounded-pill px-3 py-1 fs-16 text-white">
+            <div className="bg-green-500 rounded-pill px-3 py-1 fs-16 text-uppercase text-white">
                 {name}
             </div>
         </div>

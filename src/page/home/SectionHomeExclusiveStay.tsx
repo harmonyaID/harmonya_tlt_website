@@ -58,7 +58,7 @@ const SectionHomeExclusiveStay = ({
                         />
 
                         <BtnLinkBasic
-                            className="btn-outline-grey-200 rounded-pill"
+                            className="btn-outline-grey-200 font-tt-drugs text-uppercase rounded-pill"
                             href={content?.buttonLink || '#'}>
                             <BtnIcon>{content.buttonText}</BtnIcon>
                         </BtnLinkBasic>
