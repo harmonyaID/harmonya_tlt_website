@@ -1,0 +1,70 @@
+// Hero home (mobile): judul & search card disusun berurutan (flex), bukan
+// absolute, jadi tidak mungkin saling menimpa walau card tinggi.
+@include media-breakpoint-down(md) {
+  .section-home-hero {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    // bawah 96px: card tidak tertindih tombol WhatsApp (60px + offset 25px)
+    padding: 96px 0 96px;
+
+    // foto background hero (stay / property-result) tetap full screen:
+    // section tingginya auto (flex), jadi foto dibuat absolute memenuhi section
+    .general-hero-full-screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+
+      img {
+        position: absolute !important;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    // .content-hero-data-text-center = pembungkus judul di hero stay / property-result
+    .content-hero-position-default,
+    .content-hero-data-text-center,
+    .content-hero-position-bottom {
+      position: relative;
+      top: auto;
+      bottom: auto;
+      left: auto;
+      right: auto;
+    }
+
+    .content-hero-data-text-center {
+      height: auto;
+    }
+
+    // judul fluid: 1.75rem (layar kecil) -> 2.5rem
+    .content-hero-position-default,
+    .content-hero-data-text-center {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      // hanya teks utama hero
+      .home-hero-title {
+        h1, h2, h3, h4, h5, h6 {
+          font-size: clamp(1.75rem, 7vw, 2.5rem);
+          line-height: 1.2;
+        }
+      }
+    }
+
+    // hanya tombol search/booking full width
+    .home-hero-search-btn {
+      width: 100%;
+    }
+  }
+}

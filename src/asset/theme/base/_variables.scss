@@ -70,9 +70,9 @@ $theme-colors: (
         'white': #fff
 );
 
-$font-family-base: "Nonito", sans-serif;
-$font-family-sans-serif: "Nonito", sans-serif;
-$font-family-monospace: "Nonito", sans-serif;
+$font-family-base: var(--font-nunito-sans), "Nunito Sans", sans-serif;
+$font-family-sans-serif: var(--font-nunito-sans), "Nunito Sans", sans-serif;
+$font-family-monospace: "Nunito Sans", sans-serif;
 
 $font-weight-base:  300;
 

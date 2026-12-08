@@ -34,7 +34,7 @@ const SectionHomeDedication = ({ content = {} }: PropsSectionContent) => {
                             ) : null}
 
                             <RenderHtml
-                                className="text-tt-dgrup"
+                                className="wp-head-font-tt-drugs"
                                 html={content.content}
                             />
 
