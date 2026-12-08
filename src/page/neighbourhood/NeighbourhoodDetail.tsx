@@ -74,13 +74,6 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
 
     return (
         <>
-            <SectionHeroSecondInfo
-                content={{
-                    title: detail?.name,
-                    image: detail?.featuredImage,
-                }}
-            />
-
             <div className="mt-5">
                 <PropertySectionTab tabs={tabs} isCenter />
             </div>
