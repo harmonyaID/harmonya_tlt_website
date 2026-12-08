@@ -1,10 +1,18 @@
 import { ReactNode } from 'react'
 import '@/asset/theme/theme.scss'
 import Script from 'next/script'
+import { Nunito_Sans } from 'next/font/google'
 
 import RootClientProviders from '@/component/layout/RootClientProvider.layout'
 
 const GTM_ID = 'GTM-XXXXXXX'
+
+const nunitoSans = Nunito_Sans({
+    subsets: ['latin'],
+    weight: ['300', '400', '600', '700'],
+    display: 'swap',
+    variable: '--font-nunito-sans',
+})
 
 export default function RootLayout({
     children,
@@ -12,7 +20,7 @@ export default function RootLayout({
     children: ReactNode
 }>) {
     return (
-        <html lang="en" className="">
+        <html lang="en" className={nunitoSans.variable}>
             <head>
                 <link rel="icon" href="/favicon-tlt.png" sizes="any" />
             </head>
