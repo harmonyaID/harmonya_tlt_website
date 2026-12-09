@@ -404,6 +404,7 @@ a {text-decoration: none;}
     left: 0;
     right: 0;
     top: 30%;
+    max-height: 513px;
   }
 
   .blog-thumbnail-first {
@@ -421,12 +422,38 @@ a {text-decoration: none;}
     position: absolute;
     left: 0;
     right: 0;
+    top: auto;
     bottom: 0;
+    max-height: 513px;
+    overflow: hidden;
   }
 
   .blog-thumbnail-first {
     height: 320px;
-    min-height: 60vh;
+    min-height: min(60vh, 513px);
+    max-height: 513px;
+  }
+
+  @media (min-width: 768px) {
+    // fixed row height so both columns fill it and the text can be centered
+    .content-blog-first > .row {
+      height: min(60vh, 513px);
+      min-height: 320px;
+      // wrap makes the flex line grow with the tallest column; nowrap makes
+      // the columns stretch to the row height instead
+      flex-wrap: nowrap;
+
+      > [class*='col-'] {
+        min-height: 0;
+        height: 100%;
+      }
+    }
+
+    .blog-thumbnail-first {
+      height: 100%;
+      min-height: 0;
+      max-height: none;
+    }
   }
 }
 

@@ -76,7 +76,7 @@ const FormTimePicker: FC<FormInputTimePickerProps> = (props) => {
         instance.minuteElement?.removeAttribute('required')
         const container = instance.calendarContainer
 
-        if (container.querySelector('.btn-flatpickr-clear') === null) {
+        if (container?.querySelector('.btn-flatpickr-clear') === null) {
             const clearButton = document.createElement('div')
             clearButton.classList.add(
                 'btn-flatpickr-clear',

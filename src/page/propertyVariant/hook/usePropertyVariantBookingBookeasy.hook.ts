@@ -28,6 +28,7 @@ const bookingParam = {
     flexibleMonth: '',
     flexibleYear: '',
     adultCount: 1,
+    childCount: 0,
     childrenAges: [1],
     comments: '',
     currency: '',
@@ -87,7 +88,8 @@ const usePropertyVariantBookingBookeasy = (propertyVariant: any) => {
     const _handleSubmit = () => {
         setIsLoading(true)
 
-        const countryCode = parsePhoneNumber(formRequest.mobileNumber)?.countryCallingCode || ''
+        const countryCode =
+            parsePhoneNumber(formRequest.mobileNumber)?.countryCallingCode || ''
 
         createPropertyInquiryForm({
             ...formRequest,

@@ -44,7 +44,7 @@ const SectionBlogHero = ({
             </div>
 
             <div className="container content-blog-first z-1">
-                <Link href={url || '#'} className="row g-0 wp-hover-image">
+                <Link href={url || '#'} className="row g-0">
                     <div className="col-md-6">
                         <WrapImageHoverOverlay className="overflow-hidden position-relative w-100 blog-thumbnail-first">
                             <ValidImage
@@ -58,8 +58,8 @@ const SectionBlogHero = ({
                         </WrapImageHoverOverlay>
                     </div>
                     <div className="col-md-6">
-                        <div className="bg-green-400 text-white py-5 px-5 vstack justify-content-center h-100">
-                            <div className="vstack gap-3">
+                        <div className="bg-green-400 text-white py-5 px-5 h-100  w-100 overflow-hidden">
+                            <div className="vstack gap-3 h-100 justify-content-center">
                                 <p className="font-tt-drugs text-uppercase mb-0 fs-20">
                                     {actionFormatDateStrict(
                                         blog.publishedAt,
