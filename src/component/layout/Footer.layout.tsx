@@ -5,6 +5,7 @@ import Link from 'next/link'
 import LogoWhite from '@/asset/image/navbar/logo-white.svg'
 import IconIG from '@/asset/image/footer/footer-icon-ig.svg'
 import IconFB from '@/asset/image/footer/footer-icon-fb.svg'
+import IconTiktok from '@/asset/image/footer/footer-icon-tiktok.svg'
 import IconYoutube from '@/asset/image/footer/footer-icon-youtube.svg'
 import {
     ABOUT_US_PATH,
@@ -52,6 +53,7 @@ const iconMap = {
     youtube: IconYoutube,
     instagram: IconIG,
     facebook: IconFB,
+    tiktok: IconTiktok,
 }
 
 const FooterLayout = () => {
