@@ -28,6 +28,25 @@ const BoatTransferCard = ({
 }) => {
     const detailPath = `${BOAT_TRANSFERS_PATH}/${boat?.seo?.slug}`
 
+    const splitPercentage = (value?: string) => {
+        if (!value)
+            return {
+                before: null,
+                after: null,
+            }
+
+        const match = value.match(/(\d+(?:\.\d+)?%)(.*)/)
+
+        return {
+            before: match?.[1] ?? value,
+            after: match?.[2] ?? '',
+        }
+    }
+
+    const { before: percentage, after: labelPercent } = splitPercentage(
+        boat.promoLabel,
+    )
+
     return (
         <div
             className="vstack gap-4 position-relative"
@@ -35,11 +54,28 @@ const BoatTransferCard = ({
             {boat?.promoLabel && (
                 <div className="position-absolute top-0 end-20 z-1">
                     <div className="boat-transfer-card-promo text-white font-tt-drugs text-center">
-                        {boat?.promoLabel?.split(' ')?.map((vm, index) => (
-                            <p className="m-0 fs-12 text-uppercase" key={index}>
-                                {vm}
+                        {percentage && (
+                            <p
+                                className="m-0 text-uppercase fw-medium"
+                                style={{
+                                    fontSize: '25px',
+                                    lineHeight: '20px',
+                                    letterSpacing: '3%',
+                                }}>
+                                {percentage}
                             </p>
-                        ))}
+                        )}
+
+                        {labelPercent && (
+                            <p
+                                className="m-0 text-uppercase"
+                                style={{
+                                    fontSize: '12.7px',
+                                    letterSpacing: '6%',
+                                }}>
+                                {labelPercent}
+                            </p>
+                        )}
                     </div>
                 </div>
             )}
