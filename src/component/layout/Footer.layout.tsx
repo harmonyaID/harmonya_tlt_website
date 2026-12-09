@@ -104,9 +104,7 @@ const FooterLayout = () => {
                             <div className="col-lg">
                                 <p className="fs-20 mb-0">OUR OFFICE</p>
                                 <p className="fs-16">
-                                    {formatPhoneNumberIntl(
-                                        __webInformation?.phones?.[0]?.phone,
-                                    )}
+                                    {__webInformation?.phones?.[0]?.phone}
                                 </p>
 
                                 <p className="fs-14 mb-0">
