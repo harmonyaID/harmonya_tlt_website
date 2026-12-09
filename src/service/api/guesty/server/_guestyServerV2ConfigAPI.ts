@@ -3,9 +3,35 @@
 // =====================================================================
 import axios from 'axios'
 import { clearCookie, getToken } from '@/service/api/guesty/_guestyConfigAPI'
+import {
+    HEADER_TOKEN_GUESTY_DEBUG,
+    saveGuestyTokenDebug,
+} from '@/helper/guestyTokenDebug.helper'
 
 // ---------- via server (/api/v2/guesty) ----------
 const guestyServerV2Api = axios.create({ baseURL: '/api/v2/guesty' })
+
+// kirim token ke proxy: Authorization: Bearer <token>
+// token = cookie (masih berlaku) atau ambil baru dari BE saat expired.
+// gagal ambil token -> tetap kirim tanpa header, server coba ambil sendiri
+guestyServerV2Api.interceptors.request.use(async (config) => {
+    const token = await getToken().catch(() => '')
+    if (token) config.headers.Authorization = `Bearer ${token}`
+    return config
+})
+
+// debug (dev saja): token yang dipakai proxy -> localStorage
+guestyServerV2Api.interceptors.response.use(
+    (res) => {
+        saveGuestyTokenDebug(res?.headers?.[HEADER_TOKEN_GUESTY_DEBUG], 'proxy')
+        return res
+    },
+    (error) => {
+        // token ditolak Guesty -> hapus cookie, request berikutnya ambil baru dari BE
+        if (error?.response?.status === 401) clearCookie()
+        return Promise.reject(error)
+    },
+)
 
 export const guestyServerV2Get = (
     endpoint: string,

@@ -191,6 +191,7 @@ a {text-decoration: none;}
 // IMAGE'S SIZE (HEIGHT)
 .img-h-332px {height: 332px;}
 .img-h-392px {height: 392px;}
+.ratio-blog-portrait {aspect-ratio: 378 / 480; width: 100%;}
 
 
 // GENERAL
@@ -514,6 +515,18 @@ a {text-decoration: none;}
   }
 }
 
+// Experience => Browse Locations (halaman area)
+.exp-browse-location-img {
+  height: 333px;
+  img {
+    width: 100%;
+    object-fit: cover;
+  }
+  .overlay-area {
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+}
+
 // About Us
 .gx-120 {
   --bs-gutter-x: 120px;
@@ -583,6 +596,11 @@ a {text-decoration: none;}
   position: relative;
   overflow: hidden;
   @extend .img-cover-general;
+}
+
+.property-stay-highlight-banner {
+  height: 460px !important;
+  width: 100%;
 }
 
 @import 'base/_typography';

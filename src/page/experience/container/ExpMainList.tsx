@@ -15,17 +15,23 @@ import Pagination from '@/component/general/Pagination'
 import InfoNotAvailable from '@/component/general/InfoEmpty'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
 import ValidImage from '@/component/general/ValidImage'
+import SectionExpBlogByType from '@/page/experience/SectionExpBlogByType'
+import SectionExpBrowseLocation from '@/page/experience/SectionExpBrowseLocation'
 
 const ExpMainList = ({
     title = '',
     className = '',
     configSearch = {},
     isOnlyPathname = false,
+    typeId = '',
+    areaId = '',
 }: {
     title?: string
     className?: string
     configSearch?: object
     isOnlyPathname?: boolean
+    typeId?: string | number
+    areaId?: string | number
 }) => {
     const pathname = usePathname() || '/'
 
@@ -126,6 +132,12 @@ const ExpMainList = ({
                     )}
                 </div>
             </section>
+
+            {/*Section Blog by Area TypeId*/}
+            <SectionExpBlogByType typeId={typeId} />
+
+            {/*Section BROWSE LOCATIONS*/}
+            <SectionExpBrowseLocation typeId={typeId} areaId={areaId} />
         </>
     )
 }

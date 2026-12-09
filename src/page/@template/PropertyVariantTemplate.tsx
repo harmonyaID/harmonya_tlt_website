@@ -11,7 +11,12 @@ import PropertyVariantResult from '@/page/propertyVariant/PropertyVariantResult'
 import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const PropertyVariantTemplate = async ({ content }: PropsSectionContent) => {
-    const { SECTION1 = {}, SECTION2 = {} } = content?.content || {}
+    // konten CMS halaman stay (lihat src/app/property-result/page.tsx)
+    const {
+        SECTION1 = {},
+        SECTION2 = {},
+        SECTION3 = {},
+    } = content?.content || {}
 
     console.log('content: ', content)
 
@@ -27,8 +32,8 @@ const PropertyVariantTemplate = async ({ content }: PropsSectionContent) => {
             {/*<SectionListProperty />*/}
             {/* filter search dari state hero (bukan query URL) */}
             <PropertyVariantResult />
-            <SectionPropertyHighlight />
-            <SectionPropertyOffer list={offers} />
+            <SectionPropertyHighlight content={SECTION2} />
+            <SectionPropertyOffer content={SECTION3} list={offers} />
             <FooterNewsLatterStaticLayout />
             <FooterLayout />
         </>
