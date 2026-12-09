@@ -157,7 +157,7 @@ const FooterLayout = () => {
                                                 <p className="mb-0">
                                                     <a
                                                         href={`mailto:${mail.email}`}
-                                                        className="text-white text-break fs-14">
+                                                        className="text-white text-nowrap fs-14">
                                                         {mail.email}
                                                     </a>
                                                 </p>
