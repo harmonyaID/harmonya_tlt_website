@@ -66,17 +66,34 @@ const PropertyVariantBookingBookeasy = ({
                                 />
                             </div>
                             <div className="border-bottomP pb-0">
-                                <LabelForm>Guest</LabelForm>
-                                <FormInput
-                                    name="adultCount"
-                                    placeholder="e.g 8"
-                                    className="form-property"
-                                    // type="number"
-                                    isNumberOnly
-                                    icon={<IconGuest />}
-                                    classNameIcon="position-absolute top-0 end-0"
-                                    value={formRequest.adultCount}
-                                />
+                                <div className="row">
+                                    <div className="col-md-6">
+                                        <LabelForm>Adult</LabelForm>
+                                        <FormInput
+                                            name="adultCount"
+                                            placeholder="e.g 8"
+                                            className="form-property"
+                                            // type="number"
+                                            isNumberOnly
+                                            icon={<IconGuest />}
+                                            classNameIcon="position-absolute top-0 end-0"
+                                            value={formRequest.adultCount}
+                                        />
+                                    </div>
+                                    <div className="col-md-6">
+                                        <LabelForm>Children</LabelForm>
+                                        <FormInput
+                                            name="childCount"
+                                            placeholder="e.g 8"
+                                            className="form-property"
+                                            // type="number"
+                                            isNumberOnly
+                                            icon={<IconGuest />}
+                                            classNameIcon="position-absolute top-0 end-0"
+                                            value={formRequest.childCount}
+                                        />
+                                    </div>
+                                </div>
                             </div>
                             <div className="border-bottomP pb-0">
                                 <LabelForm>Full Name</LabelForm>
