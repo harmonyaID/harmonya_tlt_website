@@ -5,6 +5,7 @@ import Link from 'next/link'
 import LogoWhite from '@/asset/image/navbar/logo-white.svg'
 import IconIG from '@/asset/image/footer/footer-icon-ig.svg'
 import IconFB from '@/asset/image/footer/footer-icon-fb.svg'
+import IconTiktok from '@/asset/image/footer/footer-icon-tiktok.svg'
 import IconYoutube from '@/asset/image/footer/footer-icon-youtube.svg'
 import {
     ABOUT_US_PATH,
@@ -52,6 +53,7 @@ const iconMap = {
     youtube: IconYoutube,
     instagram: IconIG,
     facebook: IconFB,
+    tiktok: IconTiktok,
 }
 
 const FooterLayout = () => {
@@ -102,9 +104,7 @@ const FooterLayout = () => {
                             <div className="col-lg">
                                 <p className="fs-20 mb-0">OUR OFFICE</p>
                                 <p className="fs-16">
-                                    {formatPhoneNumberIntl(
-                                        __webInformation?.phones?.[0]?.phone,
-                                    )}
+                                    {__webInformation?.phones?.[0]?.phone}
                                 </p>
 
                                 <p className="fs-14 mb-0">
@@ -157,7 +157,7 @@ const FooterLayout = () => {
                                                 <p className="mb-0">
                                                     <a
                                                         href={`mailto:${mail.email}`}
-                                                        className="text-white text-break fs-14">
+                                                        className="text-white text-nowrap fs-14">
                                                         {mail.email}
                                                     </a>
                                                 </p>

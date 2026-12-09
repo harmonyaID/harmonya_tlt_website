@@ -41,7 +41,7 @@ const OfferContentCard = ({
                 </WrapImageHoverOverlay>
 
                 <div className="pt-2">
-                    <p className="fs-24 mb-1 wp-font-tt-drugs desc-two-line text-neutral-900">
+                    <p className="fs-24 mb-1 font-tt-drugs desc-two-line text-neutral-900">
                         {title}
                     </p>
 
@@ -51,7 +51,7 @@ const OfferContentCard = ({
 
                     <RenderHtml
                         html={excerpt}
-                        className="mb-3 text-grey-400 fs-13"
+                        className="mb-3 text-grey-400 fs-16"
                     />
 
                     <div className="pt-2">

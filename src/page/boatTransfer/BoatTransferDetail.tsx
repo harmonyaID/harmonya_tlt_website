@@ -105,15 +105,18 @@ const BoatTransferDetail = ({ detail }: { detail: any }) => {
                         </TextReadMore>
 
                         <div className="hstack gap-2 mt-4 width-fit-content">
-                            <BtnLinkPrimary
-                                href="/boat-transfers/test-slug"
-                                isOutline
-                                className="rounded-pill fs-14 w-100 text-nowrap px-5">
-                                MORE DETAILS
-                            </BtnLinkPrimary>
+                            {detail?.priceFiles?.length > 0 && (
+                                <BtnLinkPrimary
+                                    target="_blank"
+                                    href={detail?.priceFiles?.[0]?.file || '#'}
+                                    isOutline
+                                    className="rounded-pill text-uppercase fs-14 w-100 text-nowrap px-5">
+                                    View Pricelist
+                                </BtnLinkPrimary>
+                            )}
                             <BtnPrimary
                                 handle={_handleBook}
-                                className="rounded-pill text-white fs-14 w-100 text-nowrap px-5">
+                                className="rounded-pill text-uppercase text-white fs-14 w-100 text-nowrap px-5">
                                 BOOK NOW
                             </BtnPrimary>
                         </div>

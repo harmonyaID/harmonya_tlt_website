@@ -22,6 +22,7 @@ import {
 import canonicalURLHelper from '@/helper/canonicalURL.helper'
 import { countTotalBeds } from '@/helper/count.helper'
 import ValidImage from '@/component/general/ValidImage'
+import { currencyHelper } from '@/helper/currency.helper'
 
 const SectionOfferDetail = ({ detail = {} }: { detail?: any }) => {
     const properties = detail?.properties || []
@@ -37,14 +38,14 @@ const SectionOfferDetail = ({ detail = {} }: { detail?: any }) => {
                 <div className="container">
                     <div className="row justify-content-center">
                         <div className="col-md-10 wp-content-blog">
-                            {detail?.excerpt ? (
-                                <SectionContent>
-                                    <RenderHtml
-                                        className="render-content"
-                                        html={detail.excerpt}
-                                    />
-                                </SectionContent>
-                            ) : null}
+                            {/*{detail?.excerpt ? (*/}
+                            {/*    <SectionContent>*/}
+                            {/*        <RenderHtml*/}
+                            {/*            className="render-content"*/}
+                            {/*            html={detail.excerpt}*/}
+                            {/*        />*/}
+                            {/*    </SectionContent>*/}
+                            {/*) : null}*/}
 
                             {detail?.content ? (
                                 <SectionContent isBorderBottom={false}>
@@ -55,7 +56,7 @@ const SectionOfferDetail = ({ detail = {} }: { detail?: any }) => {
                                 </SectionContent>
                             ) : null}
 
-                            <div className="py-4 row gx-3 gy-5">
+                            <div className="py-4 row gx-4 gy-5">
                                 {properties.map((vm, index) => {
                                     const { canonicalUrl } = vm?.seo || {}
                                     const dataTags = vm?.tags || []
@@ -72,47 +73,45 @@ const SectionOfferDetail = ({ detail = {} }: { detail?: any }) => {
                                                           )
                                                         : '#'
                                                 }>
-                                                <WrapImageHoverOverlay
-                                                    className="banner"
-                                                    contentOverlay={
-                                                        <div className="h-100 w-100 d-flex justify-content-center align-items-center">
-                                                            <BtnBasic className="btn-outline-white rounded-pill">
-                                                                <div className="hstack align-items-center gap-1">
-                                                                    Explore{' '}
-                                                                    <CodeIconArrow />
-                                                                </div>
-                                                            </BtnBasic>
-                                                        </div>
-                                                    }>
-                                                    <ValidImage
-                                                        src={
-                                                            vm?.coverPhoto ||
-                                                            PropertyVilla01
-                                                        }
-                                                        fallbackSrc={imgReelConfig()}
-                                                        alt={
-                                                            vm.nickname ||
-                                                            'Property'
-                                                        }
-                                                        fill
-                                                        className="object-fit-cover"
-                                                    />
-                                                </WrapImageHoverOverlay>
+                                                <div
+                                                    style={{
+                                                        width: 'auto',
+                                                        height: '250px',
+                                                    }}
+                                                    className="overflow-hidden position-relative">
+                                                    <WrapImageHoverOverlay
+                                                        className="h-100"
+                                                        contentOverlay={
+                                                            <div className="h-100 w-100 d-flex justify-content-center align-items-center">
+                                                                <BtnBasic className="btn-outline-white rounded-pill">
+                                                                    <div className="hstack align-items-center gap-1">
+                                                                        Explore{' '}
+                                                                        <CodeIconArrow />
+                                                                    </div>
+                                                                </BtnBasic>
+                                                            </div>
+                                                        }>
+                                                        <ValidImage
+                                                            src={imgReelConfig(
+                                                                vm.coverPhoto ||
+                                                                    '',
+                                                            )}
+                                                            alt={
+                                                                vm?.nickname ||
+                                                                'Experience'
+                                                            }
+                                                            fill
+                                                            className="object-fit-cover"
+                                                        />
+                                                    </WrapImageHoverOverlay>
+                                                </div>
 
                                                 <div className="">
-                                                    <p className="fs-20 text-primary mb-0">
-                                                        {vm?.category?.name ||
-                                                            'Villa'}
-                                                    </p>
-
                                                     <p className="fs-24 mb-1 wp-font-tt-drugs desc-two-line">
                                                         {vm.nickname || ''}
                                                     </p>
-                                                    {/*<p className="fs-13 wp-font-tt-drugs mb-3">*/}
-                                                    {/*    {vm.description || '-'}*/}
-                                                    {/*</p>*/}
 
-                                                    <div className="hstack gap-3 flex-wrap mb-3 text-grey-200">
+                                                    <div className="hstack gap-3 flex-wrap mb-2 text-grey-200">
                                                         <PropertyAmities
                                                             icon={
                                                                 <IconPropertyBad />
@@ -160,6 +159,22 @@ const SectionOfferDetail = ({ detail = {} }: { detail?: any }) => {
                                                     {/*        ),*/}
                                                     {/*    )}*/}
                                                     {/*</div>*/}
+                                                </div>
+
+                                                <div>
+                                                    <p className="m-0 fs-14 color-555">
+                                                        Starting From
+                                                    </p>
+                                                    <p className="m-0 fs-20 font-tt-drugs">
+                                                        {currencyHelper(
+                                                            vm?.price
+                                                                ?.weekdayBasePrice,
+                                                            {
+                                                                currency:
+                                                                    vm.currency,
+                                                            },
+                                                        )}
+                                                    </p>
                                                 </div>
 
                                                 {/*Label*/}

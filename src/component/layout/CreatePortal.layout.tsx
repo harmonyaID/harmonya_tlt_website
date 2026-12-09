@@ -1,5 +1,5 @@
 'use client'
-import { ReactNode } from 'react'
+import { ReactNode, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 const CreatePortalLayout = ({
@@ -9,16 +9,17 @@ const CreatePortalLayout = ({
     children?: ReactNode
     isUseBody?: boolean
 }) => {
-    // const rootElement = isUseBody
-    //     ? window?.document?.body
-    //     : window?.document?.getElementById('root')
+    // Render the portal only after mount so the first client render matches
+    // the server output (null) and avoids hydration mismatches.
+    const [rootElement, setRootElement] = useState<HTMLElement | null>(null)
 
-    const rootElement =
-        typeof window !== 'undefined'
-            ? isUseBody
+    useEffect(() => {
+        setRootElement(
+            isUseBody
                 ? window.document.body
-                : window.document.getElementById('root')
-            : null
+                : window.document.getElementById('root'),
+        )
+    }, [isUseBody])
 
     if (!rootElement) {
         return null
