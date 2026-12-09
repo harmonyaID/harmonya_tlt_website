@@ -7,6 +7,10 @@
 // =====================================================================
 import { NextRequest, NextResponse } from 'next/server'
 import { guestyServerRequest } from '@/service/api/guesty/server/_guestyServerV2.config'
+import {
+    HEADER_TOKEN_GUESTY_DEBUG,
+    IS_GUESTY_TOKEN_DEBUG,
+} from '@/helper/guestyTokenDebug.helper'
 
 // pola endpoint yang boleh diteruskan (`*` = 1 segment id)
 const ALLOWED: Record<'GET' | 'POST', string[]> = {
@@ -66,14 +70,27 @@ const handle = async (
             body = { ...(body as object), source: 'Website' }
         }
 
+        // token dari browser (Bearer ...) -> dipakai ke Guesty
+        const clientToken = (req.headers.get('authorization') || '')
+            .replace(/^Bearer\s+/i, '')
+            .trim()
+
         const res = await guestyServerRequest(method, endpoint, {
             params: req.nextUrl.searchParams,
             body,
+            clientToken,
         })
 
         // status & body Guesty diteruskan apa adanya
         // (client membaca error.response.data.error.message)
-        return NextResponse.json(res.data, { status: res.status })
+        const response = NextResponse.json(res.data, { status: res.status })
+
+        // debug (dev saja): token dari BE dikirim ke browser -> localStorage
+        if (IS_GUESTY_TOKEN_DEBUG && res.token) {
+            response.headers.set(HEADER_TOKEN_GUESTY_DEBUG, res.token)
+        }
+
+        return response
     } catch (err: any) {
         console.error('Guesty v2 proxy error:', method, endpoint, err?.message)
         return NextResponse.json(

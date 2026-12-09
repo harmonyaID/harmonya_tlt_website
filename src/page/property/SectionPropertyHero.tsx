@@ -52,7 +52,8 @@ const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
                                         formRequest={formSearch}
                                         actions={{ change: _handleChange }}>
                                         <div className="row align-items-end g-3">
-                                            <div className="col-md">
+                                            {/* kolom tanggal lebih lebar agar tanggal tidak terpotong */}
+                                            <div className="col-12 col-xl-4">
                                                 <div className="">
                                                     <label
                                                         htmlFor="inputDates"
@@ -81,6 +82,7 @@ const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
                                                                 ),
                                                             ),
                                                         }}
+                                                        classInput="px-2"
                                                         isIconArrow
                                                         placeholderFrom="Check-In"
                                                         placeholderTo="Check-Out"

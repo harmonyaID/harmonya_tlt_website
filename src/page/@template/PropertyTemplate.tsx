@@ -10,7 +10,11 @@ import { PropsSectionContent } from '@/type/sectionContent.type'
 import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
 const PropertyTemplate = async ({ content }: PropsSectionContent) => {
-    const { SECTION1 = {}, SECTION2 = {} } = content?.content || {}
+    const {
+        SECTION1 = {},
+        SECTION2 = {},
+        SECTION3 = {},
+    } = content?.content || {}
 
     console.log('content: ', content)
 
@@ -24,8 +28,8 @@ const PropertyTemplate = async ({ content }: PropsSectionContent) => {
             <NavbarLayout isBgTransparent />
             <SectionPropertyHero content={SECTION1} />
             <SectionListProperty />
-            <SectionPropertyHighlight />
-            <SectionPropertyOffer list={offers} />
+            <SectionPropertyHighlight content={SECTION2} />
+            <SectionPropertyOffer content={SECTION3} list={offers} />
             <FooterNewsLatterStaticLayout />
             <FooterLayout />
         </>
