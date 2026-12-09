@@ -1,7 +1,5 @@
 'use client'
 
-import Image from 'next/image'
-import Banner from '@/asset/image/villa/feature-banner.jpg'
 import { SectionTitle } from '@/component/text/Heading'
 import { BtnIcon, BtnLinkBasic } from '@/component/general/Button'
 import ValidImage from '@/component/general/ValidImage'
@@ -16,7 +14,7 @@ const SectionPropertyHighlight = ({ content = {} }: { content?: any }) => {
                         <div className="col-md-6">
                             <div className="property-stay-highlight-banner position-relative w-100">
                                 <ValidImage
-                                    src={Banner}
+                                    src={content.backgroundImage || ''}
                                     className="w-100 h-100 object-cover"
                                     alt="villa stay"
                                     fill
