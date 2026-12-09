@@ -15,7 +15,16 @@ const ExperienceDetailLevel1Template = async ({ slug }: { slug?: string }) => {
         'tcSrvContentExpTypeDetail',
     ).then((res) => res?.result || {})
 
-    const { name, banner, description, title = '', seo = {} } = typeDetail || {}
+    const {
+        name,
+        banner,
+        description,
+        title = '',
+        additionalContent = '',
+        seo = {},
+    } = typeDetail || {}
+
+    console.log('typeDetail: ', typeDetail)
 
     return (
         <>
@@ -39,7 +48,7 @@ const ExperienceDetailLevel1Template = async ({ slug }: { slug?: string }) => {
                         <div className="col-md-6">
                             <RenderHtml
                                 className="wp-font-tt-drugs text-uppercase text-grey-200"
-                                html={title || '<h3>NEIGHBOURHOOD</h3>'}
+                                html={title || additionalContent || ''}
                             />
                         </div>
 
@@ -53,7 +62,7 @@ const ExperienceDetailLevel1Template = async ({ slug }: { slug?: string }) => {
                 </div>
             </section>
             <SectionExpAreaList slug={slug} typeId={typeDetail?.id || ''} />
-            <SectionExpList slug={slug} />
+            <SectionExpList slug={slug} detail={typeDetail || {}} />
             <FooterNewsLatterStaticLayout />
             <FooterLayout />
         </>

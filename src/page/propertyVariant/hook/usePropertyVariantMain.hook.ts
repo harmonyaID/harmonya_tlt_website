@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { getPropertyVariantList } from '@/service/api/propertyVariant.api'
-import { getListingGuestyServerV2 } from '@/service/api/guesty/server/guestyServerV2.api'
+// lewat proxy Next.js (/api/v2/guesty), token dari BE di-refresh otomatis di server
+import { getListingGuestyProxyV2 } from '@/service/api/guesty/server/guestyServerV2.api'
 
 // Guesty listing: 25 per halaman -> page 1 = skip 0, page 2 = skip 25, dst.
 const GUESTY_LIMIT = 25
@@ -72,7 +73,7 @@ const usePropertyVariantMainHook = (query: QueryParams = {}) => {
         const page = Math.max(1, Number(passSearch?.page) || 1)
 
         setIsLoading(true)
-        getListingGuestyServerV2({
+        getListingGuestyProxyV2({
             limit: GUESTY_LIMIT,
             skip: (page - 1) * GUESTY_LIMIT,
             fields: '_id',

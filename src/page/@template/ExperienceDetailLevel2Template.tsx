@@ -38,12 +38,16 @@ const ExperienceDetailLevel2Template = async ({
             </div>
 
             <ExpMainList
-                title="ALL Restaurants"
+                title="All Restaurants"
                 className="pt-5"
                 configSearch={{
                     typeId: type?.id || '',
                     areaId: id,
+                    experienceTypeIds: type?.id ? [type?.id] : [],
+                    experienceAreaIds: id ? [id] : [],
                 }}
+                typeId={type?.id || ''}
+                areaId={id || ''}
                 isOnlyPathname
             />
 
