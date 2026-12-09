@@ -1,7 +1,7 @@
 'use client'
 import { BtnLinkPrimary, BtnPrimary } from '@/component/general/Button'
 import VideoBackground from '@/component/general/VideoBackground'
-import FormRangeDatepicker from '@/component/form/FormRangeDatepicker'
+import FormDateRangeCalendar from '@/component/form/FormDateRangeCalendar'
 import FormWrap from '@/component/wrapping/Form.wrap'
 import { WrapFormContext } from '@/context/Form.Context'
 import usePropertyHeroSearch from '@/page/property/hook/usePropertyHeroSearch'
@@ -70,11 +70,10 @@ const SectionHomeHero = ({ content = {} }: { content?: any | {} }) => {
                                                 {/*    }*/}
                                                 {/*/>*/}
 
-                                                <FormRangeDatepicker
+                                                <FormDateRangeCalendar
                                                     className="form-property"
                                                     id="inputDates"
                                                     config={{
-                                                        format: 'dd M yyyy',
                                                         // tanggal yang sudah lewat tidak bisa dipilih
                                                         minDate: new Date(
                                                             new Date().setHours(
