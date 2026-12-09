@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { BtnLinkPrimary, BtnPrimary } from '@/component/general/Button'
 import { imgLandscapeConfig } from '@/config/urlImage.config'
-import FormRangeDatepicker from '@/component/form/FormRangeDatepicker'
+import FormDateRangeCalendar from '@/component/form/FormDateRangeCalendar'
 import FormWrap from '@/component/wrapping/Form.wrap'
 import { WrapFormContext } from '@/context/Form.Context'
 import usePropertyHeroSearch from '@/page/property/hook/usePropertyHeroSearch'
@@ -11,8 +11,7 @@ import PropertyFormSelectTreeOption from '@/page/property/component/PropertyForm
 import ValidImage from '@/component/general/ValidImage'
 
 const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
-    const { formSearch, prefillKey, _handleChange, _handleSearch } =
-        usePropertyHeroSearch()
+    const { formSearch, _handleChange, _handleSearch } = usePropertyHeroSearch()
 
     return (
         <>
@@ -68,18 +67,10 @@ const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
                                                     {/*    placeholder="e.g check-in → check-out"*/}
                                                     {/*/>*/}
 
-                                                    <FormRangeDatepicker
-                                                        // remount saat form diisi otomatis dari state search
-                                                        key={prefillKey}
-                                                        value={{
-                                                            fromDate:
-                                                                formSearch.fromDate,
-                                                            toDate: formSearch.toDate,
-                                                        }}
+                                                    <FormDateRangeCalendar
                                                         className="form-property"
                                                         id="inputDates"
                                                         config={{
-                                                            format: 'dd M yyyy',
                                                             // tanggal yang sudah lewat tidak bisa dipilih
                                                             minDate: new Date(
                                                                 new Date().setHours(
