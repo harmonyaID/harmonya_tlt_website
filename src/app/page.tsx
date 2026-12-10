@@ -35,9 +35,12 @@ const Home = async () => {
 
     const value = content?.value || {}
 
-    const dataFAQs = await getFAQHomePage({ locale: 'en' }).then(
-        (res) => res?.result || {},
-    )
+    const dataFAQs = await getFAQHomePage({
+        // locale: 'en',
+        typeId: value?.SECTION12?.FAQTypeId
+            ? Number(value.SECTION12.FAQTypeId)
+            : '',
+    }).then((res) => res?.result || {})
 
     const partners = await getMediaPartner({
         locale: 'en',

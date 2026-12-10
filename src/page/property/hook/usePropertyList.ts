@@ -32,8 +32,8 @@ const usePropertyList = () => {
         const { bathroom, bedroom, ...rest } = passSearch
         getPropertyList({
             ...rest,
-            ...(bathroom ? { bathroomMax: bathroom, bathroomMin: 0 } : {}),
-            ...(bedroom ? { bedroomMax: bedroom, bedroomMin: 0 } : {}),
+            ...(bathroom ? { bathroomMax: bathroom, bathroomMin: bathroom } : {}),
+            ...(bedroom ? { bedroomMax: bedroom, bedroomMin: bedroom } : {}),
             propertyTypeIds: _handleParamSearch(passSearch?.typeId),
             amenitiesCategoryIds: _handleParamSearch(passSearch?.amenitiesId),
         })
