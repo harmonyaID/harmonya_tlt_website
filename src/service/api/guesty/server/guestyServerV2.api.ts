@@ -35,6 +35,26 @@ export const getListingGuestyServerV2 = (params: Record<string, any> = {}) => {
     })
 }
 
+// Lewat proxy server Next.js (/api/v2/guesty -> open-api.guesty.com)
+// - token diambil server dari BE (CRM /guesty/token), di-cache di server
+// - token expired -> otomatis ambil lagi; Guesty balas 401 -> refresh + ulang 1x
+// Dipakai list /property-result saat search dengan date range.
+// params sama seperti getListingGuestyServerV2, response: { results, count, ... }
+export const getListingGuestyProxyV2 = (params: Record<string, any> = {}) => {
+    const { available, ...rest } = params
+
+    return guestyServerV2Get(API_VERSION + '/listings', {
+        ...rest,
+        // Guesty meminta `available` dikirim sebagai JSON string
+        ...(available && {
+            available:
+                typeof available === 'string'
+                    ? available
+                    : JSON.stringify(available),
+        }),
+    })
+}
+
 export const getDetailListingGuestyServerV2 = (id: string, params = {}) =>
     guestyServerV2Get(API_VERSION + '/listings/' + id, params)
 

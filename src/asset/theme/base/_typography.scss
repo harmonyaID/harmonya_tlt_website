@@ -72,3 +72,13 @@ h6, .fs-20 { @include font-size(1.25rem); }
 
   @extend .desc-wrap-break;
 }
+
+.desc-four-line {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @extend .desc-wrap-break;
+}

@@ -16,18 +16,24 @@ import { OFFER_SLUG_PATH } from '@/config/pagePath.config'
 import canonicalURLHelper from '@/helper/canonicalURL.helper'
 import ValidImage from '@/component/general/ValidImage'
 
-const SectionPropertyOffer = ({ list = [] }: { list?: [] }) => {
+const SectionPropertyOffer = ({
+    list = [],
+    content = {},
+}: {
+    list?: []
+    content?: any
+}) => {
     // console.log('list: ', list)
     return (
         <>
             <SectionGeneral>
                 <div className="container">
-                    <SectionTitle className="text-center pb-5 font-tt-drugs">
-                        FEATURE OFFERS
+                    <SectionTitle className="text-center pb-5 font-tt-drugs text-uppercase">
+                        {content?.title || ''}
                     </SectionTitle>
 
                     {!isEmpty(list) ? (
-                        <div className="row gx-5">
+                        <div className="row gx-4">
                             {list?.map((vm: any, index) => {
                                 const { seo = {} } = vm
                                 return (

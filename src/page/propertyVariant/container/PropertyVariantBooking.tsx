@@ -9,6 +9,7 @@ import usePropertyVariantBooking, {
 } from '@/page/propertyVariant/hook/usePropertyVariantBooking.hook'
 import FormSelectOption from '@/component/form/FormSelectOption'
 import { formatMoney } from '@/helper/guestyBooking.helper'
+import BookingPayInfo from '@/page/payment/component/BookingPayInfo'
 
 const LabelForm = ({ children }: { children?: ReactNode }) => (
     <p className="fs-14 text-neutral-500 mb-2 font-tt-drugs text-uppercase fw-500">
@@ -199,6 +200,14 @@ const PropertyVariantBooking = ({
                             <span className="fs-24">
                                 {formatMoney(booking.total, booking.currency)}
                             </span>
+                        </div>
+                        <div className="mt-2">
+                            <BookingPayInfo
+                                amount={formatMoney(
+                                    booking.total,
+                                    booking.currency,
+                                )}
+                            />
                         </div>
                         <BtnPrimary
                             type="button"

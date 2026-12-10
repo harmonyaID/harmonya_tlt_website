@@ -2,6 +2,7 @@ import { Calendar, Info, Share2, User, Mail } from 'feather-icons-react'
 import { BtnPrimary } from '@/component/general/Button'
 import { GuestyBooking, formatMoney } from '@/helper/guestyBooking.helper'
 import moment from 'moment'
+import BookingPayInfo from '@/page/payment/component/BookingPayInfo'
 
 const Row = ({ label, children, icon }: any) => (
     <div className="pb-2 border-bottom">
@@ -38,6 +39,7 @@ const PaymentSummary = ({
 }) => {
     if (!booking) return null
     const money = (v: number) => formatMoney(v, booking.currency)
+    const hasExtra = booking.fees > 0 || booking.taxes > 0
 
     return (
         <div className="p-4 border border-neutral-200 rounded-4">
@@ -66,26 +68,29 @@ const PaymentSummary = ({
                     </span>
                 </div>
 
-                <div className="vstack gap-2">
-                    {booking.fees > 0 ? (
-                        <div className="d-flex justify-content-between fs-12 text-grey-300">
-                            <span className="text-uppercase fw-600 text-grey-200">
-                                Fee
-                            </span>
-                            <span>{money(booking.fees)}</span>
-                        </div>
-                    ) : null}
-                    {booking.taxes > 0 ? (
-                        <div className="d-flex justify-content-between fs-12 text-grey-300">
-                            <span className="text-uppercase fw-600 text-grey-200">
-                                Taxes
-                            </span>
-                            <span>{money(booking.taxes)}</span>
-                        </div>
-                    ) : null}
-                </div>
+                {hasExtra ? (
+                    <div className="vstack gap-2">
+                        {booking.fees > 0 ? (
+                            <div className="d-flex justify-content-between fs-12 text-grey-300">
+                                <span className="text-uppercase fw-600 text-grey-200">
+                                    Fee
+                                </span>
+                                <span>{money(booking.fees)}</span>
+                            </div>
+                        ) : null}
+                        {booking.taxes > 0 ? (
+                            <div className="d-flex justify-content-between fs-12 text-grey-300">
+                                <span className="text-uppercase fw-600 text-grey-200">
+                                    Taxes
+                                </span>
+                                <span>{money(booking.taxes)}</span>
+                            </div>
+                        ) : null}
+                    </div>
+                ) : null}
 
-                <div className="d-flex justify-content-between align-items-start pt-3 border-top">
+                <div
+                    className={`d-flex justify-content-between align-items-start ${hasExtra ? 'pt-3 border-top' : ''}`}>
                     <span className="fs-14 fw-600 text-grey-200 text-uppercase">
                         Total
                     </span>
@@ -99,6 +104,8 @@ const PaymentSummary = ({
                         </p>
                     </div>
                 </div>
+
+                <BookingPayInfo amount={money(booking.total)} />
 
                 {error ? (
                     <p className="fs-14 text-danger mb-0">{error}</p>
