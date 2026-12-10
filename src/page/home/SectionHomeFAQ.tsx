@@ -59,16 +59,17 @@ const SectionHomeFAQ = async ({
                                 : null}
                         </div>
 
-                        <div className="text-center pt-5">
-                            <BtnLinkBasic
-                                className="btn-outline-grey-100 rounded-pill"
-                                href={content?.buttonLink || '#'}>
-                                <div className="hstack align-items-center gap-1">
-                                    {content.buttonText || 'MORE QUESTIONS'}{' '}
-                                    <IconArrowRight />
-                                </div>
-                            </BtnLinkBasic>
-                        </div>
+                        {content?.buttonText ? (
+                            <div className="text-center pt-5">
+                                <BtnLinkBasic
+                                    className="btn-outline-grey-100 rounded-pill"
+                                    href={content?.buttonLink || '#'}>
+                                    <div className="hstack align-items-center gap-1">
+                                        {content.buttonText} <IconArrowRight />
+                                    </div>
+                                </BtnLinkBasic>
+                            </div>
+                        ) : null}
                     </div>
                 </div>
             </div>
