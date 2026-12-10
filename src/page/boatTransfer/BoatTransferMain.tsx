@@ -87,8 +87,7 @@ const BoatTransferMain = ({
                             src={imgReelConfig(SECTION2.bannerPromoImage)}
                             alt="about home"
                             fill
-                            priority
-                            className="object-fit-cover"
+                            className="object-fit-contain"
                         />
                     </div>
 
