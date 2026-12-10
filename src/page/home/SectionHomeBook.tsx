@@ -31,7 +31,7 @@ const SectionHomeBook = ({
                             {/*<div className="position-absolute">*/}
                             <ValidImage
                                 src={vm?.thumbnail}
-                                className="position-absolute banner-image"
+                                className="position-absolute banner-image banner-overlay"
                                 alt={vm.title || ''}
                                 fill
                             />
@@ -40,9 +40,12 @@ const SectionHomeBook = ({
                             <div className="banner-wp-content-text">
                                 <div className="container position-relative z-1">
                                     <div className="row justify-content-center">
-                                        <div className="col-lg-5 text-center text-white">
-                                            <div className="vstack gap-5">
-                                                <p className="fs-20 font-tt-drugs mb-0">
+                                        <div className="col text-center text-white">
+                                            <div className="vstack gap-3">
+                                                <p className="fs-20 mb-5 font-tt-drugs text-uppercase fw-light">
+                                                    Limited Offers
+                                                </p>
+                                                <p className="fs-48 font-tt-drugs mb-0">
                                                     {vm.title}
                                                 </p>
                                                 <div className="">
@@ -52,15 +55,19 @@ const SectionHomeBook = ({
                                                     />
                                                 </div>
 
-                                                <div className="">
+                                                <div className="mt-5">
                                                     <BtnLinkPrimary
-                                                        className="rounded-pill"
+                                                        className="rounded-pill text-uppercase fs-14"
                                                         isIconArrow
+                                                        style={{
+                                                            padding:
+                                                                '1rem 1.5rem',
+                                                        }}
                                                         href={
                                                             seo?.canonicalUrl ||
                                                             '#'
                                                         }>
-                                                        BOOK NOW
+                                                        Take me back
                                                     </BtnLinkPrimary>
                                                 </div>
                                             </div>

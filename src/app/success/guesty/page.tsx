@@ -12,10 +12,13 @@ const SuccessGuestyBooking = () => {
             description={
                 <>
                     <GuestyBookingConfirmation />
+                    <p className="fs-16 text-white mb-0">
+                        Ready to plan your trip?
+                    </p>
                     <p className="fs-16 text-white">
-                        Ready to plan your trip? Book your boat transfer with us
-                        and enjoy 20% off, or start exploring our Island Guide
-                        for things to eat, see and do.
+                        Book your boat transfer with us and enjoy 20% off,
+                        <br /> or start exploring our Island Guide for things to
+                        eat, see and do.
                     </p>
                 </>
             }

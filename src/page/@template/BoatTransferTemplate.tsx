@@ -19,9 +19,6 @@ const BoatTransferTemplate = async ({ content }: PropsSectionContent) => {
                     image: SECTION1.backgroundImage,
                 }}
             />
-            <section className="container py-4">
-                <Breadcrumb />
-            </section>
             <NavbarLayout isBgTransparent />
             <BoatTransferMain SECTION2={SECTION2} SECTION3={SECTION3} />
             <FooterNewsLatterStaticLayout />

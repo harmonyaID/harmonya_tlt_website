@@ -84,25 +84,31 @@ const BoatTransferCard = ({
                 <Link
                     className="w-100 vstack gap-3 text-grey-200 wp-hover-image overflow-hidden boat-transfer-card"
                     href={detailPath}>
-                    <WrapImageHoverOverlay
-                        className="banner"
-                        contentOverlay={
-                            <div className="h-100 w-100 d-flex justify-content-center align-items-center">
-                                <BtnBasic className="btn-outline-white rounded-pill">
-                                    <div className="hstack align-items-center gap-1">
-                                        Explore <CodeIconArrow />
-                                    </div>
-                                </BtnBasic>
-                            </div>
-                        }>
-                        <ValidImage
-                            src={imgReelConfig(boat?.photos?.[0]?.photo)}
-                            alt="about home"
-                            fill
-                            priority
-                            className="object-fit-cover"
-                        />
-                    </WrapImageHoverOverlay>
+                    <div
+                        className="overflow-hidden position-relative"
+                        style={{
+                            width: 'auto',
+                            height: '19rem',
+                        }}>
+                        <WrapImageHoverOverlay
+                            className="banner"
+                            contentOverlay={
+                                <div className="h-100 w-100 d-flex justify-content-center align-items-center">
+                                    <BtnBasic className="btn-outline-white rounded-pill">
+                                        <div className="hstack align-items-center gap-1">
+                                            Explore <CodeIconArrow />
+                                        </div>
+                                    </BtnBasic>
+                                </div>
+                            }>
+                            <ValidImage
+                                src={imgReelConfig(boat?.featuredImage)}
+                                alt="about home"
+                                fill
+                                className="object-fit-cover"
+                            />
+                        </WrapImageHoverOverlay>
+                    </div>
                 </Link>
             </div>
 
