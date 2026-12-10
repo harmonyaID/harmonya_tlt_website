@@ -50,7 +50,6 @@ const Home = async () => {
     const { menus } = await dataMenuNavbarServerside()
 
     const propertys = await getPropertyHomePage().then((res) => {
-        // console.log('propertys: ', res?.result)
         return res?.result || {}
     })
 
