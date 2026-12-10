@@ -43,7 +43,7 @@ export const getFAQHomePage = (
         SrvFaq,
         // formSearch,
         {
-            // ...formSearch,
+            ...formSearch,
             // typeId: 1,
             page: 1,
             limit: 10,
