@@ -13,11 +13,13 @@ const pickQuery = (value?: string | string[]) =>
     (Array.isArray(value) ? value[0] : value) || ''
 
 const usePropertyVariantMainHook = (query: QueryParams = {}) => {
-    // query dari hero search: /property-result?checkIn=&checkOut=&guests=&typeId=
+    // query dari hero search: checkIn, checkOut, guests, tagId (Collection)
     const checkIn = pickQuery(query.checkIn)
     const checkOut = pickQuery(query.checkOut)
     const guests = parseInt(pickQuery(query.guests), 10) || 0
-    const typeId = pickQuery(query.typeId)
+    // Collection hero = property tag -> `tagIds`. Terpisah dari filter Type
+    // di list (`typeId` -> `propertyTypeIds`).
+    const tagId = pickQuery(query.tagId)
 
     // ada tanggal -> list difilter dari ketersediaan Guesty (guestyIds)
     // (filter tamu `minOccupancy` di Guesty hanya berlaku bersama tanggal)
@@ -32,7 +34,7 @@ const usePropertyVariantMainHook = (query: QueryParams = {}) => {
         limit: 30,
         bathroom: '',
         bedroom: '',
-        typeId,
+        typeId: '',
         amenitiesId: '',
     })
 
@@ -47,6 +49,7 @@ const usePropertyVariantMainHook = (query: QueryParams = {}) => {
         ...(bathroom ? { bathroomMax: bathroom, bathroomMin: 0 } : {}),
         ...(bedroom ? { bedroomMax: bedroom, bedroomMin: 0 } : {}),
         propertyTypeIds: _handleParamSearch(passSearch?.typeId),
+        tagIds: _handleParamSearch(tagId),
         amenitiesCategoryIds: _handleParamSearch(passSearch?.amenitiesId),
     })
 

@@ -142,7 +142,7 @@ const SectionHomeHero = ({ content = {} }: { content?: any | {} }) => {
                                                 {/*</select>*/}
 
                                                 <PropertyFormSelectTreeOption
-                                                    name="typeId"
+                                                    name="tagId"
                                                     // className="form-control form-transparent-underline"
                                                     classNameSelect="form-transparent-underline"
                                                     placeholder={

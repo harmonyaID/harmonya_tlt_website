@@ -3,7 +3,7 @@ import usePropertyTypeList from '@/page/property/hook/usePropertyTypeList'
 import SelectOptionGeneral from '@/common/dataForm/SelectOptionGeneral'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
 
-// Share data Collection dengan hero (lihat usePropertyTypeList)
+// Filter Type di list (property type, lihat usePropertyTypeList)
 const PropertyFormSelectTreeType = (props: any) => {
     const { typeList } = usePropertyTypeList()
 
