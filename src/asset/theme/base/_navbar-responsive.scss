@@ -91,10 +91,11 @@ $nav-mobile-transition: 0.35s ease;
     pointer-events: auto;
   }
 
-  a {
+  a,
+  .nav-no-link {
     color: $nav-mobile-text;
-    &:hover,
-    &:focus {
+    &:not(.nav-no-link):hover,
+    &:not(.nav-no-link):focus {
       color: var(--bs-primary);
     }
   }

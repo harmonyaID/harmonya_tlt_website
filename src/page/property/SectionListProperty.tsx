@@ -12,7 +12,7 @@ import IconPropertyBad from '@/component/icon/IconPropertyBad'
 import IconPropertyGuest from '@/component/icon/IconPropertyGuest'
 import IconPropertyEat from '@/component/icon/IconPropertyEat'
 import IconPropertyPool from '@/component/icon/IconPropertyPool'
-import { BadgeTag } from '@/component/general/Badge'
+import PropertyTagList from '@/page/property/component/PropertyTagList'
 import Link from 'next/link'
 import PropertyAmities from '@/page/property/component/PropertyAmities'
 import Pagination from '@/component/general/Pagination'
@@ -312,19 +312,7 @@ const SectionListProperty = () => {
                                                         ) : null}
                                                     </div>
 
-                                                    <div className="hstack gap-2 flex-wrap">
-                                                        {dataTags.map(
-                                                            (
-                                                                tag: any,
-                                                                idx: number,
-                                                            ) => (
-                                                                <BadgeTag
-                                                                    key={idx}>
-                                                                    {tag.name}
-                                                                </BadgeTag>
-                                                            ),
-                                                        )}
-                                                    </div>
+                                                    <PropertyTagList tags={dataTags} />
                                                 </div>
 
                                                 {/*Label*/}
