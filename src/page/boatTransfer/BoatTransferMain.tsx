@@ -122,7 +122,9 @@ const BoatTransferMain = ({
                 </div>
             </section>
 
-            <section className="section-space-small bg-neutral-100">
+            <section
+                className="section-space-small bg-neutral-100"
+                id="private-charter">
                 <div className="container">
                     <div className="row">
                         <div className="col-md-7">

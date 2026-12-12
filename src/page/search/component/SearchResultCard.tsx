@@ -5,6 +5,7 @@ import Image from 'next/image'
 import BGHero from '@/asset/image/dummy/offer-last-bg-hero-half.jpg'
 import { actionFormatDateStrict } from '@/helper/actionFormatDate.helper'
 import ValidImage from '@/component/general/ValidImage'
+import RenderHtml from '@/component/general/RenderHtml'
 
 const SearchResultCard = ({ blog }: { blog: any }) => {
     const url = blog?.link
@@ -66,7 +67,12 @@ const SearchResultCard = ({ blog }: { blog: any }) => {
                             </div>
                         ))}
                     </div>
-                    <p className="m-0">{blog.excerpt || '-'}</p>
+                    {blog?.excerpt ? (
+                        <RenderHtml
+                            html={blog?.excerpt}
+                            className="desc-four-line"
+                        />
+                    ) : null}
                 </div>
             </div>
         </div>

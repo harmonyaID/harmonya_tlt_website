@@ -19,6 +19,7 @@ import Breadcrumb from '@/component/general/Breadcrumb'
 import { IMAGE_EMPTY } from '@/config/asset.config'
 import ValidImage from '@/component/general/ValidImage'
 import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
+import { stripHtml } from '@/helper/string.helper'
 
 const IslandGuideDetailLevel1 = ({ detail = {} }: { detail?: any }) => {
     const pathname = usePathname() || '/'
@@ -123,10 +124,11 @@ const IslandGuideDetailLevel1 = ({ detail = {} }: { detail?: any }) => {
                                                     </p>
 
                                                     {vm?.description ? (
-                                                        <p className="fs-16 fw-400 desc-two-line">
-                                                            {vm?.description ||
-                                                                ''}
-                                                        </p>
+                                                        <div className="m-0 fs-16 fw-light color-555 desc-two-line">
+                                                            {stripHtml(
+                                                                vm?.description,
+                                                            )}
+                                                        </div>
                                                     ) : null}
                                                 </div>
 
