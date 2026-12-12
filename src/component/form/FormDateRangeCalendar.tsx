@@ -9,6 +9,7 @@ import joinClassNameHelper from '@/helper/joinClassName.helper'
 
 // format nilai di input & form (sama dengan FormRangeDatepicker "dd M yyyy")
 const VALUE_FORMAT = 'DD MMM YYYY'
+const KEY_FORMAT = 'YYYY-MM-DD'
 const DAYS_OF_WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 // perkiraan tinggi popup, untuk menentukan buka ke atas / ke bawah
 const POPUP_HEIGHT = 360
@@ -27,6 +28,12 @@ interface FormDateRangeCalendarProps {
     actions?: {
         onChange: (name: string, value: any) => void
     }
+    // tanggal (YYYY-MM-DD) yang sudah dibooking -> dicoret & tidak bisa dipilih
+    unavailableDates?: Set<string>
+    // range bulan yang sedang tampil (saat popup terbuka), untuk fetch data
+    onMonthChange?: (startDate: string, endDate: string) => void
+    // 'end' -> popup rata kanan (mis. form di kolom kanan halaman)
+    align?: 'start' | 'end'
 }
 
 const startOfDay = (value: Date | moment.Moment) =>
@@ -56,6 +63,9 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
     disabled = false,
     config = {},
     actions,
+    unavailableDates,
+    onMonthChange,
+    align = 'start',
 }) => {
     const ctx = useHookContextForm()
     const defaultId = useId()
@@ -139,12 +149,45 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
         }
     }, [isOpen])
 
+    // popup terbuka / pindah bulan -> minta data tanggal yang sudah dibooking
+    const viewMonthKey = viewMonth.format('YYYY-MM')
+    useEffect(() => {
+        if (!isOpen || !onMonthChange) return
+        const from = moment(viewMonthKey, 'YYYY-MM')
+        onMonthChange(
+            from.format(KEY_FORMAT),
+            from.clone().add(1, 'month').endOf('month').format(KEY_FORMAT),
+        )
+    }, [isOpen, viewMonthKey, onMonthChange])
+
     const _isDisabled = (date: moment.Moment) =>
         (minDate && date.isBefore(minDate, 'day')) ||
         (maxDate && date.isAfter(maxDate, 'day'))
 
+    // tanggal booked pertama setelah check-in = batas check-out
+    // (boleh check-out di tanggal itu, tapi tidak boleh melewatinya)
+    const startKey = start ? start.format(KEY_FORMAT) : ''
+    let checkoutLimitKey = ''
+    if (startKey && unavailableDates?.size) {
+        unavailableDates.forEach((key) => {
+            if (key > startKey && (!checkoutLimitKey || key < checkoutLimitKey))
+                checkoutLimitKey = key
+        })
+    }
+
+    const _isBooked = (date: moment.Moment) => {
+        if (!unavailableDates?.size) return false
+        const key = date.format(KEY_FORMAT)
+
+        // sedang memilih check-out
+        if (picking === 'end' && startKey && key >= startKey)
+            return !!checkoutLimitKey && key > checkoutLimitKey
+
+        return unavailableDates.has(key)
+    }
+
     const _selectDate = (date: moment.Moment) => {
-        if (_isDisabled(date)) return
+        if (_isDisabled(date) || _isBooked(date)) return
 
         // pilih check-in (atau klik sebelum check-in saat memilih check-out)
         if (picking === 'start' || !start || date.isBefore(start, 'day')) {
@@ -177,8 +220,11 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
             date.isAfter(start, 'day') &&
             date.isBefore(rangeEnd, 'day')
 
+        const isBooked = _isBooked(date)
+
         return joinClassNameHelper('datepicker-cell day', {
-            disabled: !!_isDisabled(date),
+            disabled: !!_isDisabled(date) || isBooked,
+            booked: isBooked,
             selected: !!(isStart || isEnd),
             'range-start': !!(isStart && rangeEnd),
             'range-end': !!(isEnd && start),
@@ -267,7 +313,12 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
                                         className={_cellClass(date)}
                                         onMouseEnter={() =>
                                             picking === 'end' &&
-                                            setHoverDate(date)
+                                            setHoverDate(
+                                                _isDisabled(date) ||
+                                                    _isBooked(date)
+                                                    ? null
+                                                    : date,
+                                            )
                                         }
                                         onClick={() => _selectDate(date)}>
                                         {date.date()}
@@ -344,7 +395,10 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
                 <div
                     className={joinClassNameHelper(
                         'datepicker datepicker-dropdown active wp-range-calendar-popup',
-                        { 'datepicker-orient-top': isTop },
+                        {
+                            'datepicker-orient-top': isTop,
+                            'wp-range-calendar-popup-end': align === 'end',
+                        },
                     )}>
                     <div className="datepicker-picker">
                         <div className="wp-range-calendar-months">
