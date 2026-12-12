@@ -32,6 +32,7 @@ import { getListExpArea } from '@/service/api/experience.api'
 import { isSuccess } from '@/helper/base/condition.helper'
 import { useEffect, useState } from 'react'
 import PropertySectionTab from '@/common/dataFeature/tab/PropertySectionTab'
+import { stripHtml } from '@/helper/string.helper'
 
 const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
     const [otherAreas, setOtherAreas] = useState([])
@@ -46,14 +47,6 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                 setOtherAreas(res.result)
             }
         })
-    }
-
-    const _handleStripHtml = (html?: string): string => {
-        if (!html) {
-            return null
-        }
-
-        return html.replace(/<[^>]*>/g, '').trim()
     }
 
     const tabs = [
@@ -459,7 +452,6 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                             ) : null}
                                         </div>
                                         <div className="hstack gap-3 flex-wrap">
-                                            {/* maksimal 3 tag, sisanya "N+" */}
                                             {vm?.tags
                                                 ?.slice(0, 3)
                                                 .map((tag, idx) => (
@@ -474,7 +466,8 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                                         {tag.name}
                                                     </div>
                                                 ))}
-                                            {vm?.tags?.length > 3 ? (
+
+                                            {vm?.tags?.length > 3 && (
                                                 <div
                                                     className="badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2"
                                                     style={{
@@ -482,9 +475,9 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                                             'rgba(85, 186, 181, 0.12)',
                                                         color: '#555555',
                                                     }}>
-                                                    {vm.tags.length - 3}+
+                                                    +{vm?.tags?.length - 3}
                                                 </div>
-                                            ) : null}
+                                            )}
                                         </div>
 
                                         {/*Label*/}
@@ -553,7 +546,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                     {vm?.name}
                                 </p>
                                 <div className="m-0 fs-16 fw-light color-555 desc-two-line">
-                                    {_handleStripHtml(vm?.description)}
+                                    {stripHtml(vm?.description)}
                                 </div>
                             </div>
                         ))}
