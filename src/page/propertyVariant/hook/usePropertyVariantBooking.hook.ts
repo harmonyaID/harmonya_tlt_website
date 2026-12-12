@@ -17,6 +17,13 @@ export type BookingVariantOption = {
     guests?: number | null // kapasitas maksimal tamu (dari API)
 }
 
+// permintaan memilih property dari luar form (klik accommodation).
+// `at` berubah setiap klik -> klik property yang sama tetap terdeteksi
+export type BookingVariantSelect = {
+    guestyId: string
+    at: number
+}
+
 // - Property variant detail : listing langsung dari `propertyId` (guestyId variant)
 // - Property detail         : `variants` diisi -> tamu WAJIB memilih property dulu
 const usePropertyVariantBooking = (
@@ -25,9 +32,11 @@ const usePropertyVariantBooking = (
     {
         variants,
         maxGuests,
+        selectVariant,
     }: {
         variants?: BookingVariantOption[]
         maxGuests?: number | null
+        selectVariant?: BookingVariantSelect | null
     } = {},
 ) => {
     const router = useRouter()
@@ -40,6 +49,24 @@ const usePropertyVariantBooking = (
     const [booking, setBooking] = useState<GuestyBooking | null>(null)
     const [error, setError] = useState('')
     const [isLoading, setIsLoading] = useState<boolean>(false)
+
+    // klik accommodation -> property otomatis terpilih di form
+    // (penyesuaian state saat render, bukan di useEffect)
+    const [selectedAt, setSelectedAt] = useState(0)
+    if (selectVariant?.at && selectVariant.at !== selectedAt) {
+        setSelectedAt(selectVariant.at)
+        if (selectVariant.guestyId !== formRequest.variantId) {
+            // ketersediaan tiap property berbeda -> tanggal dipilih ulang
+            setFormRequest((prev) => ({
+                ...prev,
+                variantId: selectVariant.guestyId,
+                fromDate: '',
+                toDate: '',
+            }))
+            setBooking(null)
+            setError('')
+        }
+    }
 
     const isSelectVariant = Array.isArray(variants)
     // hanya 1 pilihan -> otomatis terpilih
@@ -63,7 +90,14 @@ const usePropertyVariantBooking = (
     const _handleChange = (name, value) => {
         setBooking(null) // input berubah -> quote lama tidak valid lagi
         setError('')
-        setFormRequest((prev) => ({ ...prev, [name]: value }))
+        setFormRequest((prev) => ({
+            ...prev,
+            // ganti property -> tanggal dipilih ulang (ketersediaan berbeda)
+            ...(name === 'variantId' && value !== prev.variantId
+                ? { fromDate: '', toDate: '' }
+                : {}),
+            [name]: value,
+        }))
     }
 
     const _handleSubmit = () => {
@@ -126,6 +160,7 @@ const usePropertyVariantBooking = (
     return {
         formRequest,
         variantId,
+        listingId,
         selectedVariant,
         isSelectVariant,
         listingName,

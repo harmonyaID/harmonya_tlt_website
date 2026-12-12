@@ -18,7 +18,7 @@ const usePropertyHeroSearch = () => {
         fromDate: '',
         toDate: '',
         guest: '' as string | number,
-        typeId: '' as string | number,
+        tagId: '' as string | number,
     })
 
     // searchedAt dari state yang sudah diisikan ke form. Dipakai juga sebagai
@@ -33,7 +33,7 @@ const usePropertyHeroSearch = () => {
             fromDate: searchState.fromDate || '',
             toDate: searchState.toDate || '',
             guest: searchState.guest || '',
-            typeId: searchState.typeId ? String(searchState.typeId) : '',
+            tagId: searchState.tagId ? String(searchState.tagId) : '',
         })
     }
 

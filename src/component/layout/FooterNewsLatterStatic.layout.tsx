@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { BtnPrimary } from '@/component/general/Button'
 import { IconSvgMailWhite } from '@/component/general/IconSvg'
 import { imgLandscapeConfig } from '@/config/urlImage.config'
-import BackgroundSection from '@/asset/image/footer/footer-newslatter-bg.jpg'
+import BackgroundSection from '@/asset/image/footer/footer-banner.jpg'
 
 const FooterNewsLatterStatic = () => {
     return (

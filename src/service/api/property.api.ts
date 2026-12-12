@@ -10,6 +10,7 @@ import {
     SrvPropertyAmenities,
     SrvPropertyContact,
     SrvPropertyInquiry,
+    SrvPropertyTag,
     SrvPropertyType,
 } from '@/service/api/_crm.endPoint'
 
@@ -40,6 +41,9 @@ export const getPropertyDetail = async (
 
 export const getPropertyType = async (tc: string = 'tcGetPropertyType') =>
     await _shapeMethodGetSearch(SrvPropertyType, { limit: 0 }, tc)
+
+export const getPropertyTag = async (tc: string = 'tcGetPropertyTag') =>
+    await _shapeMethodGetSearch(SrvPropertyTag, { limit: 0 }, tc)
 
 export const getPropertyAmenities = async (
     tc: string = 'tcSrvPropertyAmenities',

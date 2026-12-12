@@ -3,8 +3,9 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { getPropertyType } from '@/service/api/property.api'
 
 // ---------------------------------------------------------------------
-// Store + cache daftar Collection (property type) untuk semua select:
-// hero home, hero property, filter list property / property variant.
+// Store + cache daftar Type (property type) untuk filter Type di
+// list property / property variant.
+// (Collection di hero memakai tag -> lihat usePropertyTagList)
 // - fetch cuma sekali (request yang sedang jalan dipakai bersama)
 // - semua komponen membaca data yang sama, jadi opsi selalu sinkron
 // - value dibuat string -> cocok dengan typeId dari sessionStorage /
