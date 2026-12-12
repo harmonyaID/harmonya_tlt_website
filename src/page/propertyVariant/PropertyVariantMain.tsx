@@ -7,6 +7,7 @@ import { WrapFormContext } from '@/context/Form.Context'
 import PropertyFormSelectTreeType from '@/page/property/component/PropertyFormSelectTreeType'
 import PropertyFormSelectBedRooms from '@/page/property/component/PropertyFormSelectBedRooms'
 import PropertyFormSelectBathRoom from '@/page/property/component/PropertyFormSelectBathRoom'
+import PropertyFormSelectAmenities from '@/page/property/component/PropertyFormSelectAmenities'
 import PropertyLoadingList from '@/page/property/component/PropertyLoadingList'
 import { isEmpty } from 'lodash'
 import { slugify } from '@/helper/slugify.helper'
@@ -68,28 +69,23 @@ const PropertyVariantMain = ({
                             </div>
                         </div>
 
-                        <div className="col-auto d-none d-md-block">
-                            <div className="vr"></div>
+                        <div className="col-auto d-none d-lg-block">
+                            <div className="vr property-filter-divider"></div>
                         </div>
 
                         <div className="col-lg">
-                            <div className="row gx-2 gy-3">
+                            <div className="property-filter-list">
                                 <WrapFormContext
                                     formRequest={search}
                                     actions={{
                                         change: _handleChange,
                                     }}>
-                                    <div className="col-lg-2 col-md-6 col-12">
-                                        <PropertyFormSelectTreeType />
-                                    </div>
-                                    <div className="col-lg-2 col-md-6 col-12">
-                                        <PropertyFormSelectBedRooms
-                                            value={search.bedroom}
-                                        />
-                                    </div>
-                                    <div className="col-lg-2 col-md-6 col-12">
-                                        <PropertyFormSelectBathRoom />
-                                    </div>
+                                    <PropertyFormSelectTreeType />
+                                    <PropertyFormSelectBedRooms
+                                        value={search.bedroom}
+                                    />
+                                    <PropertyFormSelectBathRoom />
+                                    <PropertyFormSelectAmenities />
                                 </WrapFormContext>
                             </div>
                         </div>
@@ -161,11 +157,10 @@ const PropertyVariantMain = ({
                                                         {dataElement.nickname ||
                                                             ''}
                                                     </p>
-                                                    {dataElement?.area?.name && (
-                                                        <p className="fs-13 font-tt-drugs mb-0">
-                                                            {dataElement.area.name}
-                                                        </p>
-                                                    )}
+                                                    <p className="fs-13 font-tt-drugs mb-0">
+                                                        {dataElement?.area?.name ||
+                                                            '-'}
+                                                    </p>
                                                     <p className="fs-13 wp-font-tt-drugs mb-3">
                                                         {dataElement.description ||
                                                             ''}

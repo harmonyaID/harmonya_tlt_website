@@ -22,7 +22,7 @@ const SectionPropertyHighlight = ({ content = {} }: { content?: any }) => {
                             </div>
                         </div>
                         <div className="col-md-6">
-                            <div className="ps-md-5 ms-md-4">
+                            <div className="ps-md-5 ms-md-5">
                                 <p className="fs-16 text-green-300">
                                     {content?.label || ''}
                                 </p>

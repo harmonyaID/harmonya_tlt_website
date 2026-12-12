@@ -28,7 +28,8 @@ import {
     SOURCE_TYPE_BOOKEASY_ID,
     SOURCE_TYPE_GUESTY_ID,
 } from '@/config/property.config'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { BookingVariantSelect } from '@/page/propertyVariant/hook/usePropertyVariantBooking.hook'
 import { trackVisitor } from '@/service/api/contentPage.api'
 
 const TitleSection = ({ title }: { title: string }) => (
@@ -117,6 +118,12 @@ const PropertyDetail = ({
           ? [{ guestyId: detail.guestyId, nickname: detail.nickname || '' }]
           : []
 
+    // accommodation yang diklik -> otomatis terpilih di form booking (Guesty)
+    const [selectVariant, setSelectVariant] =
+        useState<BookingVariantSelect | null>(null)
+    const isGuestyBooking =
+        String(detail?.sourceType?.id) === String(SOURCE_TYPE_GUESTY_ID)
+
     const BookingForm = {
         [SOURCE_TYPE_BOOKEASY_ID]: (
             <PropertyVariantBookingBookeasy propertyVariant={detail} />
@@ -126,6 +133,7 @@ const PropertyDetail = ({
                 propertyVariant={detail}
                 variants={bookingVariants}
                 isLoadingVariants={isLoadingAccommodation}
+                selectVariant={selectVariant}
             />
         ),
     }
@@ -281,6 +289,16 @@ const PropertyDetail = ({
                                                 list={accommodations}
                                                 isLoading={
                                                     isLoadingAccommodation
+                                                }
+                                                onSelect={
+                                                    isGuestyBooking
+                                                        ? (item) =>
+                                                              setSelectVariant({
+                                                                  guestyId:
+                                                                      item.guestyId,
+                                                                  at: Date.now(),
+                                                              })
+                                                        : undefined
                                                 }
                                             />
                                         </div>

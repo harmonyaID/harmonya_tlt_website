@@ -6,11 +6,49 @@
 // - .property-compare-modal  : modal hasil compare
 // =====================================================================
 
+// ---------- Filter (select pill di baris FILTER) ----------
+// mobile: 2 kolom, tablet: 3 kolom, desktop: berjajar dengan lebar tetap
+.property-filter-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 12px;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include media-breakpoint-up(lg) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 17px;
+    }
+}
+
+// garis pemisah setinggi pill
+.property-filter-divider {
+    display: block;
+    height: 34px;
+}
+
+// lebar pill tetap (tidak mengikuti panjang teks yang dipilih);
+// teks yang terlalu panjang dipotong dengan "…"
+.property-filter-select {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 0;
+
+    @include media-breakpoint-up(lg) {
+        flex: 0 0 auto;
+        width: 176px;
+    }
+}
+
 // ---------- Toggle ----------
 .property-compare-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     padding: 0;
     border: 0;
     background: transparent;
