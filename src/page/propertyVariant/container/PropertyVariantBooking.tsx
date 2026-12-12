@@ -1,13 +1,15 @@
 import FormWrap from '@/component/wrapping/Form.wrap'
 import { WrapFormContext } from '@/context/Form.Context'
-import FormRangeDatepicker from '@/component/form/FormRangeDatepicker'
+import FormDateRangeCalendar from '@/component/form/FormDateRangeCalendar'
 import { BtnPrimary } from '@/component/general/Button'
-import { ReactNode } from 'react'
+import { ReactNode, useEffect, useId, useRef } from 'react'
 import FormInput from '@/component/form/FormInput'
 import usePropertyVariantBooking, {
     BookingVariantOption,
+    BookingVariantSelect,
 } from '@/page/propertyVariant/hook/usePropertyVariantBooking.hook'
 import FormSelectOption from '@/component/form/FormSelectOption'
+import useGuestyBookedDates from '@/page/propertyVariant/hook/useGuestyBookedDates.hook'
 import { formatMoney } from '@/helper/guestyBooking.helper'
 import BookingPayInfo from '@/page/payment/component/BookingPayInfo'
 
@@ -23,15 +25,22 @@ const PropertyVariantBooking = ({
     propertyVariant = {},
     variants,
     isLoadingVariants = false,
+    selectVariant = null,
 }: {
     propertyVariant?: any
     // diisi di property detail: daftar variant (accommodation) yang bisa dibooking
     variants?: BookingVariantOption[]
     isLoadingVariants?: boolean
+    // klik accommodation di property detail -> pilih property + buka kalender
+    selectVariant?: BookingVariantSelect | null
 }) => {
+    const wrapRef = useRef<HTMLDivElement>(null)
+    const dateId = 'booking-date-' + useId()
+
     const {
         formRequest,
         variantId,
+        listingId,
         isSelectVariant,
         listingName,
         guestLimit,
@@ -46,11 +55,33 @@ const PropertyVariantBooking = ({
         propertyVariant?.nickname || '',
         {
             variants,
+            selectVariant,
             maxGuests:
                 toNumber(propertyVariant?.accommodates) ??
                 toNumber(propertyVariant?.occupancy),
         },
     )
+
+    // tanggal yang sudah dibooking untuk property yang sedang dipilih
+    const { bookedDates, fetchBookedDates } = useGuestyBookedDates(listingId)
+
+    // klik accommodation: scroll ke form, lalu buka kalender (fokus Check-In)
+    // supaya tanggal yang bisa dipilih langsung terlihat
+    const selectAt = selectVariant?.at || 0
+    useEffect(() => {
+        if (!selectAt) return
+
+        wrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+
+        // tunggu scroll selesai -> posisi popup (atas/bawah) dihitung benar
+        const timer = setTimeout(() => {
+            const input = document.getElementById(dateId + '-fromDate')
+            input?.blur()
+            input?.focus({ preventScroll: true })
+        }, 600)
+
+        return () => clearTimeout(timer)
+    }, [selectAt])
 
     const hasVariants = !!variants?.length
     const title =
@@ -58,7 +89,9 @@ const PropertyVariantBooking = ({
 
     return (
         <>
-            <div className="p-4 border border-neutral-200 rounded-4">
+            <div
+                ref={wrapRef}
+                className="p-4 border border-neutral-200 rounded-4">
                 {title ? (
                     <p className="fs-18 font-tt-drugs fw-600 text-grey-200 pt-2">
                         {title}
@@ -104,19 +137,28 @@ const PropertyVariantBooking = ({
                             ) : null}
                             <div className="border-bottomP pb-0">
                                 <LabelForm>check-in & Check-out</LabelForm>
-                                <FormRangeDatepicker
-                                    className="form-property"
-                                    config={{
-                                        format: 'dd M yyyy',
-                                        // tanggal yang sudah lewat tidak bisa dipilih
-                                        minDate: new Date(
-                                            new Date().setHours(0, 0, 0, 0),
-                                        ),
-                                    }}
-                                    isIconArrow
-                                    placeholderFrom="Check-In"
-                                    placeholderTo="Check-Out"
-                                />
+                                {/* context sendiri: kalender membaca
+                                    fromDate / toDate langsung dari form */}
+                                <WrapFormContext
+                                    formRequest={formRequest}
+                                    actions={{ change: _handleChange }}>
+                                    <FormDateRangeCalendar
+                                        id={dateId}
+                                        className="form-property"
+                                        config={{
+                                            // tanggal yang sudah lewat tidak bisa dipilih
+                                            minDate: new Date(
+                                                new Date().setHours(0, 0, 0, 0),
+                                            ),
+                                        }}
+                                        isIconArrow
+                                        placeholderFrom="Check-In"
+                                        placeholderTo="Check-Out"
+                                        align="end"
+                                        unavailableDates={bookedDates}
+                                        onMonthChange={fetchBookedDates}
+                                    />
+                                </WrapFormContext>
                             </div>
                             <div className="border-bottomP pb-0">
                                 <LabelForm>Guest</LabelForm>

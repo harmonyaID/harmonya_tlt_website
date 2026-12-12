@@ -23,7 +23,7 @@ const PropertyVariantResult = () => {
               checkIn: state.checkIn || '',
               checkOut: state.checkOut || '',
               guests: state.guests ? String(state.guests) : '',
-              typeId: state.typeId ? String(state.typeId) : '',
+              tagId: state.tagId ? String(state.tagId) : '',
           }
         : {}
 

@@ -1,13 +1,14 @@
-import usePropertyTypeList from '@/page/property/hook/usePropertyTypeList'
+import usePropertyTagList from '@/page/property/hook/usePropertyTagList'
 import SelectOptionGeneral from '@/common/dataForm/SelectOptionGeneral'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
 
+// Collection di hero = property tag (SrvPropertyTag)
 const PropertyFormSelectTreeOption = (props: any) => {
-    const { typeList } = usePropertyTypeList()
+    const { tagList } = usePropertyTagList()
 
     return (
         <SelectOptionGeneral
-            name={props.name || 'typeId'}
+            name={props.name || 'tagId'}
             className={joinClassNameHelper(
                 props?.classNameSelect,
                 props?.className,
@@ -15,7 +16,7 @@ const PropertyFormSelectTreeOption = (props: any) => {
             placeholder={props.placeholder || 'Type'}
             options={[
                 { value: '', label: props.placeholder || 'Type All' },
-                ...typeList.map((vm) => ({
+                ...tagList.map((vm) => ({
                     value: vm.value,
                     label: vm.label,
                 })),

@@ -23,9 +23,13 @@ const formatPrice = (price?: number | null, currency?: string | null) => {
 const PropertyAccommodation = ({
     list = [],
     isLoading = false,
+    onSelect,
 }: {
     list?: PropertyAccommodationItem[]
     isLoading?: boolean
+    // diisi -> klik accommodation memilih property di form booking
+    // (bukan pindah ke halaman detail)
+    onSelect?: (item: PropertyAccommodationItem) => void
 }) => {
     if (isLoading)
         return <p className="text-grey-100 pt-3 mb-0">Loading accommodation…</p>
@@ -42,6 +46,14 @@ const PropertyAccommodation = ({
                     <Link
                         key={item.id}
                         href={href}
+                        onClick={
+                            onSelect
+                                ? (e) => {
+                                      e.preventDefault()
+                                      onSelect(item)
+                                  }
+                                : undefined
+                        }
                         className="d-block text-grey-200 text-decoration-none border border-neutral-200 rounded-4 p-3">
                         <div className="row g-3 align-items-center">
                             <div className="col-md-5">
