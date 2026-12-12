@@ -14,7 +14,7 @@ import Link from 'next/link'
 import { WrapImageHoverOverlay } from '@/component/general/WrapImage'
 import Image from 'next/image'
 import SwipeSlideBanner from '@/component/swiperSlide/SwipeSlideBanner'
-import { BadgeTag } from '@/component/general/Badge'
+import PropertyTagList from '@/page/property/component/PropertyTagList'
 import PropertyVilla01 from '@/asset/image/villa/property-villa-01.png'
 import PropertyResort01 from '@/asset/image/villa/property-resort-01.png'
 import PropertyResort02 from '@/asset/image/villa/property-resort-02.png'
@@ -172,7 +172,7 @@ const SectionHomeExclusiveStay = ({
                                                 {dataElement?.nickname || ''}
                                             </p>
                                             <p className="fs-13 wp-font-tt-drugs mb-3">
-                                                {dataElement?.area?.name || ''}
+                                                {dataElement?.area?.name || '-'}
                                             </p>
 
                                             <div className="hstack gap-3 flex-wrap mb-3 text-grey-200">
@@ -213,14 +213,7 @@ const SectionHomeExclusiveStay = ({
                                                 ) : null}
                                             </div>
 
-                                            <div className="hstack gap-2 flex-wrap">
-                                                {/*@ts-ignore*/}
-                                                {dataTags.map((tag, idx) => (
-                                                    <BadgeTag key={idx}>
-                                                        {tag.name}
-                                                    </BadgeTag>
-                                                ))}
-                                            </div>
+                                            <PropertyTagList tags={dataTags} />
                                         </div>
                                     </Link>
                                 </>

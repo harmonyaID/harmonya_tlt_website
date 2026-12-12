@@ -18,7 +18,8 @@ const usePropertyHeroSearch = () => {
         fromDate: '',
         toDate: '',
         guest: '' as string | number,
-        tagId: '' as string | number,
+        // Collection: 1 id, atau array id bila select-nya multi (hero stay)
+        tagId: '' as string | number | string[],
     })
 
     // searchedAt dari state yang sudah diisikan ke form. Dipakai juga sebagai
@@ -33,7 +34,11 @@ const usePropertyHeroSearch = () => {
             fromDate: searchState.fromDate || '',
             toDate: searchState.toDate || '',
             guest: searchState.guest || '',
-            tagId: searchState.tagId ? String(searchState.tagId) : '',
+            tagId: Array.isArray(searchState.tagId)
+                ? searchState.tagId.map(String)
+                : searchState.tagId
+                  ? String(searchState.tagId)
+                  : '',
         })
     }
 

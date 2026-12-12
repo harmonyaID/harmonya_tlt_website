@@ -13,7 +13,7 @@ import IconPropertyBad from '@/component/icon/IconPropertyBad'
 import IconPropertyGuest from '@/component/icon/IconPropertyGuest'
 import IconPropertyEat from '@/component/icon/IconPropertyEat'
 import IconPropertyPool from '@/component/icon/IconPropertyPool'
-import { BadgeTag } from '@/component/general/Badge'
+import PropertyTagList from '@/page/property/component/PropertyTagList'
 import {
     IconPropertyBestPrice,
     IconPropertyNewResort,
@@ -104,11 +104,9 @@ const PropertyOther = ({ allSlug = [] }: { allSlug?: any }) => {
                                             <p className="fs-24 mb-1 font-tt-drugs desc-two-line">
                                                 {dataElement?.nickname || ''}
                                             </p>
-                                            {dataElement?.area?.name && (
-                                                <p className="fs-13 font-tt-drugs mb-0">
-                                                    {dataElement.area.name}
-                                                </p>
-                                            )}
+                                            <p className="fs-13 font-tt-drugs mb-0">
+                                                {dataElement?.area?.name || '-'}
+                                            </p>
                                             <p className="fs-13 wp-font-tt-drugs mb-3">
                                                 {dataElement?.description || ''}
                                             </p>
@@ -147,15 +145,7 @@ const PropertyOther = ({ allSlug = [] }: { allSlug?: any }) => {
                                                 ) : null}
                                             </div>
 
-                                            <div className="hstack gap-2 flex-wrap">
-                                                {dataTags.map(
-                                                    (tag: any, idx: number) => (
-                                                        <BadgeTag key={idx}>
-                                                            {tag.name}
-                                                        </BadgeTag>
-                                                    ),
-                                                )}
-                                            </div>
+                                            <PropertyTagList tags={dataTags} />
                                         </div>
 
                                         {/*Label*/}

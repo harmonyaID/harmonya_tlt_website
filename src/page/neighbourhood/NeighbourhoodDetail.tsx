@@ -426,7 +426,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                                 {vm?.nickname}
                                             </p>
                                             <p className="m-0 fs-14 text-neutral-400">
-                                                {vm.area?.name}
+                                                {vm.area?.name || '-'}
                                             </p>
                                         </div>
                                         <div className="hstack gap-3 flex-wrap mb-3 text-grey-200">
@@ -459,18 +459,32 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                             ) : null}
                                         </div>
                                         <div className="hstack gap-3 flex-wrap">
-                                            {vm?.tags?.map((tag, idx) => (
+                                            {/* maksimal 3 tag, sisanya "N+" */}
+                                            {vm?.tags
+                                                ?.slice(0, 3)
+                                                .map((tag, idx) => (
+                                                    <div
+                                                        key={idx}
+                                                        className="badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2"
+                                                        style={{
+                                                            background:
+                                                                'rgba(85, 186, 181, 0.12)',
+                                                            color: '#555555',
+                                                        }}>
+                                                        {tag.name}
+                                                    </div>
+                                                ))}
+                                            {vm?.tags?.length > 3 ? (
                                                 <div
-                                                    key={idx}
                                                     className="badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2"
                                                     style={{
                                                         background:
                                                             'rgba(85, 186, 181, 0.12)',
                                                         color: '#555555',
                                                     }}>
-                                                    {tag.name}
+                                                    {vm.tags.length - 3}+
                                                 </div>
-                                            ))}
+                                            ) : null}
                                         </div>
 
                                         {/*Label*/}

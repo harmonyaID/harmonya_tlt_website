@@ -23,6 +23,7 @@ const PropertyVariantResult = () => {
               checkIn: state.checkIn || '',
               checkOut: state.checkOut || '',
               guests: state.guests ? String(state.guests) : '',
+              // multi collection -> "1,2" (dikirim sebagai tagIds)
               tagId: state.tagId ? String(state.tagId) : '',
           }
         : {}
