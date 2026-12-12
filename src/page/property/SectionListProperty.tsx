@@ -31,6 +31,7 @@ import { WrapFormContext } from '@/context/Form.Context'
 import PropertyFormSelectBathRoom from '@/page/property/component/PropertyFormSelectBathRoom'
 import { countTotalBeds } from '@/helper/count.helper'
 import PropertyFormSelectTreeType from '@/page/property/component/PropertyFormSelectTreeType'
+import PropertyFormSelectTag from '@/page/property/component/PropertyFormSelectTag'
 import PropertyFormSelectAmenities from '@/page/property/component/PropertyFormSelectAmenities'
 import ValidImage from '@/component/general/ValidImage'
 import { Check } from 'feather-icons-react'
@@ -41,6 +42,7 @@ import usePropertyCompare, {
 } from '@/page/property/hook/usePropertyCompare'
 import PropertyCompareModal from '@/page/property/component/PropertyCompareModal'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
+import IconCompare from '@/component/icon/IconCompare'
 
 const CompareCheck = ({
     checked = false,
@@ -119,7 +121,7 @@ const SectionListProperty = () => {
                     </SectionTitle>
 
                     <div className="row align-items-center gy-3 pb-5 mb-4 pt-2">
-                        <div className="col-lg-auto">
+                        <div className="col col-lg-auto">
                             <div className="hstack align-items-center gap-3">
                                 <IconFilter />
                                 <div className="">
@@ -130,36 +132,29 @@ const SectionListProperty = () => {
                             </div>
                         </div>
 
-                        <div className="col-auto d-none d-md-block">
-                            <div className="vr"></div>
+                        <div className="col-auto d-none d-lg-block">
+                            <div className="vr property-filter-divider"></div>
                         </div>
 
-                        <div className="col-lg">
-                            <div className="row gx-2 gy-3">
+                        <div className="col-12 col-lg order-3 order-lg-0">
+                            <div className="property-filter-list">
                                 <WrapFormContext
                                     formRequest={search}
                                     actions={{
                                         change: _handleChange,
                                     }}>
-                                    <div className="col-lg-2 col-md-6 col-12">
-                                        <PropertyFormSelectTreeType />
-                                    </div>
-                                    <div className="col-lg-2 col-md-6 col-12">
-                                        <PropertyFormSelectBedRooms
-                                            value={search.bedroom}
-                                        />
-                                    </div>
-                                    <div className="col-lg-2 col-md-6 col-12">
-                                        <PropertyFormSelectBathRoom />
-                                    </div>
-                                    <div className="col-lg-2 col-md-6 col-12">
-                                        <PropertyFormSelectAmenities classNameSelect="rounded-pill" />
-                                    </div>
+                                    <PropertyFormSelectTreeType />
+                                    <PropertyFormSelectTag />
+                                    <PropertyFormSelectBedRooms
+                                        value={search.bedroom}
+                                    />
+                                    <PropertyFormSelectBathRoom />
+                                    <PropertyFormSelectAmenities />
                                 </WrapFormContext>
                             </div>
                         </div>
 
-                        <div className="col-lg-auto">
+                        <div className="col-auto order-2 order-lg-last">
                             <button
                                 type="button"
                                 className={joinClassNameHelper(
@@ -168,6 +163,7 @@ const SectionListProperty = () => {
                                 )}
                                 aria-pressed={isCompareMode}
                                 onClick={_toggleCompareMode}>
+                                <IconCompare />
                                 COMPARE
                                 <CompareCheck checked={isCompareMode} small />
                             </button>
@@ -259,15 +255,10 @@ const SectionListProperty = () => {
                                                         {dataElement.nickname ||
                                                             ''}
                                                     </p>
-                                                    {dataElement?.area
-                                                        ?.name && (
-                                                        <p className="fs-13 font-tt-drugs mb-0">
-                                                            {
-                                                                dataElement.area
-                                                                    .name
-                                                            }
-                                                        </p>
-                                                    )}
+                                                    <p className="fs-13 font-tt-drugs mb-0">
+                                                        {dataElement?.area
+                                                            ?.name || '-'}
+                                                    </p>
                                                 </div>
 
                                                 <div className="">

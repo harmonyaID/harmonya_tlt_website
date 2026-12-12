@@ -1,5 +1,9 @@
 import SelectOptionGeneral from '@/common/dataForm/SelectOptionGeneral'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
+import {
+    PROPERTY_FILTER_SELECT_CLASS,
+    propertyFilterSelectProps,
+} from '@/page/property/component/propertyFilterSelect.config'
 
 const PropertyFormSelectBathRoom = (props: any) => {
     const count = Array.from({ length: 8 }, (_, i) => i + 1)
@@ -8,18 +12,19 @@ const PropertyFormSelectBathRoom = (props: any) => {
         <SelectOptionGeneral
             name={props.name || 'bathroom'}
             className={joinClassNameHelper(
-                'rounded-pill',
+                PROPERTY_FILTER_SELECT_CLASS,
                 props?.classNameSelect,
                 props?.className,
             )}
-            placeholder="Bathroom"
+            placeholder="Bathroom: All"
             options={[
-                { value: '', label: 'Bathroom All' },
+                { value: '', label: 'All' },
                 ...count.map((vm) => ({
                     value: String(vm),
-                    label: `Bathroom ${vm}`,
+                    label: String(vm),
                 })),
             ]}
+            {...propertyFilterSelectProps('Bathroom')}
         />
     )
 }

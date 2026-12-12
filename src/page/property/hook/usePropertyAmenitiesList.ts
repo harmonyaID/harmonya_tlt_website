@@ -7,7 +7,7 @@ const usePropertyAmenities = () => {
     const [amenitiesList, setAmenitiesList] = useState<any>([])
 
     const _handleGet = () => {
-        getPropertyAmenities('tcUseGetPropertyType').then((res) => {
+        getPropertyAmenities('tcUseGetPropertyAmenities').then((res) => {
             if (res) {
                 setAmenitiesList(
                     res?.result?.map((vm) => ({

@@ -234,6 +234,12 @@
       padding-bottom: 0.5rem;
     }
 
+    // popup rata kanan (form di kolom kanan halaman)
+    &.wp-range-calendar-popup-end {
+      left: auto;
+      right: 0;
+    }
+
     .datepicker-picker {
       border-radius: 0.5rem;
       box-shadow: 0 0.5rem 1.5rem rgba($black, 0.12);
@@ -310,6 +316,16 @@
         color: $white;
         font-weight: 500;
         border-radius: 0.5rem;
+      }
+
+      // tanggal yang sudah dibooking -> dicoret, tidak bisa dipilih
+      &.booked,
+      &.booked:hover {
+        color: $gray-500;
+        background-color: transparent;
+        text-decoration: line-through;
+        cursor: not-allowed;
+        opacity: 0.6;
       }
 
       // preview check-out saat hover
