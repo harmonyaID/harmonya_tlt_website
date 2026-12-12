@@ -98,7 +98,10 @@ const SectionBlogHero = ({
                                 {/*    Lembongan, it pretty much is the plan.*/}
                                 {/*</p>*/}
                                 {blog?.excerpt ? (
-                                    <RenderHtml html={blog?.excerpt} />
+                                    <RenderHtml
+                                        html={blog?.excerpt}
+                                        className="desc-two-line"
+                                    />
                                 ) : null}
                             </div>
                         </div>
