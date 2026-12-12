@@ -1,12 +1,26 @@
 .navbar-config {
   position: relative;
-  a {
+  // .nav-no-link = item menu tanpa URL (span, bukan <a>) -> tampil sama
+  // seperti link tapi tanpa efek hover
+  a,
+  .nav-no-link {
     &:focus {
       color: var(--bs-white);
     }
 
     font-size: 1rem;
     color: var(--bs-white);
+  }
+
+  .nav-no-link {
+    cursor: default;
+  }
+
+  // toggle mega menu = <button> (bukan <a href="#">)
+  button.dropdown-toggle {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
   }
 
   .dropdown-toggle {
@@ -31,7 +45,8 @@
   }
 
   .dropdown-menu {
-    a {
+    a,
+    .nav-no-link {
       color: var(--bs-grey-300);
     }
 
@@ -119,7 +134,7 @@
       text-transform: uppercase;
       color: var(--bs-grey-300);
 
-      &:hover {
+      &:not(.nav-no-link):hover {
         color: var(--bs-primary);
       }
     }
@@ -132,7 +147,8 @@
       flex-direction: column;
       gap: 0.625rem;
 
-      a {
+      a,
+      .nav-no-link {
         font-size: 0.8125rem;
         font-weight: 300;
         line-height: 1.3;
@@ -140,7 +156,7 @@
         color: var(--bs-grey-100);
         transition: color 0.2s ease;
 
-        &:hover {
+        &:not(.nav-no-link):hover {
           color: var(--bs-primary);
         }
       }
@@ -174,7 +190,7 @@
         transition: transform 0.5s ease;
       }
 
-      &:hover img {
+      &:not(.nav-no-link):hover img {
         transform: scale(1.04);
       }
 
@@ -248,7 +264,8 @@
       display: inline-flex;
     }
 
-    a {
+    a,
+    .nav-no-link {
       color: var(--bs-grey-300);
     }
     .dropdown-toggle {
