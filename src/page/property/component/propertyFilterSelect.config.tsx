@@ -55,7 +55,16 @@ const filterStyles = {
         ...text,
         margin: 0,
     }),
-    placeholder: (styles: any) => ({ ...styles, ...text, margin: 0 }),
+    placeholder: (styles: any) => ({
+        ...styles,
+        ...text,
+        margin: 0,
+        overflow: 'hidden',
+        whiteSpace: 'nowrap',
+        textOverflow: 'ellipsis',
+    }),
+    // teks saat mengetik (select yang bisa dicari)
+    input: (styles: any) => ({ ...styles, ...text, margin: 0, padding: 0 }),
     indicatorsContainer: (styles: any) => ({
         ...styles,
         backgroundColor: 'transparent',

@@ -143,6 +143,7 @@ const SectionHomeHero = ({ content = {} }: { content?: any | {} }) => {
 
                                                 <PropertyFormSelectTreeOption
                                                     name="tagId"
+                                                    isMulti
                                                     // className="form-control form-transparent-underline"
                                                     classNameSelect="form-transparent-underline"
                                                     placeholder={

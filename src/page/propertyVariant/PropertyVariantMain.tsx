@@ -22,7 +22,7 @@ import { countTotalBeds } from '@/helper/count.helper'
 import IconPropertyGuest from '@/component/icon/IconPropertyGuest'
 import IconPropertyEat from '@/component/icon/IconPropertyEat'
 import IconPropertyPool from '@/component/icon/IconPropertyPool'
-import { BadgeTag } from '@/component/general/Badge'
+import PropertyTagList from '@/page/property/component/PropertyTagList'
 import {
     IconPropertyBestPrice,
     IconPropertyNewResort,
@@ -212,19 +212,7 @@ const PropertyVariantMain = ({
                                                         ) : null}
                                                     </div>
 
-                                                    <div className="hstack gap-2 flex-wrap">
-                                                        {dataTags.map(
-                                                            (
-                                                                tag: any,
-                                                                idx: number,
-                                                            ) => (
-                                                                <BadgeTag
-                                                                    key={idx}>
-                                                                    {tag.name}
-                                                                </BadgeTag>
-                                                            ),
-                                                        )}
-                                                    </div>
+                                                    <PropertyTagList tags={dataTags} />
                                                 </div>
 
                                                 {/*Label*/}

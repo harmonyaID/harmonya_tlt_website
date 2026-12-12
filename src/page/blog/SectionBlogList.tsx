@@ -163,6 +163,7 @@ const SectionBlogList = () => {
 
                                                       {vm.excerpt ? (
                                                           <RenderHtml
+                                                              className="desc-two-line"
                                                               html={vm.excerpt}
                                                           />
                                                       ) : null}

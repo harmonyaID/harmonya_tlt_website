@@ -15,7 +15,7 @@ const usePropertyList = () => {
         bathroom: '',
         bedroom: '',
         typeId: '',
-        tagId: '',
+        tagId: [] as string[], // Collection (multi)
         amenitiesId: '',
     })
 
@@ -37,7 +37,7 @@ const usePropertyList = () => {
             ...(bedroom ? { bedroomMax: bedroom, bedroomMin: bedroom } : {}),
             propertyTypeIds: _handleParamSearch(passSearch?.typeId),
             // Collection = property tag
-            tagIds: _handleParamSearch(passSearch?.tagId),
+            tagIds: passSearch?.tagId || [],
             amenitiesCategoryIds: _handleParamSearch(passSearch?.amenitiesId),
         })
             .then((res) => {
