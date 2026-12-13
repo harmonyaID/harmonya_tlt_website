@@ -2,14 +2,21 @@ import { useEffect, useState } from 'react'
 import { getBlogList } from '@/service/api/blog.api'
 import { getListExperiences } from '@/service/api/experience.api'
 
-const useExpListHook = ({ configSearch = {} }) => {
+const useExpListHook = ({
+    configSearch = {},
+    isAutoGet = true,
+}: {
+    configSearch?: any
+    // false -> tidak fetch saat mount (list tidak dipakai)
+    isAutoGet?: boolean
+}) => {
     const [list, setList] = useState([])
 
     const [pagination, setPagination] = useState({})
 
     const [search, setSearch] = useState<any>({
         page: 1,
-        limit: 12,
+        limit: 18,
         ...configSearch,
     })
 
@@ -46,7 +53,7 @@ const useExpListHook = ({ configSearch = {} }) => {
     }
 
     useEffect(() => {
-        _handleGet(search)
+        if (isAutoGet) _handleGet(search)
     }, [])
 
     return {

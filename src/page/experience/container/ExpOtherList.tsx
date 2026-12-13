@@ -1,7 +1,7 @@
 'use client'
 import RenderHtml from '@/component/general/RenderHtml'
 import { usePathname } from 'next/navigation'
-import useExpListHook from '@/page/experience/hook/useExpList.hook'
+import useExpOtherListHook from '@/page/experience/hook/useExpOtherList.hook'
 import ExpLoadingList from '@/page/experience/component/ExpLoadingList'
 import { isEmpty } from 'lodash'
 import { slugify } from '@/helper/slugify.helper'
@@ -15,32 +15,48 @@ import Pagination from '@/component/general/Pagination'
 import InfoNotAvailable from '@/component/general/InfoEmpty'
 import ValidImage from '@/component/general/ValidImage'
 
+// List experience lain di halaman detail experience (level 3).
+// - `basePath`     : /{page}/{type}/{area} dari experience yang sedang dibuka
+// - `typeBasePath` : /{page}/{type}, untuk card dari area lain (pelengkap)
 const ExpOtherList = ({
     title,
-    configSearch = {},
+    currentId = '',
+    areaId = '',
+    typeId = '',
+    total = 3,
     isOnlyPathname = false,
     basePath = '',
+    typeBasePath = '',
 }: {
     title?: string
     className?: string
-    configSearch?: object
+    currentId?: string | number
+    areaId?: string | number
+    typeId?: string | number
+    total?: number
     isOnlyPathname?: boolean
     basePath?: string
+    typeBasePath?: string
 }) => {
     const pathname = usePathname() || '/'
 
-    const { list, isLoading, pagination, _handleChangePage } = useExpListHook({
-        configSearch,
+    const { list, isLoading } = useExpOtherListHook({
+        currentId,
+        areaId,
+        typeId,
+        total,
     })
 
     return (
         <>
             <section className="section-space-small-bottom bg-neutral-100">
                 <div className="container">
-                    <RenderHtml
-                        className="wp-font-tt-drugs text-uppercase text-center text-grey-200 pb-4"
-                        html={'<h3>' + title + '</h3>'}
-                    />
+                    {title ? (
+                        <RenderHtml
+                            className="wp-font-tt-drugs text-uppercase text-center text-grey-200 pb-4"
+                            html={'<h3>' + title + '</h3>'}
+                        />
+                    ) : null}
 
                     {isLoading ? (
                         <ExpLoadingList />
@@ -50,8 +66,22 @@ const ExpOtherList = ({
                                 {list.map((vm: any, index: number) => {
                                     const { slug } = vm?.seo || {}
                                     const { name } = vm?.area || {}
+                                    // card pelengkap dari area lain -> pakai
+                                    // segmen area milik card itu
+                                    const isOtherArea =
+                                        !!areaId &&
+                                        !!vm?.area?.id &&
+                                        String(vm.area.id) !== String(areaId)
 
-                                    const href = basePath
+                                    const href = !slug
+                                        ? '#'
+                                        : isOtherArea && typeBasePath && name
+                                          ? typeBasePath +
+                                            '/' +
+                                            slugify(name) +
+                                            '/' +
+                                            slug
+                                          : basePath
                                         ? basePath + '/' + slug
                                         : isOnlyPathname
                                           ? pathname + '/' + slug

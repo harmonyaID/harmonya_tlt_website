@@ -4,8 +4,11 @@ import { isEmpty } from 'lodash'
 import useExpAreaListHook from '@/page/experience/hook/useExpAreaList.hook'
 import { slugify } from '@/helper/slugify.helper'
 
+// jumlah maksimal area yang ditampilkan
+const MAX_LOCATIONS = 3
+
 /**
- * Area lain dengan type yang sama, TANPA area yang sedang dibuka.
+ * Area lain dengan type yang sama (maksimal 3), TANPA area yang sedang dibuka.
  * Dipakai di halaman area (level 2): /{page}/{type}/{area}
  */
 const useExpBrowseLocationHook = ({
@@ -25,11 +28,13 @@ const useExpBrowseLocationHook = ({
         },
     })
 
-    const locations = (list || []).filter(
-        (vm: any) =>
-            String(vm?.id) !== String(areaId) &&
-            (!typeId || String(vm?.type?.id) === String(typeId)),
-    )
+    const locations = (list || [])
+        .filter(
+            (vm: any) =>
+                String(vm?.id) !== String(areaId) &&
+                (!typeId || String(vm?.type?.id) === String(typeId)),
+        )
+        .slice(0, MAX_LOCATIONS)
 
     // ganti segmen terakhir (area aktif) dengan slug area tujuan
     const basePath = pathname.split('/').filter(Boolean).slice(0, -1).join('/')

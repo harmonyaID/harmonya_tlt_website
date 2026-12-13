@@ -1,5 +1,6 @@
 'use client'
 
+import ExpTagList from '@/page/experience/component/ExpTagList'
 import FooterLayout from '@/component/layout/Footer.layout'
 import SectionHeroSecondInfo from '@/component/general/SectionHeroSecondInfo'
 import ImgDefault from '@/asset/image/default/blog-hero-banner-default.jpg'
@@ -296,20 +297,10 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                     <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
                                         {vm?.name}
                                     </p>
-                                    <div className="hstack gap-3">
-                                        {vm?.tags?.map((tag, idx) => (
-                                            <div
-                                                key={idx}
-                                                className="badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2"
-                                                style={{
-                                                    background: '#EBF7F6',
-                                                    border: '1px solid #98C9C9',
-                                                    color: '#555555',
-                                                }}>
-                                                {tag?.name}
-                                            </div>
-                                        ))}
-                                    </div>
+                                    <ExpTagList
+                                        tags={vm?.tags}
+                                        className="hstack gap-2 flex-wrap"
+                                    />
                                 </Link>
                             )}
                         />
@@ -451,7 +442,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                                 />
                                             ) : null}
                                         </div>
-                                        <div className="hstack gap-3 flex-wrap">
+                                        <div className="hstack gap-2 flex-wrap">
                                             {vm?.tags
                                                 ?.slice(0, 3)
                                                 .map((tag, idx) => (

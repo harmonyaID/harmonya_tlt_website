@@ -18,6 +18,10 @@ export interface GuestyBooking {
     fees: number
     taxes: number
     total: number
+    // untuk event GTM (begin booking / booked)
+    propertySlug?: string
+    // true = property variant, false = property (listing milik property)
+    isPropertyVariant?: boolean
 }
 
 const num = (v: any) => Number(v) || 0
