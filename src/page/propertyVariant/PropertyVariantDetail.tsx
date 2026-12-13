@@ -24,6 +24,11 @@ import {
 } from '@/config/property.config'
 import { useEffect } from 'react'
 import { trackVisitor } from '@/service/api/contentPage.api'
+import { pushToDataLayer } from '@/helper/gtm.helper'
+import {
+    GTM_PROPERTY_GUESTY_VIEW,
+    GTM_PROPERTY_VARIENAT_GUESTY_VIEW,
+} from '@/config/gtm.config'
 
 const TitleSection = ({ title }: { title: string }) => (
     <>
@@ -92,8 +97,16 @@ const PropertyVariantDetail = ({
         ),
     }
 
+    const _handlePushDataLayer = () => {
+        pushToDataLayer({
+            event: GTM_PROPERTY_VARIENAT_GUESTY_VIEW + detail?.seo?.slug,
+            property: detail,
+        })
+    }
+
     useEffect(() => {
         trackVisitor('property', detail?.id)
+        _handlePushDataLayer()
     }, [])
 
     return (

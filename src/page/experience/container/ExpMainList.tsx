@@ -47,14 +47,17 @@ const ExpMainList = ({
                     className,
                 )}>
                 <div className="container">
-                    <RenderHtml
-                        className="wp-font-tt-drugs text-uppercase text-grey-200 pb-4"
-                        html={'<h3>' + title + '</h3>'}
-                    />
+                    {/* tanpa title -> judul section tidak dirender */}
+                    {title ? (
+                        <RenderHtml
+                            className="wp-font-tt-drugs text-uppercase text-grey-200 pb-4"
+                            html={'<h3>' + title + '</h3>'}
+                        />
+                    ) : null}
 
-                    {isLoading ? (
+                    {isLoading && areaId ? (
                         <ExpLoadingList />
-                    ) : !isEmpty(list) ? (
+                    ) : !isEmpty(list) && areaId ? (
                         <>
                             <div className="row gy-5">
                                 {list.map((vm: any, index: number) => {

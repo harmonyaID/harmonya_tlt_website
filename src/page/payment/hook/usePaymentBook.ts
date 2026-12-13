@@ -22,6 +22,11 @@ import {
 } from '@/service/api/guesty/server/guestyServerV2.api'
 import { THANK_YOU_GUESTY } from '@/config/pagePath.config'
 import useSessionStorageJson from '@/hook/useSessionStorageJson.hook'
+import { pushToDataLayer } from '@/helper/gtm.helper'
+import {
+    GTM_PROPERTY_GUESTY_BOOKED,
+    GTM_PROPERTY_VARIENAT_GUESTY_BOOKED,
+} from '@/config/gtm.config'
 
 // SDK GuestyPay wajib dimuat dari pay.guesty.com (PCI), tidak boleh di-bundle
 // Docs: https://github.com/guestyorg/tokenization-js/wiki/v3-Integration
@@ -191,6 +196,33 @@ const usePaymentBook = () => {
         total: number
     }) => {
         if (!booking) return
+
+        // GTM: booking berhasil dibuat (property variant / property Guesty).
+        // Data tamu (nama, email, telepon) sengaja tidak dikirim.
+        pushToDataLayer({
+            event:
+                (booking.isPropertyVariant === false
+                    ? GTM_PROPERTY_GUESTY_BOOKED
+                    : GTM_PROPERTY_VARIENAT_GUESTY_BOOKED) +
+                (booking.propertySlug || ''),
+            property: {
+                guestyId: booking.listingId,
+                name: booking.propertyName,
+                slug: booking.propertySlug || '',
+            },
+            booking: {
+                status: result.status,
+                reservationId: result.reservationId,
+                confirmationCode: result.confirmationCode || '',
+                checkIn: booking.checkIn,
+                checkOut: booking.checkOut,
+                nights: booking.nights,
+                guests: booking.guests,
+                total: result.total,
+                currency: booking.currency,
+            },
+        })
+
         saveBookingResult({
             status: result.status,
             reservationId: result.reservationId,
