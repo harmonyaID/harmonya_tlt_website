@@ -34,6 +34,12 @@ interface FormDateRangeCalendarProps {
     onMonthChange?: (startDate: string, endDate: string) => void
     // 'end' -> popup rata kanan (mis. form di kolom kanan halaman)
     align?: 'start' | 'end'
+    // aturan menginap (sama dengan kalender Availability)
+    rules?: {
+        checkInDisabledWeekdays?: number[] // 0-6 (Su-Sa), tidak boleh check-in
+        minNights?: number | null
+        maxNights?: number | null
+    }
 }
 
 const startOfDay = (value: Date | moment.Moment) =>
@@ -66,6 +72,7 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
     unavailableDates,
     onMonthChange,
     align = 'start',
+    rules,
 }) => {
     const ctx = useHookContextForm()
     const defaultId = useId()
@@ -175,15 +182,29 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
         })
     }
 
+    const minNights = Number(rules?.minNights) > 0 ? Number(rules?.minNights) : 1
+    const maxNights = Number(rules?.maxNights) > 0 ? Number(rules?.maxNights) : 0
+
+    // tanggal yang tidak bisa dipilih karena booked / aturan menginap
     const _isBooked = (date: moment.Moment) => {
-        if (!unavailableDates?.size) return false
         const key = date.format(KEY_FORMAT)
 
         // sedang memilih check-out
-        if (picking === 'end' && startKey && key >= startKey)
-            return !!checkoutLimitKey && key > checkoutLimitKey
+        if (picking === 'end' && start && startKey && key >= startKey) {
+            if (key === startKey) return false
+            const nights = date.diff(start, 'days')
+            return (
+                (!!checkoutLimitKey && key > checkoutLimitKey) ||
+                nights < minNights ||
+                (!!maxNights && nights > maxNights)
+            )
+        }
 
-        return unavailableDates.has(key)
+        // memilih check-in
+        return (
+            !!unavailableDates?.has(key) ||
+            !!rules?.checkInDisabledWeekdays?.includes(date.day())
+        )
     }
 
     const _selectDate = (date: moment.Moment) => {

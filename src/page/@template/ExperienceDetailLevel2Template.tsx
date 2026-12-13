@@ -20,6 +20,12 @@ const ExperienceDetailLevel2Template = async ({
 
     const { name, banner, id, type, featuredImage, seo = {} } = areaDetail || {}
 
+    // judul section hanya untuk type Eat (dari type area, atau slug type di
+    // URL /experience/eat/<area>); type lain tanpa judul
+    const isEat =
+        String(type?.name || '').toLowerCase() === 'eat' ||
+        String(allSlug?.[1] || '').toLowerCase() === 'eat'
+
     return (
         <>
             <SEOBasicGeneral seo={seo || {}} />
@@ -38,7 +44,7 @@ const ExperienceDetailLevel2Template = async ({
             </div>
 
             <ExpMainList
-                title="All Restaurants"
+                title={isEat ? 'All Restaurants' : ''}
                 className="pt-5"
                 configSearch={{
                     typeId: type?.id || '',

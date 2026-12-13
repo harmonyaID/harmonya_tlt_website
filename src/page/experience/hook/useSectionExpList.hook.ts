@@ -3,12 +3,22 @@ import { usePathname } from 'next/navigation'
 import { isEmpty } from 'lodash'
 import useExpListHook from '@/page/experience/hook/useExpList.hook'
 import useExpBlogsHook from '@/page/experience/hook/useExpBlogs.hook'
+import useGeneralDataList from '@/hook/useGeneralDataList.hook'
+import { getListExpArea } from '@/service/api/experience.api'
 
 // jumlah item sebelum section blog disisipkan
 export const FIRST_CHUNK = 9
 
+// slug type yang menampilkan list experience; type lain menampilkan area
+export const EXP_TYPE_EAT_SLUG = 'eat'
+
+const getAreaByType = (search: any) =>
+    getListExpArea(search, 'tcSrvContentExpAreaByType')
+
 /**
  * Logic SectionExpList (halaman type / level 1):
+ * - Eat        : list experience (restaurant)
+ * - type lain  : list area milik type itu (layout card sama)
  * list dipecah 1 - 9 & 10 - last, blog "YOU MUST TRY" di tengah.
  */
 const useSectionExpListHook = ({
@@ -20,13 +30,35 @@ const useSectionExpListHook = ({
 }) => {
     const pathname = usePathname() || '/'
 
-    const { list, isLoading, pagination, _handleChangePage } = useExpListHook({
+    const isEat = String(slug).toLowerCase() === EXP_TYPE_EAT_SLUG
+
+    const { blogs = [], name: typeName = '', id: typeId = '' } = detail || {}
+
+    const {
+        list: expList,
+        isLoading: isLoadingExp,
+        pagination,
+        _handleChangePage,
+    } = useExpListHook({
         configSearch: {
             typeName: slug,
         },
+        isAutoGet: isEat,
     })
 
-    const { blogs = [], name: typeName = '' } = detail || {}
+    // API area belum memfilter `typeId` di server -> ambil semua lalu
+    // disaring di sini (jumlah area sedikit, tanpa pagination)
+    const { list: areaAll, isLoading: isLoadingArea } = useGeneralDataList({
+        configSearch: { limit: 100, typeId },
+        urlAPI: getAreaByType,
+        isAutoGet: !isEat,
+    })
+    const areaList = (areaAll || []).filter(
+        (vm: any) => !!typeId && String(vm?.type?.id) === String(typeId),
+    )
+
+    const list: any[] = isEat ? expList : areaList
+    const isLoading = isEat ? isLoadingExp : isLoadingArea
 
     const { list: blogList, isLoading: isLoadingBlog } = useExpBlogsHook(blogs)
 
@@ -39,6 +71,7 @@ const useSectionExpListHook = ({
 
     return {
         pathname,
+        isEat,
         typeName,
         isLoading,
         pagination,

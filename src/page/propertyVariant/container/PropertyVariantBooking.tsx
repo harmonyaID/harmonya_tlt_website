@@ -2,7 +2,11 @@ import FormWrap from '@/component/wrapping/Form.wrap'
 import { WrapFormContext } from '@/context/Form.Context'
 import FormDateRangeCalendar from '@/component/form/FormDateRangeCalendar'
 import { BtnPrimary } from '@/component/general/Button'
-import { ReactNode, useEffect, useId, useRef } from 'react'
+import { ReactNode, useEffect, useId, useMemo, useRef } from 'react'
+import {
+    buildAvailabilityRules,
+    expandBookedDates,
+} from '@/helper/availabilityRule.helper'
 import FormInput from '@/component/form/FormInput'
 import usePropertyVariantBooking, {
     BookingVariantOption,
@@ -56,6 +60,9 @@ const PropertyVariantBooking = ({
         {
             variants,
             selectVariant,
+            // halaman property (dengan pilihan variant): event GTM memakai
+            // variant yang dipilih, bukan `propertyVariant` (property induk)
+            propertyVariant: variants ? undefined : propertyVariant,
             maxGuests:
                 toNumber(propertyVariant?.accommodates) ??
                 toNumber(propertyVariant?.occupancy),
@@ -64,6 +71,36 @@ const PropertyVariantBooking = ({
 
     // tanggal yang sudah dibooking untuk property yang sedang dipilih
     const { bookedDates, fetchBookedDates } = useGuestyBookedDates(listingId)
+
+    // aturan yang sama dengan kalender Availability (setting `availability`
+    // CMS): advance notice, booking window, preparation time, hari check-in,
+    // min / max malam
+    const availabilityRules = useMemo(
+        () => buildAvailabilityRules(propertyVariant?.availability),
+        [propertyVariant?.availability],
+    )
+    const unavailableDates = useMemo(
+        () => expandBookedDates(bookedDates, availabilityRules.preparationDays),
+        [bookedDates, availabilityRules.preparationDays],
+    )
+    const dateConfig = useMemo(
+        () => ({
+            // tanggal lewat / sebelum advance notice tidak bisa dipilih
+            minDate: availabilityRules.minCheckIn.toDate(),
+            ...(availabilityRules.maxDate
+                ? { maxDate: availabilityRules.maxDate.toDate() }
+                : {}),
+        }),
+        [availabilityRules],
+    )
+    const dateRules = useMemo(
+        () => ({
+            checkInDisabledWeekdays: availabilityRules.restrictedWeekdays,
+            minNights: availabilityRules.minNights,
+            maxNights: availabilityRules.maxNights,
+        }),
+        [availabilityRules],
+    )
 
     // klik accommodation: scroll ke form, lalu buka kalender (fokus Check-In)
     // supaya tanggal yang bisa dipilih langsung terlihat
@@ -145,17 +182,13 @@ const PropertyVariantBooking = ({
                                     <FormDateRangeCalendar
                                         id={dateId}
                                         className="form-property"
-                                        config={{
-                                            // tanggal yang sudah lewat tidak bisa dipilih
-                                            minDate: new Date(
-                                                new Date().setHours(0, 0, 0, 0),
-                                            ),
-                                        }}
+                                        config={dateConfig}
                                         isIconArrow
                                         placeholderFrom="Check-In"
                                         placeholderTo="Check-Out"
                                         align="end"
-                                        unavailableDates={bookedDates}
+                                        unavailableDates={unavailableDates}
+                                        rules={dateRules}
                                         onMonthChange={fetchBookedDates}
                                     />
                                 </WrapFormContext>

@@ -115,12 +115,22 @@ const PropertyDetail = ({
     // Property tanpa variant tapi punya listing Guesty -> property itu sendiri.
     const bookingVariants = accommodations.length
         ? accommodations.map((a) => ({
+              // data variant ikut dibawa untuk event GTM (property variant)
+              ...a,
               guestyId: a.guestyId,
               nickname: a.nickname,
               guests: a.guests,
+              slug: a.slug,
           }))
         : detail?.guestyId
-          ? [{ guestyId: detail.guestyId, nickname: detail.nickname || '' }]
+          ? [
+                {
+                    guestyId: detail.guestyId,
+                    nickname: detail.nickname || '',
+                    slug: detail?.seo?.slug || '',
+                    isProperty: true,
+                },
+            ]
           : []
 
     // accommodation yang diklik -> otomatis terpilih di form booking (Guesty)
