@@ -17,6 +17,12 @@ export const GTM_PROPERTY_GUESTY_BEGIN_BOOKING =
     'property.guesty.begin.booking.'
 export const GTM_PROPERTY_GUESTY_BOOKED = 'property.guesty.booked.'
 
+export const GTM_PROPERTY_VARIENAT_GUESTY_VIEW = 'property.variant.guesty.view.'
+export const GTM_PROPERTY_VARIENAT_GUESTY_BEGIN_BOOKING =
+    'property.variant.guesty.begin.booking.'
+export const GTM_PROPERTY_VARIENAT_GUESTY_BOOKED =
+    'property.variant.guesty.booked.'
+
 // Contact Form
 export const GTM_CONTACT_FORM_VIEW = 'contact.form.view'
 export const GTM_CONTACT_FORM_BEGIN_CONTACT = 'contact.form.begin.contact'

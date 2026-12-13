@@ -60,6 +60,9 @@ const PropertyVariantBooking = ({
         {
             variants,
             selectVariant,
+            // halaman property (dengan pilihan variant): event GTM memakai
+            // variant yang dipilih, bukan `propertyVariant` (property induk)
+            propertyVariant: variants ? undefined : propertyVariant,
             maxGuests:
                 toNumber(propertyVariant?.accommodates) ??
                 toNumber(propertyVariant?.occupancy),
