@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import CreatePortalLayout from '@/component/layout/CreatePortal.layout'
 import Image from 'next/image'
@@ -56,7 +56,8 @@ const hasMegaMenu = (item: any) => !isEmpty(item?.children)
 //              atau `menuLabel` child promo
 //   - teks   : sisa `description` item, atau `description` child promo
 //   - gambar : `featuredImage` item / child promo / banner
-//   - label di gambar : `menuLabel` children[0] dari child promo
+//   - teks di gambar : `imageContent` dari sumber gambar yang dipakai
+//                      (tidak ada -> kosong, tanpa fallback)
 // - child promo = child type "Mega Menu" atau child yang punya `description`
 // - child lain -> grup kiri (judul + children sebagai link)
 const splitDescription = (text?: string | null) => {
@@ -89,11 +90,14 @@ const getMegaMenuParts = (item: any) => {
 
     const title = desc.title || promoChild?.menuLabel || ''
     const text = desc.body || promoChild?.description?.trim() || ''
-    const image =
-        item?.featuredImage ||
-        promoChild?.featuredImage ||
-        banner?.featuredImage ||
-        ''
+    // gambar + teks di atasnya diambil dari sumber yang sama
+    const imageSource =
+        [item, promoChild, banner].find((v) => v?.featuredImage) || null
+    const image = imageSource?.featuredImage || ''
+    const imageContent =
+        typeof imageSource?.imageContent === 'string'
+            ? imageSource.imageContent.trim()
+            : ''
 
     const promo =
         title || text || image
@@ -102,7 +106,7 @@ const getMegaMenuParts = (item: any) => {
                   text,
                   image,
                   url: promoChild?.menuUrl || item?.menuUrl || '',
-                  label: banner?.menuLabel || '',
+                  label: imageContent,
                   labelUrl:
                       banner?.menuUrl ||
                       promoChild?.menuUrl ||
@@ -124,6 +128,33 @@ const FALLBACK_MENUS = [
     { menuLabel: CONTACT_MENU, menuUrl: CONTACT_US_PATH },
 ]
 
+// Item menu dari CMS: punya URL -> <Link>, tanpa URL -> <span>/<div>.
+// (jangan <a href="#">: link kosong buruk untuk SEO & crawler)
+const hasUrl = (url?: string | null) => !!url && url.trim() !== '#'
+
+const MenuLink = ({
+    url = '',
+    className = '',
+    tag: Tag = 'span',
+    onClick,
+    children,
+}: {
+    url?: string | null
+    className?: string
+    tag?: 'span' | 'div'
+    onClick?: () => void
+    children?: ReactNode
+}) =>
+    hasUrl(url) ? (
+        <Link href={url as string} className={className} onClick={onClick}>
+            {children}
+        </Link>
+    ) : (
+        <Tag className={joinClassNameHelper(className, 'nav-no-link')}>
+            {children}
+        </Tag>
+    )
+
 const LabelGroup = ({
     name = '',
     url = '',
@@ -131,7 +162,7 @@ const LabelGroup = ({
     name?: string
     url?: string
 }) =>
-    url ? (
+    hasUrl(url) ? (
         <Link href={url} className="fs-24 font-tt-drugs d-block">
             {name}
         </Link>
@@ -144,9 +175,9 @@ const GroupMegaMenu = ({ group }: { group: any }) => (
     <div className="vstack gap-3">
         <LabelGroup name={group.menuLabel} url={group.menuUrl} />
         {group.children?.map((child: any) => (
-            <Link href={child.menuUrl || '#'} className="fs-16" key={child.id}>
+            <MenuLink url={child.menuUrl} className="fs-16" key={child.id}>
                 {child.menuLabel}
-            </Link>
+            </MenuLink>
         ))}
     </div>
 )
@@ -154,16 +185,16 @@ const GroupMegaMenu = ({ group }: { group: any }) => (
 // ================= DESKTOP MEGA MENU (>= 992px) =================
 const MegaMenuGroup = ({ group }: { group: any }) => (
     <div className="mega-menu-group">
-        <Link href={group.menuUrl || '#'} className="mega-menu-title">
+        <MenuLink url={group.menuUrl} className="mega-menu-title">
             {group.menuLabel}
-        </Link>
+        </MenuLink>
         {!isEmpty(group.children) ? (
             <ul className="mega-menu-links">
                 {group.children.map((child: any) => (
                     <li key={child.id}>
-                        <Link href={child.menuUrl || '#'}>
+                        <MenuLink url={child.menuUrl}>
                             {child.menuLabel}
-                        </Link>
+                        </MenuLink>
                     </li>
                 ))}
             </ul>
@@ -181,15 +212,14 @@ const MegaMenuItem = ({ item }: { item: any }) => {
 
     return (
         <div className="dropdown navbar-menga-menu">
-            <a
-                className="nav-link dropdown-toggle text-uppercase font-tt-drugs"
-                href="#"
-                role="button"
+            <button
+                type="button"
+                className="nav-link dropdown-toggle text-uppercase font-tt-drugs nav-no-link"
                 data-bs-toggle="dropdown"
                 data-bs-display="static"
                 aria-expanded="false">
                 {item.menuLabel} <IconArrowBottom2 />
-            </a>
+            </button>
             <div className="dropdown-menu mega-menu-panel rounded-0">
                 <div className="container">
                     <div className="mega-menu-inner">
@@ -209,11 +239,11 @@ const MegaMenuItem = ({ item }: { item: any }) => {
                         {promo ? (
                             <div className="mega-menu-promo">
                                 {promo.title ? (
-                                    <Link
-                                        href={promo.url || '#'}
+                                    <MenuLink
+                                        url={promo.url}
                                         className="mega-menu-title">
                                         {promo.title}
-                                    </Link>
+                                    </MenuLink>
                                 ) : null}
                                 {promo.text ? (
                                     <p className="mega-menu-desc">
@@ -222,8 +252,9 @@ const MegaMenuItem = ({ item }: { item: any }) => {
                                 ) : null}
 
                                 {promo.image ? (
-                                    <Link
-                                        href={promo.labelUrl || '#'}
+                                    <MenuLink
+                                        url={promo.labelUrl}
+                                        tag="div"
                                         className="mega-menu-banner">
                                         <ValidImage
                                             src={promo.image}
@@ -241,7 +272,7 @@ const MegaMenuItem = ({ item }: { item: any }) => {
                                                 {promo.label}
                                             </span>
                                         ) : null}
-                                    </Link>
+                                    </MenuLink>
                                 ) : null}
                             </div>
                         ) : null}
@@ -305,8 +336,9 @@ const MobilePromo = ({ item }: { item: any }) => {
                 <p className="fs-14 mt-2 mb-4">{promo.text}</p>
             ) : null}
             {promo.image ? (
-                <Link
-                    href={promo.labelUrl || '#'}
+                <MenuLink
+                    url={promo.labelUrl}
+                    tag="div"
                     className="nav-mobile-banner d-block">
                     <ValidImage
                         src={promo.image}
@@ -322,7 +354,7 @@ const MobilePromo = ({ item }: { item: any }) => {
                             </p>
                         </div>
                     ) : null}
-                </Link>
+                </MenuLink>
             ) : null}
         </div>
     )
@@ -369,7 +401,7 @@ const NavbarMobileMenu = ({
                             LIST WITH US
                         </BtnLinkBasic>
                         <BtnLinkPrimary
-                            href="#"
+                            href={STAY_PATH}
                             className="rounded-pill text-white fs-14">
                             BOOK NOW
                         </BtnLinkPrimary>
@@ -397,12 +429,12 @@ const NavbarMobileMenu = ({
                                       <div
                                           className="nav-mobile-item"
                                           key={item.id}>
-                                          <Link
-                                              href={item.menuUrl || '#'}
+                                          <MenuLink
+                                              url={item.menuUrl}
                                               className="nav-mobile-link"
                                               onClick={onClose}>
                                               {item.menuLabel}
-                                          </Link>
+                                          </MenuLink>
                                       </div>
                                   ),
                               )
@@ -703,7 +735,7 @@ const NavbarLayout = ({
                                 )}
                             </div>
                             <BtnLinkPrimary
-                                href="#"
+                                href={STAY_PATH}
                                 className="rounded-pill text-white fs-14">
                                 BOOK NOW
                             </BtnLinkPrimary>
@@ -721,9 +753,9 @@ const NavbarLayout = ({
                                   <div
                                       className="text-uppercase font-tt-drugs"
                                       key={item.id}>
-                                      <Link href={item.menuUrl || '#'}>
+                                      <MenuLink url={item.menuUrl}>
                                           {item.menuLabel}
-                                      </Link>
+                                      </MenuLink>
                                   </div>
                               )
                           })

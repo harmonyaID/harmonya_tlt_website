@@ -17,8 +17,8 @@ export type PropertySearchState = {
     fromDate: string
     toDate: string
     guest: string | number
-    // Collection di hero = id property tag
-    tagId: string | number
+    // Collection di hero = id property tag (array bila multi select)
+    tagId: string | number | string[]
     // nilai siap pakai untuk API (YYYY-MM-DD)
     checkIn: string
     checkOut: string

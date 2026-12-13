@@ -419,7 +419,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                                 {vm?.nickname}
                                             </p>
                                             <p className="m-0 fs-14 text-neutral-400">
-                                                {vm.area?.name}
+                                                {vm.area?.name || '-'}
                                             </p>
                                         </div>
                                         <div className="hstack gap-3 flex-wrap mb-3 text-grey-200">

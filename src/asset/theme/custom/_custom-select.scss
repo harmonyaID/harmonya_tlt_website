@@ -22,3 +22,15 @@
 }
 
 
+
+// multi select ber-checkbox (selectMultiCheck.config): opsi terpilih
+// ditandai checkbox, bukan latar teal
+.slc-gx__option--is-selected.slc-check-option {
+  background-color: #ffffff !important;
+  color: #212529 !important;
+}
+
+.slc-gx__option--is-focused.slc-check-option {
+  background-color: #e8f5f5 !important;
+  color: #212529 !important;
+}
