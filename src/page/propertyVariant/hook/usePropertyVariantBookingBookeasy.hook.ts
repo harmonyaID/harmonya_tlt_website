@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { formatDateOnly } from '@/helper/formatDate.helper'
 import { addQuoteGuestyV2 } from '@/service/api/guesty/guestyv2.api'
@@ -13,6 +13,11 @@ import { createPropertyInquiryForm } from '@/service/api/property.api'
 import { isSuccess } from '@/helper/base/condition.helper'
 import moment from 'moment'
 import { parsePhoneNumber } from 'react-phone-number-input'
+import { pushToDataLayer } from '@/helper/gtm.helper'
+import {
+    GTM_PROPERTY_BOOKEASY_BEGIN_BOOKING,
+    GTM_PROPERTY_BOOKEASY_BOOKED,
+} from '@/config/gtm.config'
 
 const bookingParam = {
     propertyId: '',
@@ -48,6 +53,8 @@ const usePropertyVariantBookingBookeasy = (propertyVariant: any) => {
     const [formRequest, setFormRequest] = useState(bookingParam)
     const [isLoading, setIsLoading] = useState<boolean>(false)
 
+    const isStartBooking = useRef<boolean>(false)
+
     const getTotalNights = (checkInDate: string, checkOutDate: string) => {
         const checkIn = moment(checkInDate, 'DD MMM YYYY', true)
         const checkOut = moment(checkOutDate, 'DD MMM YYYY', true)
@@ -64,6 +71,17 @@ const usePropertyVariantBookingBookeasy = (propertyVariant: any) => {
     }
 
     const _handleChange = (name, value) => {
+        if (!isStartBooking.current) {
+            pushToDataLayer({
+                event:
+                    GTM_PROPERTY_BOOKEASY_BEGIN_BOOKING +
+                    propertyVariant?.seo?.slug,
+                property: propertyVariant,
+            })
+
+            isStartBooking.current = true
+        }
+
         setFormRequest((prev) => {
             const checkInDate =
                 name === 'checkInDate' ? value : prev.checkInDate
@@ -102,6 +120,14 @@ const usePropertyVariantBookingBookeasy = (propertyVariant: any) => {
         })
             .then((res) => {
                 if (isSuccess(res)) {
+                    pushToDataLayer({
+                        event:
+                            GTM_PROPERTY_BOOKEASY_BOOKED +
+                            propertyVariant?.seo?.slug,
+                        property: propertyVariant,
+                        form: formRequest,
+                    })
+
                     setFormRequest(bookingParam)
                     router.push(THANK_YOU_BOOKEASY)
                 }

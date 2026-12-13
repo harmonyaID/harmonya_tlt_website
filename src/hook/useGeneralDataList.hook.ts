@@ -36,7 +36,7 @@ const useGeneralDataList = ({
             })
             .catch((err) => {
                 setIsLoading(false)
-                console.log('err: ', err)
+                // console.log('err: ', err)
             })
     }
 

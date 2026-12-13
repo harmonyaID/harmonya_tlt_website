@@ -10,8 +10,17 @@ import {
     formatPhoneNumberIntl,
 } from 'react-phone-number-input'
 import Link from 'next/link'
+import { useEffect } from 'react'
+import { pushToDataLayer } from '@/helper/gtm.helper'
+import { GTM_CONTACT_FORM_VIEW } from '@/config/gtm.config'
 
 const SectionContactForm = ({ content = {} }: { content?: any }) => {
+
+    useEffect(() => {
+        pushToDataLayer({
+            event: GTM_CONTACT_FORM_VIEW,
+        })
+    }, [])
     return (
         <section className="section-space-small-top pb-5">
             <div className="container">

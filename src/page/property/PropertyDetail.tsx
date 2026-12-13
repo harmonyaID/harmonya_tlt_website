@@ -31,6 +31,11 @@ import {
 import { useEffect, useState } from 'react'
 import { BookingVariantSelect } from '@/page/propertyVariant/hook/usePropertyVariantBooking.hook'
 import { trackVisitor } from '@/service/api/contentPage.api'
+import {
+    GTM_PROPERTY_BOOKEASY_VIEW,
+    GTM_PROPERTY_GUESTY_VIEW,
+} from '@/config/gtm.config'
+import { pushToDataLayer } from '@/helper/gtm.helper'
 
 const TitleSection = ({ title }: { title: string }) => (
     <>
@@ -138,10 +143,27 @@ const PropertyDetail = ({
         ),
     }
 
+    const _handlePushDataLayer = () => {
+        let event = ''
+
+        if (detail?.sourceType?.id == SOURCE_TYPE_BOOKEASY_ID) {
+            event = GTM_PROPERTY_BOOKEASY_VIEW + detail?.seo?.slug
+        } else if (detail?.sourceType?.id == SOURCE_TYPE_GUESTY_ID) {
+            event = GTM_PROPERTY_GUESTY_VIEW + detail?.seo?.slug
+        }
+
+        pushToDataLayer({
+            event: event,
+            property: detail,
+        })
+    }
+
     // console.log('id: ', id)
 
     useEffect(() => {
         trackVisitor('property', detail?.id)
+
+        _handlePushDataLayer()
     }, [])
 
     return (
