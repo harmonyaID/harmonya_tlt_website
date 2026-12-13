@@ -4,6 +4,11 @@ import moment, { Moment } from 'moment'
 import { ChevronLeft, ChevronRight } from 'react-feather'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
 import {
+    buildAvailabilityRules,
+    buildStatusMap,
+    toNumber,
+} from '@/helper/availabilityRule.helper'
+import {
     AvailabilityCalendarDay,
     AvailabilityCalendarProps,
     AvailabilityDateRange,
@@ -15,69 +20,6 @@ import {
 const DATE_FORMAT = 'YYYY-MM-DD'
 const WEEK_DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 const EMPTY_RANGE: AvailabilityDateRange = { fromDate: '', toDate: '' }
-
-const toNumber = (value: unknown): number | null => {
-    const n = Number(value)
-    return value === null || value === undefined || Number.isNaN(n) ? null : n
-}
-
-// Normalisasi status dari API (Guesty / CMS) ke status internal
-const normalizeStatus = (status?: string | null): AvailabilityDayStatus => {
-    const s = String(status || '')
-        .toLowerCase()
-        .replace(/[\s-]/g, '_')
-
-    if (['booked', 'reserved', 'unavailable', 'blocked'].includes(s))
-        return 'booked'
-    if (['on_request', 'onrequest', 'request', 'inquiry'].includes(s))
-        return 'onRequest'
-    return 'available'
-}
-
-// checkInRestrictions bisa berupa angka 0-6 atau nama hari
-const toWeekdayIndex = (value: CheckInRestriction): number | null => {
-    if (typeof value === 'number')
-        return value >= 0 && value <= 6 ? value : null
-
-    const key = value.toLowerCase().slice(0, 3)
-    const index = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(key)
-    return index === -1 ? null : index
-}
-
-const buildRules = (availability?: PropertyAvailabilitySetting | null) => {
-    const setting = availability || {}
-    const today = moment().startOf('day')
-
-    // Advance notice => tanggal check-in paling awal
-    const noticeValue = toNumber(setting.advanceNoticeValue) || 0
-    const noticeUnit = String(setting.advanceNoticeUnit || 'days').toLowerCase()
-    const minCheckIn = moment()
-        .add(noticeValue, noticeUnit.startsWith('hour') ? 'hours' : 'days')
-        .startOf('day')
-
-    // Booking window => tanggal paling jauh yang bisa dibooking
-    const bookingWindow = toNumber(setting.bookingWindow)
-    const maxDate = bookingWindow
-        ? today.clone().add(bookingWindow, 'days')
-        : null
-
-    const restrictedWeekdays = (setting.checkInRestrictions || [])
-        .map(toWeekdayIndex)
-        .filter((v): v is number => v !== null)
-
-    return {
-        today,
-        minCheckIn: moment.max(today, minCheckIn),
-        maxDate,
-        minNights: toNumber(setting.minLengthOfStay) || 1,
-        maxNights: toNumber(setting.maxLengthOfStay),
-        preparationDays: toNumber(setting.preparationTimeValue) || 0,
-        defaultStatus: setting.defaultAvailability
-            ? normalizeStatus(setting.defaultAvailability)
-            : ('available' as AvailabilityDayStatus),
-        restrictedWeekdays,
-    }
-}
 
 // Harga ringkas per malam, mis. 'IDR 1.5M' / '$250'
 const formatPrice = (price?: number | null, currency?: string | null) => {
@@ -105,41 +47,6 @@ const buildPriceMap = (calendar: AvailabilityCalendarDay[] = []) => {
     return map
 }
 
-const buildStatusMap = (
-    calendar: AvailabilityCalendarDay[] = [],
-    preparationDays = 0,
-) => {
-    const map = new Map<string, AvailabilityDayStatus>()
-
-    calendar.forEach((day) => {
-        if (day?.date)
-            map.set(
-                moment(day.date).format(DATE_FORMAT),
-                normalizeStatus(day.status),
-            )
-    })
-
-    // Preparation time: blok N hari sebelum & sesudah tanggal booked
-    if (preparationDays > 0) {
-        const bookedDates = [...map.entries()]
-            .filter(([, status]) => status === 'booked')
-            .map(([date]) => date)
-
-        bookedDates.forEach((date) => {
-            for (let i = 1; i <= preparationDays; i++) {
-                ;[-i, i].forEach((offset) => {
-                    const key = moment(date)
-                        .add(offset, 'days')
-                        .format(DATE_FORMAT)
-                    if (map.get(key) !== 'booked') map.set(key, 'booked')
-                })
-            }
-        })
-    }
-
-    return map
-}
-
 const AvailabilityCalendar: FC<AvailabilityCalendarProps> = ({
     availability = null,
     calendar = [],
@@ -150,7 +57,12 @@ const AvailabilityCalendar: FC<AvailabilityCalendarProps> = ({
     selectable = true,
     className = '',
 }) => {
-    const rules = useMemo(() => buildRules(availability), [availability])
+    // aturan dipakai bersama date range picker form booking
+    // (lihat availabilityRule.helper)
+    const rules = useMemo(
+        () => buildAvailabilityRules(availability),
+        [availability],
+    )
     const statusMap = useMemo(
         () => buildStatusMap(calendar, rules.preparationDays),
         [calendar, rules.preparationDays],

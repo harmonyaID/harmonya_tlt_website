@@ -20,12 +20,19 @@ const ExperienceDetailLevel3Template = async ({
     )
 
     const {
+        id,
         name,
         thumbnail,
         area = {},
         type = {},
         seo = {},
     } = experienceDetail || {}
+
+    // "Other Restaurant" hanya untuk type Eat; type lain cukup "Other"
+    const isEat =
+        String(type?.name || '').toLowerCase() === 'eat' ||
+        String(allSlug?.[1] || '').toLowerCase() === 'eat'
+    const typeBasePath = '/' + allSlug[0] + '/' + allSlug[1]
 
     return (
         <>
@@ -44,16 +51,16 @@ const ExperienceDetailLevel3Template = async ({
             </div>
             <SectionExpDetailInfo content={experienceDetail} />
             <section className="section-space-small-top bg-neutral-100">
+                {/* experience lain dari area yang sama, 3 card
+                    (dilengkapi dari type yang sama bila kurang) */}
                 <ExpOtherList
-                    title="Other Restaurant"
-                    configSearch={{
-                        limit: 3,
-                        areaId: area?.id || '',
-                        typeId: type?.id || '',
-                    }}
-                    basePath={
-                        '/' + allSlug[0] + '/' + allSlug[1] + '/' + allSlug[2]
-                    }
+                    title={isEat ? 'Other Restaurant' : 'Other'}
+                    currentId={id || ''}
+                    areaId={area?.id || ''}
+                    typeId={type?.id || ''}
+                    total={3}
+                    basePath={typeBasePath + '/' + allSlug[2]}
+                    typeBasePath={typeBasePath}
                 />
             </section>
             <FooterNewsLatterStaticLayout />

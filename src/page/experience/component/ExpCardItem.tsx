@@ -5,6 +5,7 @@ import { BtnBasic, CodeIconArrow } from '@/component/general/Button'
 import { WrapImageHoverOverlay } from '@/component/general/WrapImage'
 import { imgReelConfig } from '@/config/urlImage.config'
 import ValidImage from '@/component/general/ValidImage'
+import ExpTagList from '@/page/experience/component/ExpTagList'
 
 const ExpCardItem = ({
     vm = {},
@@ -51,20 +52,7 @@ const ExpCardItem = ({
                     {vm?.name || ''}
                 </p>
             </div>
-            <div className="hstack gap-3 flex-wrap">
-                {vm?.tags?.map((tag: any, idx: number) => (
-                    <div
-                        key={idx}
-                        className="badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2"
-                        style={{
-                            background: '#EBF7F6',
-                            border: '1px solid #98C9C9',
-                            color: '#555555',
-                        }}>
-                        {tag?.name}
-                    </div>
-                ))}
-            </div>
+            <ExpTagList tags={vm?.tags} />
         </Link>
     )
 }
