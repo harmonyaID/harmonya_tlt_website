@@ -23,7 +23,7 @@ const useDataListOffer = ({ limit = 50 }: { limit?: number }) => {
             })
             .catch((err) => {
                 setIsLoading(false)
-                console.log('err: ', err)
+                // console.log('err: ', err)
             })
     }
 

@@ -24,7 +24,7 @@ const ExperienceDetailLevel1Template = async ({ slug }: { slug?: string }) => {
         seo = {},
     } = typeDetail || {}
 
-    console.log('typeDetail: ', typeDetail)
+    // console.log('typeDetail: ', typeDetail)
 
     return (
         <>

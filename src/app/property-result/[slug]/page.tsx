@@ -8,7 +8,7 @@ type PropsData = {
 const Page = async ({ params }: PropsData) => {
     const { slug } = await params
 
-    console.log('slug: ', slug)
+    // console.log('slug: ', slug)
 
     return (
         <>
