@@ -1,8 +1,15 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook'
 import { addFormContact } from '@/service/api/contact.api'
 import { isSuccess } from '@/helper/base/condition.helper'
+import { pushToDataLayer } from '@/helper/gtm.helper'
+import {
+    GTM_CONTACT_FORM_BEGIN_CONTACT,
+    GTM_CONTACT_FORM_CONTACTED,
+} from '@/config/gtm.config'
+import { THANK_YOU_BOAT, THANK_YOU_CONTACT } from '@/config/pagePath.config'
+import { useRouter } from 'next/navigation'
 
 const initForm = {
     name: '',
@@ -14,14 +21,29 @@ const initForm = {
 }
 
 const useContactFormHook = () => {
+    const router = useRouter()
+
     const [formRequest, setFormRequest] = useState<any>({ ...initForm })
 
     const [isLoading, setIsLoading] = useState<boolean>(false)
+
+    const isFillingForm = useRef<boolean>(false)
 
     const nestedForm = useNestedFormHook(formRequest, setFormRequest)
 
     const _handleResForm = () => {
         setFormRequest({ ...initForm })
+    }
+
+    const _handleChange = (name, value) => {
+        if (!isFillingForm.current) {
+            pushToDataLayer({
+                event: GTM_CONTACT_FORM_BEGIN_CONTACT,
+            })
+            isFillingForm.current = true
+        }
+
+        nestedForm.__handleChange(name, value)
     }
 
     const _handleSubmit = () => {
@@ -32,7 +54,14 @@ const useContactFormHook = () => {
                     setIsLoading(false)
 
                     if (isSuccess(resData)) {
+                        pushToDataLayer({
+                            event: GTM_CONTACT_FORM_CONTACTED,
+                            form: formRequest,
+                        })
+
                         _handleResForm()
+
+                        router.push(THANK_YOU_CONTACT)
                     }
                 })
                 .catch((err) => {
@@ -47,7 +76,7 @@ const useContactFormHook = () => {
         isLoading,
         setFormRequest,
 
-        _handleChange: nestedForm.__handleChange,
+        _handleChange,
 
         _handleSubmit,
     }

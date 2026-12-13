@@ -22,7 +22,7 @@ const useBoatTransferList = ({ typeId }: { typeId: number }) => {
             })
             .catch((err) => {
                 setIsLoading(false)
-                console.log('err: ', err)
+                // console.log('err: ', err)
             })
     }
 

@@ -18,7 +18,7 @@ const PropertyVariantTemplate = async ({ content }: PropsSectionContent) => {
         SECTION3 = {},
     } = content?.content || {}
 
-    console.log('content: ', content)
+    // console.log('content: ', content)
 
     const offers = await getListOffers({ limit: 2, page: 1 }).then(
         (res) => res?.result || {},

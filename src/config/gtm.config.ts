@@ -4,3 +4,20 @@ export const GTM_PAGE_VIEW = 'page.view'
 export const GTM_BOAT_VIEW = 'boat.view.'
 export const GTM_BOAT_BEGIN_BOOKING = 'boat.begin.booking.'
 export const GTM_BOAT_BOOKED = 'boat.booked.'
+
+// Property Bookeasy
+export const GTM_PROPERTY_BOOKEASY_VIEW = 'property.bookeasy.view.'
+export const GTM_PROPERTY_BOOKEASY_BEGIN_BOOKING =
+    'property.bookeasy.begin.booking.'
+export const GTM_PROPERTY_BOOKEASY_BOOKED = 'property.bookeasy.booked.'
+
+// Property Guesty
+export const GTM_PROPERTY_GUESTY_VIEW = 'property.guesty.view.'
+export const GTM_PROPERTY_GUESTY_BEGIN_BOOKING =
+    'property.guesty.begin.booking.'
+export const GTM_PROPERTY_GUESTY_BOOKED = 'property.guesty.booked.'
+
+// Contact Form
+export const GTM_CONTACT_FORM_VIEW = 'contact.form.view'
+export const GTM_CONTACT_FORM_BEGIN_CONTACT = 'contact.form.begin.contact'
+export const GTM_CONTACT_FORM_CONTACTED = 'contact.form.contacted'

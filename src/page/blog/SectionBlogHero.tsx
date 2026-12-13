@@ -20,7 +20,7 @@ const SectionBlogHero = ({
     content?: any | {}
     blog?: any | {}
 }) => {
-    console.log('blog: ', blog)
+    // console.log('blog: ', blog)
 
     const url = blog?.link
         ? blog?.link
