@@ -6,5 +6,6 @@ declare global {
 
 export const pushToDataLayer = (data: Record<string, any>) => {
     window.dataLayer = window.dataLayer || []
+    console.log(data)
     window.dataLayer.push(data)
 }

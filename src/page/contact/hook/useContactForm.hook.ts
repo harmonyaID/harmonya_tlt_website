@@ -8,6 +8,8 @@ import {
     GTM_CONTACT_FORM_BEGIN_CONTACT,
     GTM_CONTACT_FORM_CONTACTED,
 } from '@/config/gtm.config'
+import { THANK_YOU_BOAT, THANK_YOU_CONTACT } from '@/config/pagePath.config'
+import { useRouter } from 'next/navigation'
 
 const initForm = {
     name: '',
@@ -19,6 +21,8 @@ const initForm = {
 }
 
 const useContactFormHook = () => {
+    const router = useRouter()
+
     const [formRequest, setFormRequest] = useState<any>({ ...initForm })
 
     const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -56,6 +60,8 @@ const useContactFormHook = () => {
                         })
 
                         _handleResForm()
+
+                        router.push(THANK_YOU_CONTACT)
                     }
                 })
                 .catch((err) => {
