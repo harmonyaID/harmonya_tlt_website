@@ -23,6 +23,9 @@ const ExpSlideImage = ({ list = [] }: { list?: any[] }) => {
         }
     }, [list])
 
+    // tanpa foto -> jangan tampilkan tombol panah & area slider kosong
+    if (!list?.length) return null
+
     return (
         <div className="w-100 pb-5">
             <div className="w-100 hstack justify-content-end pt-3 pb-4">

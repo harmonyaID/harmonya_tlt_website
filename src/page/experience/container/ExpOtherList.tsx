@@ -14,6 +14,7 @@ import PropertyVilla01 from '@/asset/image/villa/property-villa-01.png'
 import Pagination from '@/component/general/Pagination'
 import InfoNotAvailable from '@/component/general/InfoEmpty'
 import ValidImage from '@/component/general/ValidImage'
+import ExpTagList from '@/page/experience/component/ExpTagList'
 
 // List experience lain di halaman detail experience (level 3).
 // - `basePath`     : /{page}/{type}/{area} dari experience yang sedang dibuka
@@ -133,6 +134,9 @@ const ExpOtherList = ({
                                                         {vm.name || ''}
                                                     </p>
                                                 </div>
+                                                {/* tag: maksimal 3 + "N+",
+                                                    sama seperti card lain */}
+                                                <ExpTagList tags={vm?.tags} />
                                             </Link>
                                         </div>
                                     )
