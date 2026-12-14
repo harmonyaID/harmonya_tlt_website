@@ -26,6 +26,7 @@ import {
     BOAT_TRANSFERS_PATH,
     CONTACT_US_PATH,
     HOME_PATH,
+    PROPERTY_MANAGEMENT_PATH,
     SEARCH_PATH,
     STAY_PATH,
 } from '@/config/pagePath.config'
@@ -677,7 +678,7 @@ const NavbarLayout = ({
                     <div className="d-flex flex-row align-items-center justify-content-center">
                         <div className="col-md-2">
                             <BtnLinkBasic
-                                href={STAY_PATH}
+                                href={PROPERTY_MANAGEMENT_PATH}
                                 className={joinClassNameHelper(
                                     'rounded-pill fs-14',
                                     {
