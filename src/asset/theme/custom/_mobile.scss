@@ -107,3 +107,55 @@
     }
   }
 }
+
+// =====================================================================
+// EXPERIENCE (halaman utama /experience & detail level 3)
+// =====================================================================
+
+// Deskripsi type dari CMS bisa berisi <div class="pb-3"> bersarang dan
+// <br> di dalam heading -> rapikan supaya line-clamp tidak bocor
+.exp-main-desc {
+  br { display: none; }
+  div { padding: 0 !important; }
+  h1, h2, h3, h4, h5, h6, p { margin-bottom: 0.25rem; }
+}
+
+// tablet & mobile: judul + teks tidak terlalu besar di kolom sempit
+@include media-breakpoint-down(lg) {
+  .exp-main-img { height: 380px; }
+
+  // konten CMS 2 kolom (teks + gambar): judul jangan terlalu besar
+  .exp-detail-desc {
+    h1, h2 { font-size: 2rem; }
+    img { max-width: 100%; height: auto; }
+  }
+}
+
+@include media-breakpoint-down(md) {
+  .exp-main-img { height: 280px; }
+  .exp-detail-map { height: 300px; }
+}
+
+// =====================================================================
+// ISLAND GUIDE (halaman utama /island-guide)
+// =====================================================================
+
+// deskripsi type dari CMS: rapikan supaya line-clamp tidak bocor
+.island-guide-desc {
+  br { display: none; }
+  div { padding: 0 !important; }
+  h1, h2, h3, h4, h5, h6, p { margin-bottom: 0.25rem; }
+}
+
+// tablet: kolom sempit -> judul lebih kecil supaya kata tidak terpotong
+@include media-breakpoint-between(md, lg) {
+  .island-guide-title { font-size: 2.25rem; }
+}
+
+@include media-breakpoint-down(lg) {
+  .island-guide-img { height: 380px; }
+}
+
+@include media-breakpoint-down(md) {
+  .island-guide-img { height: 280px; }
+}
