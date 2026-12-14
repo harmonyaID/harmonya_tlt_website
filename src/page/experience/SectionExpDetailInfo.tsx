@@ -1,6 +1,7 @@
 import RenderHtml from '@/component/general/RenderHtml'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
 import ExpSlideImage from '@/page/experience/component/ExpSlideImage'
+import ExpTagList from '@/page/experience/component/ExpTagList'
 
 const ContactInformation = ({
     label,
@@ -14,7 +15,9 @@ const ContactInformation = ({
     return (
         <div className={joinClassNameHelper('vstack gap-1', className)}>
             <p className="fs-16 text-grey-400 fw-bold mb-0">{label}</p>
-            <p className="fs-16 text-grey-400 fw-normal mb-0">{value}</p>
+            <p className="fs-16 text-grey-400 fw-normal mb-0 text-break">
+                {value}
+            </p>
         </div>
     )
 }
@@ -27,32 +30,44 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
         whatsapp,
         photos = [],
         mapLocationUrl,
+        instagram = '',
+        website = '',
+        tags = [],
     } = content || {}
 
-    console.log('ExpDetail: ', content)
+    // tag yang punya nama saja; kosong -> blok tag tidak ditampilkan
+    const tagList = (Array.isArray(tags) ? tags : []).filter(
+        (tag: any) => tag?.name,
+    )
+
+    console.log('content: ', content)
 
     return (
         <>
             <section className="py-5">
                 <div className="container">
-                    <div className="row">
-                        <div className="col-md-6"></div>
-                    </div>
-
                     {/*SLIDER's*/}
                     <ExpSlideImage list={photos} />
 
                     {/*DETAIL INFORMATION*/}
-                    <div className="row justify-content-between gx-4">
-                        <div className="col-md-7">
+                    <div className="row justify-content-between gx-4 gy-5">
+                        <div className="col-lg-7">
                             <div className="vstack gap-4">
                                 <RenderHtml
                                     className="wp-font-tt-drugs fs-48 text-grey-200"
                                     html={'<h4>INFORMATION</h4>'}
                                 />
 
+                                {/* info tag (semua tag), hanya bila ada */}
+                                {tagList.length > 0 ? (
+                                    <ExpTagList
+                                        tags={tagList}
+                                        max={tagList.length}
+                                    />
+                                ) : null}
+
                                 <RenderHtml
-                                    className="fs-16 text-grey-400"
+                                    className="fs-16 text-grey-400 exp-detail-desc"
                                     html={description || ''}
                                 />
 
@@ -70,27 +85,39 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
                                             loading="lazy"
                                             width="100%"
                                             height="392px"
+                                            className="exp-detail-map"
                                         />
                                     </div>
                                 ) : null}
                             </div>
                         </div>
-                        <div className="col-md-4">
-                            <div className="px-5 py-4 border border-neutral-200 rounded-4">
+                        <div className="col-lg-4">
+                            <div className="px-4 px-xl-5 py-4 border border-neutral-200 rounded-4">
                                 <p className="fs-20 font-tt-drugs fw-semibold text-grey-200 text-center pt-3">
                                     INFO & RESERVATION
                                 </p>
 
                                 <ContactInformation
                                     label="Whatsapp"
-                                    value={whatsapp}
+                                    value={whatsapp || '-'}
                                     className="mb-3"
                                 />
 
                                 <ContactInformation
-                                    label="Email"
-                                    value="alponteristorante.lembongan@gmail.com"
+                                    label="Instagram"
+                                    value={instagram || '-'}
+                                    className="mb-3"
                                 />
+
+                                <ContactInformation
+                                    label="Website"
+                                    value={website || '-'}
+                                />
+
+                                {/*<ContactInformation*/}
+                                {/*    label="Email"*/}
+                                {/*    value="alponteristorante.lembongan@gmail.com"*/}
+                                {/*/>*/}
                             </div>
                         </div>
                     </div>

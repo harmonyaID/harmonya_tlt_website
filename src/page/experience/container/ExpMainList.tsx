@@ -15,6 +15,7 @@ import Pagination from '@/component/general/Pagination'
 import InfoNotAvailable from '@/component/general/InfoEmpty'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
 import ValidImage from '@/component/general/ValidImage'
+import ExpTagList from '@/page/experience/component/ExpTagList'
 import SectionExpBlogByType from '@/page/experience/SectionExpBlogByType'
 import SectionExpBrowseLocation from '@/page/experience/SectionExpBrowseLocation'
 
@@ -114,6 +115,9 @@ const ExpMainList = ({
                                                         {vm.name || ''}
                                                     </p>
                                                 </div>
+                                                {/* tag: maksimal 3 + "N+",
+                                                    sama seperti card lain */}
+                                                <ExpTagList tags={vm?.tags} />
                                             </Link>
                                         </div>
                                     )

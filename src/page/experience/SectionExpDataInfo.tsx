@@ -5,14 +5,14 @@ const SectionExpDataInfo = ({ content = {} }: { content?: any }) => {
         <>
             <section className="section-space-small">
                 <div className="container">
-                    <div className="row gx-8 gy-5">
-                        <div className="col-md-6">
+                    <div className="row gx-lg-8 gy-4">
+                        <div className="col-lg-6">
                             <RenderHtml
                                 className="wp-font-tt-drugs fs-48 text-grey-200"
                                 html={content?.title || ''}
                             />
                         </div>
-                        <div className="col-md-6">
+                        <div className="col-lg-6">
                             <RenderHtml
                                 className="wp-font-tt-drugs text-grey-400"
                                 html={content?.description || ''}
