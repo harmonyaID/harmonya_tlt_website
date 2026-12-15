@@ -38,8 +38,6 @@ const PropertyThingsToExplore = () => {
         },
     })
 
-    console.log('list: ', list)
-
     return (
         <>
             {list && list.length > 0 ? (

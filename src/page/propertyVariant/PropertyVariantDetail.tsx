@@ -54,8 +54,11 @@ const PropertyVariantDetail = ({
         seo = {},
     } = detail
 
-    const { calendar: availabilityCalendar, fetchCalendar } =
-        usePropertyAvailabilityCalendar(detail?.guestyId || '')
+    const {
+        calendar: availabilityCalendar,
+        isLoading: isLoadingCalendar,
+        fetchCalendar,
+    } = usePropertyAvailabilityCalendar(detail?.guestyId || '')
     const { hasLocation, mapEmbedUrl, latitude, longitude } =
         useLocationCoordinate(detail?.addresses?.[0])
     const locationAddress = detail?.addresses?.[0]?.address
@@ -130,7 +133,7 @@ const PropertyVariantDetail = ({
                     </div>
 
                     <div className="row justify-content-between">
-                        <div className="col-md-7 ">
+                        <div className="col-lg-7">
                             <div className="vstack gap-4">
                                 <div className="">
                                     <h1 className="font-tt-drugs fs-48 pb-2 text-grey-200">
@@ -239,6 +242,7 @@ const PropertyVariantDetail = ({
                                     <AvailabilityCalendar
                                         availability={detail?.availability}
                                         calendar={availabilityCalendar}
+                                        isLoading={isLoadingCalendar}
                                         onMonthChange={fetchCalendar}
                                     />
                                 </div>
@@ -288,7 +292,7 @@ const PropertyVariantDetail = ({
                                         <div id="property-location">
                                             <TitleSection title="Location" />
                                             {/*Location*/}
-                                            <div className="d-flex justify-content-between align-items-start gap-3 pt-3 pb-4">
+                                            <div className="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 pt-3 pb-4">
                                                 <div className="hstack gap-2 align-items-start text-grey-300">
                                                     <MapPin
                                                         size="20"
@@ -306,7 +310,7 @@ const PropertyVariantDetail = ({
                                                     )}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="fs-20 text-grey-300 text-uppercase text-decoration-none border-bottom text-nowrap">
+                                                    className="fs-20 text-grey-300 text-uppercase text-decoration-none border-bottom text-nowrap property-location-direction">
                                                     Get Direction
                                                 </a>
                                             </div>
@@ -336,7 +340,9 @@ const PropertyVariantDetail = ({
                             </div>
                         </div>
 
-                        <div className="col-md-4">
+                        {/* mobile & tablet: form booking di bawah konten,
+                            selebar penuh, dengan jarak dari konten */}
+                        <div className="col-lg-4 mt-5 mt-lg-0">
                             {/*<div className="p-4 border border-neutral-200 rounded-4">*/}
                             {/*    <p className="fs-18 font-tt-drugs fw-600 text-grey-200 pt-3">*/}
                             {/*        SEARCH AVAILABLE DATE*/}

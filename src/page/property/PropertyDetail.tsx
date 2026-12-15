@@ -15,6 +15,7 @@ import PropertyVariantBooking from '@/page/propertyVariant/container/PropertyVar
 import ValidImage from '@/component/general/ValidImage'
 import AvailabilityCalendar from '@/component/general/AvailabilityCalendar'
 import usePropertyAvailabilityCalendar from '@/page/property/hook/usePropertyAvailabilityCalendar'
+import usePropertyVariantAvailability from '@/page/property/hook/usePropertyVariantAvailability'
 import useLocationCoordinate from '@/hook/useLocationCoordinate.hook'
 import useGeneralDataList from '@/hook/useGeneralDataList.hook'
 import { getPropertyReview } from '@/service/api/property.api'
@@ -70,8 +71,29 @@ const PropertyDetail = ({
     const { list: accommodations, isLoading: isLoadingAccommodation } =
         usePropertyAccommodation(id)
 
-    const { calendar: availabilityCalendar, fetchCalendar } =
-        usePropertyAvailabilityCalendar(detail?.guestyId || '')
+    // Availability: property yang punya listing Guesty sendiri memakai
+    // listing itu; property induk (tanpa guestyId) memakai accommodation
+    // yang dipilih (default: yang pertama)
+    const [availabilityVariantId, setAvailabilityVariantId] = useState('')
+    const availabilityVariant = detail?.guestyId
+        ? null
+        : accommodations.find((a) => a.guestyId === availabilityVariantId) ||
+          accommodations[0] ||
+          null
+    const availabilityGuestyId =
+        detail?.guestyId || availabilityVariant?.guestyId || ''
+
+    const {
+        calendar: availabilityCalendar,
+        isLoading: isLoadingCalendar,
+        fetchCalendar,
+    } = usePropertyAvailabilityCalendar(availabilityGuestyId)
+
+    // aturan menginap mengikuti accommodation yang dipilih
+    const {
+        availability: variantAvailability,
+        isLoading: isLoadingVariantAvailability,
+    } = usePropertyVariantAvailability(availabilityVariant?.slug || '')
 
     const { list: reviews, isLoading: isLoadingReviews } = useGeneralDataList({
         urlAPI: () => getPropertyReview(id),
@@ -197,7 +219,7 @@ const PropertyDetail = ({
                     </div>
 
                     <div className="row justify-content-between">
-                        <div className="col-md-7 ">
+                        <div className="col-lg-7">
                             <div className="vstack gap-4">
                                 <div className="">
                                     <h1 className="font-tt-drugs fs-48 pb-2 text-grey-200">
@@ -303,9 +325,75 @@ const PropertyDetail = ({
                                 <div id="property-availability">
                                     <TitleSection title="Availability" />
                                     {/*Availability*/}
+                                    {!detail?.guestyId &&
+                                    accommodations.length > 1 ? (
+                                        <div className="d-md-none pb-4">
+                                            {/* mobile: nama accommodation
+                                                panjang -> dropdown */}
+                                            <select
+                                                className="form-select"
+                                                aria-label="Accommodation"
+                                                value={availabilityGuestyId}
+                                                onChange={(e) =>
+                                                    setAvailabilityVariantId(
+                                                        e.target.value,
+                                                    )
+                                                }>
+                                                {accommodations.map((a) => (
+                                                    <option
+                                                        key={a.guestyId}
+                                                        value={a.guestyId}>
+                                                        {a.nickname}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </div>
+                                    ) : null}
+                                    {!detail?.guestyId &&
+                                    accommodations.length > 1 ? (
+                                        <div className="d-none d-md-flex gap-2 flex-wrap pb-4">
+                                            {accommodations.map((a) => {
+                                                const isActive =
+                                                    a.guestyId ===
+                                                    availabilityGuestyId
+                                                return (
+                                                    <button
+                                                        key={a.guestyId}
+                                                        type="button"
+                                                        aria-pressed={isActive}
+                                                        onClick={() =>
+                                                            setAvailabilityVariantId(
+                                                                a.guestyId,
+                                                            )
+                                                        }
+                                                        className={
+                                                            'badge fs-14 border rounded-pill fw-300 px-3 py-2 ' +
+                                                            (isActive
+                                                                ? 'text-white border-primary bg-primary'
+                                                                : 'text-black bg-white')
+                                                        }>
+                                                        {a.nickname}
+                                                    </button>
+                                                )
+                                            })}
+                                        </div>
+                                    ) : null}
                                     <AvailabilityCalendar
-                                        availability={detail?.availability}
+                                        // ganti accommodation -> kalender
+                                        // dimuat ulang untuk listing itu
+                                        key={availabilityGuestyId || 'none'}
+                                        availability={
+                                            availabilityVariant
+                                                ? variantAvailability
+                                                : detail?.availability
+                                        }
                                         calendar={availabilityCalendar}
+                                        isLoading={
+                                            isLoadingCalendar ||
+                                            isLoadingVariantAvailability ||
+                                            (!detail?.guestyId &&
+                                                isLoadingAccommodation)
+                                        }
                                         onMonthChange={fetchCalendar}
                                     />
                                 </div>
@@ -324,12 +412,18 @@ const PropertyDetail = ({
                                                 }
                                                 onSelect={
                                                     isGuestyBooking
-                                                        ? (item) =>
+                                                        ? (item) => {
+                                                              // kalender Availability
+                                                              // ikut ke accommodation ini
+                                                              setAvailabilityVariantId(
+                                                                  item.guestyId,
+                                                              )
                                                               setSelectVariant({
                                                                   guestyId:
                                                                       item.guestyId,
                                                                   at: Date.now(),
                                                               })
+                                                          }
                                                         : undefined
                                                 }
                                             />
@@ -376,7 +470,7 @@ const PropertyDetail = ({
                                         <div id="property-location">
                                             <TitleSection title="Location" />
                                             {/*Location*/}
-                                            <div className="d-flex justify-content-between align-items-start gap-3 pt-3 pb-4">
+                                            <div className="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 pt-3 pb-4">
                                                 <div className="hstack gap-2 align-items-start text-grey-300">
                                                     <MapPin
                                                         size="20"
@@ -394,7 +488,7 @@ const PropertyDetail = ({
                                                     )}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="fs-20 text-grey-300 text-uppercase text-decoration-none border-bottom text-nowrap">
+                                                    className="fs-20 text-grey-300 text-uppercase text-decoration-none border-bottom text-nowrap property-location-direction">
                                                     Get Direction
                                                 </a>
                                             </div>
@@ -432,7 +526,9 @@ const PropertyDetail = ({
                             </div>
                         </div>
 
-                        <div className="col-md-4">
+                        {/* mobile & tablet: form booking di bawah konten,
+                            selebar penuh, dengan jarak dari konten */}
+                        <div className="col-lg-4 mt-5 mt-lg-0">
                             {/*<div className="p-4 border border-neutral-200 rounded-4">*/}
                             {/*    <p className="fs-18 font-tt-drugs fw-600 text-grey-200 pt-3">*/}
                             {/*        SEARCH AVAILABLE DATE*/}

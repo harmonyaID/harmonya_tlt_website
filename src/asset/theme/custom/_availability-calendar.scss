@@ -58,6 +58,13 @@
         padding-bottom: 0.5rem;
     }
 
+    // data ketersediaan masih diambil -> redup, belum bisa dipilih
+    &.is-loading &__grid {
+        opacity: 0.4;
+        pointer-events: none;
+        transition: opacity 0.15s ease;
+    }
+
     &__day {
         position: relative;
         display: flex;
