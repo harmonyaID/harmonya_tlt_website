@@ -20,14 +20,16 @@ const AboutUsTemplate = async ({ content }: PropsSectionContent) => {
                     image: SECTION1?.backgroundImage || '',
                 }}
             />
-            <section className="container py-4">
-                <Breadcrumb />
-            </section>
-            <AboutUsMain
-                SECTION2={SECTION2}
-                SECTION3={SECTION3}
-                SECTION4={SECTION4}
-            />
+            <div className="page-about-us">
+                <section className="container py-4">
+                    <Breadcrumb />
+                </section>
+                <AboutUsMain
+                    SECTION2={SECTION2}
+                    SECTION3={SECTION3}
+                    SECTION4={SECTION4}
+                />
+            </div>
             <FooterNewsLatterStaticLayout />
             <FooterLayout />
         </>
