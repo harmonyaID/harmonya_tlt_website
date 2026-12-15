@@ -1,0 +1,13 @@
+.ig-media-tall { height: 901px; }
+.ig-media-card { height: 425px; }
+.ig-map-info { width: 75%; }
+.ig-section3-text { width: 65%; }
+.ig-offset-top { margin-top: 70px; }
+
+@include media-breakpoint-down(md) {
+  .ig-media-tall { height: 320px; }
+  .ig-media-card { height: 280px; }
+  .ig-map-info { width: 100%; }
+  .ig-section3-text { width: 100%; padding: 0 1rem 2rem; }
+  .ig-offset-top { margin-top: 0; }
+}
