@@ -247,7 +247,7 @@ const PropertyVariantBookingBookeasy = ({
                         isLoading={isLoading}
                         isDisabled={isLoading}
                         className="rounded-pillP w-100 text-uppercase fs-24">
-                        Book Now
+                        Inquire Now
                     </BtnPrimary>
                 </FormWrap>
 
