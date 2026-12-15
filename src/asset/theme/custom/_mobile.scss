@@ -230,3 +230,65 @@
     font-size: 0.5625rem;
   }
 }
+
+// =====================================================================
+// About Us & Property Management: jarak sisi + tipografi mobile/tablet
+// =====================================================================
+.page-about-us,
+.page-property-management {
+  // mobile: jarak sisi konten dilonggarkan (bawaan container 12px)
+  @include media-breakpoint-down(sm) {
+    .container,
+    .container-fluid {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  // tablet: judul dikecilkan supaya tidak terpotong di tengah kata
+  @include media-breakpoint-between(md, lg) {
+    h2, .fs-48 { font-size: 2.125rem; }
+    h3, .fs-40 { font-size: 1.875rem; }
+    h4, .fs-32 { font-size: 1.5rem; }
+    h5, .fs-24 { font-size: 1.25rem; }
+    h6, .fs-20 { font-size: 1.0625rem; }
+  }
+}
+
+.page-about-us {
+  @include media-breakpoint-down(lg) {
+    // baris gambar + teks: jangan hapus margin negatif row (bikin konten menjorok)
+    .about-sub-row {
+      margin: 3.5rem calc(-0.5 * var(--bs-gutter-x));
+    }
+
+    .about-sub-text-left { padding-left: 0; }
+    .about-sub-text-right { padding-right: 0; }
+  }
+
+  @include media-breakpoint-down(md) {
+    .about-sub-row { margin-top: 3rem; margin-bottom: 3rem; }
+
+    // panah slider menumpang di atas foto supaya slide selebar layar
+    .about-slide-arrow {
+      position: absolute;
+      top: 140px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+    }
+    .about-slide-arrow-left { left: 0.5rem; }
+    .about-slide-arrow-right { right: 0.5rem; }
+  }
+}
+
+.page-property-management {
+  @include media-breakpoint-down(lg) {
+    .h-480-px { height: 420px; }
+  }
+
+  @include media-breakpoint-down(md) {
+    .h-480-px { height: 300px; }
+    .pm-team-photo { height: 220px; }
+  }
+}
