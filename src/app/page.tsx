@@ -20,7 +20,6 @@ import SectionHomeNeighbourhoods from '@/page/home/SectionHomeNeighbourhoods'
 import SectionHomePartner from '@/page/home/SectionHomePartner'
 import dataMenuNavbarServerside from '@/hook/dataMenuNavbarServerside.hook'
 import FooterNewsLatterStatic from '@/component/layout/FooterNewsLatterStatic.layout'
-import { getPropertyHomePage } from '@/service/api/property.api'
 import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterStatic.layout'
 import { getBlogList } from '@/service/api/blog.api'
 import { getListOffers } from '@/service/api/offer.api'
@@ -48,10 +47,6 @@ const Home = async () => {
     }).then((res) => res?.result || {})
 
     const { menus } = await dataMenuNavbarServerside()
-
-    const propertys = await getPropertyHomePage().then((res) => {
-        return res?.result || {}
-    })
 
     // SECTION10: blog pilihan CMS (`blogs`). Kurang dari 3 -> dilengkapi
     // dari list blog terbaru (ambil lebih supaya cukup setelah duplikat
@@ -84,7 +79,12 @@ const Home = async () => {
             <SectionHomeBook items={value?.SECTION5 || []} list={offers} />
             <SectionHomeExclusiveStay
                 content={value.SECTION6 || {}}
-                propertys={propertys || []}
+                // sumber property: pilihan CMS di param `properties` SECTION6
+                propertys={
+                    Array.isArray(value?.SECTION6?.properties)
+                        ? value.SECTION6.properties
+                        : []
+                }
             />
             <SectionHomeWhyBookUs content={value?.SECTION7 || {}} />
             <SectionHomePartner

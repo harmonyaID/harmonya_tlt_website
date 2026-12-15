@@ -47,6 +47,9 @@ const SectionHomeExclusiveStay = ({
 }: PropsSectionContent & { propertys?: any[] }) => {
     const swiperRef = useRef<SwiperType | null>(null)
 
+    // tidak ada property (param `properties` kosong) -> section tidak tampil
+    if (!Array.isArray(propertys) || !propertys.length) return null
+
     return (
         <SectionGeneral>
             <div className="container">
