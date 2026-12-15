@@ -200,8 +200,8 @@ const FooterLayout = () => {
                         </div>
                         <div className="">
                             <p className="fs-14 text-lg-end mb-0">
-                                Website Development By Harmonya Indonesia And
-                                TLT Creative | Photography By Salty Wings
+                                Website Development By Harmonya Indonesia |
+                                Photography By Salty Wings
                             </p>
                         </div>
                     </div>
