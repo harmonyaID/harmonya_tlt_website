@@ -5,7 +5,7 @@ import { Nunito_Sans } from 'next/font/google'
 
 import RootClientProviders from '@/component/layout/RootClientProvider.layout'
 
-const GTM_ID = 'GTM-XXXXXXX'
+const GTM_ID = 'GTM-WLHLDLK'
 
 const nunitoSans = Nunito_Sans({
     subsets: ['latin'],

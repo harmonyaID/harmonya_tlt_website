@@ -25,6 +25,7 @@ import Link from 'next/link'
 import SwipeSlideBanner from '@/component/swiperSlide/SwipeSlideBanner'
 import BGHero from '@/asset/image/dummy/offer-last-bg-hero-half.jpg'
 import ValidImage from '@/component/general/ValidImage'
+import { stripHtml } from '@/helper/string.helper'
 
 const IslandGuideDetailMain = ({
     detail = {},
@@ -182,10 +183,11 @@ const IslandGuideDetailMain = ({
                                                     </p>
 
                                                     {vm?.description ? (
-                                                        <p className="fs-16 fw-400 desc-two-line">
-                                                            {vm?.description ||
-                                                                ''}
-                                                        </p>
+                                                        <div className="m-0 fs-16 fw-light color-555 desc-two-line">
+                                                            {stripHtml(
+                                                                vm?.description,
+                                                            )}
+                                                        </div>
                                                     ) : null}
                                                 </div>
                                             </Link>
