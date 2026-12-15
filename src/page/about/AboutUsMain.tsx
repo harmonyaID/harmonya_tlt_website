@@ -55,7 +55,7 @@ const AboutUsMain = ({
         <>
             <section className="section-space-small">
                 <div className="container">
-                    <div className="text-center vstack gap-4 px-5 font-tt-drugs ">
+                    <div className="text-center vstack gap-4 px-3 px-md-5 font-tt-drugs ">
                         <SectionTitle className="text-uppercase fw-light">
                             {SECTION2?.title}
                         </SectionTitle>
@@ -63,7 +63,7 @@ const AboutUsMain = ({
                     </div>
                 </div>
 
-                <div className="container-fluid mt-70 px-5">
+                <div className="container-fluid mt-70 px-3 px-md-5">
                     <SwipeSlideBanner
                         items={SECTION2?.posts || []}
                         breakpoints={{
@@ -75,7 +75,7 @@ const AboutUsMain = ({
                             loop: true,
                         }}
                         contentElement={(dataElement: any) => (
-                            <div className="row g-5">
+                            <div className="row g-3 g-md-5">
                                 <div className="col">
                                     <Link
                                         className="w-100 vstack gap-3 text-grey-200 wp-hover-image"
@@ -95,11 +95,7 @@ const AboutUsMain = ({
                                     </Link>
                                 </div>
                                 <div className="col-md-5 font-tt-drugs color-555">
-                                    <div
-                                        className="vstack gap-4 justify-content-center h-100 ps-5"
-                                        style={{
-                                            maxWidth: '380px',
-                                        }}>
+                                    <div className="vstack gap-4 justify-content-center h-100 ps-md-5 about-slide-text">
                                         <p className="mb-0 fs-48">
                                             {dataElement?.year}
                                         </p>
@@ -123,17 +119,13 @@ const AboutUsMain = ({
                             </SectionTitle>
                         </div>
 
-                        <div className="col offset-1 font-tt-drugs">
+                        <div className="col-12 col-md offset-md-1 mt-3 mt-md-0 font-tt-drugs">
                             <RenderHtml html={SECTION3?.subTitle} />
                         </div>
                     </div>
 
                     <div className="mt-70">
-                        <div
-                            className="row gx-5"
-                            style={{
-                                margin: '120px 0',
-                            }}>
+                        <div className="row gx-md-5 about-sub-row">
                             <div className="col">
                                 <div className="w-100 vstack gap-3 text-grey-200 wp-hover-image">
                                     <WrapImageHoverOverlay
@@ -151,11 +143,7 @@ const AboutUsMain = ({
                                 </div>
                             </div>
                             <div className="col-md-6 font-tt-drugs color-555">
-                                <div
-                                    className="vstack gap-3 justify-content-center h-100"
-                                    style={{
-                                        paddingLeft: '50px',
-                                    }}>
+                                <div className="vstack gap-3 justify-content-center h-100 about-sub-text-left">
                                     <div>
                                         <p
                                             className="m-0 mb-2 fs-48 text-uppercase"
@@ -187,11 +175,7 @@ const AboutUsMain = ({
                             </div>
                         </div>
 
-                        <div
-                            className="row gx-5 flex-row-reverse"
-                            style={{
-                                margin: '120px 0',
-                            }}>
+                        <div className="row gx-md-5 flex-md-row-reverse about-sub-row">
                             <div className="col">
                                 <div className="w-100 vstack gap-3 text-grey-200 wp-hover-image">
                                     <WrapImageHoverOverlay
@@ -209,11 +193,7 @@ const AboutUsMain = ({
                                 </div>
                             </div>
                             <div className="col-md-6 font-tt-drugs color-555">
-                                <div
-                                    className="vstack gap-3 justify-content-center h-100"
-                                    style={{
-                                        paddingRight: '50px',
-                                    }}>
+                                <div className="vstack gap-3 justify-content-center h-100 about-sub-text-right">
                                     <div>
                                         <p
                                             className="m-0 mb-2 fs-48 text-uppercase"
@@ -245,11 +225,7 @@ const AboutUsMain = ({
                             </div>
                         </div>
 
-                        <div
-                            className="row gx-5"
-                            style={{
-                                margin: '120px 0',
-                            }}>
+                        <div className="row gx-md-5 about-sub-row">
                             <div className="col">
                                 <div className="w-100 vstack gap-3 text-grey-200 wp-hover-image">
                                     <WrapImageHoverOverlay
@@ -267,11 +243,7 @@ const AboutUsMain = ({
                                 </div>
                             </div>
                             <div className="col-md-6 font-tt-drugs color-555">
-                                <div
-                                    className="vstack gap-3 justify-content-center h-100"
-                                    style={{
-                                        paddingLeft: '50px',
-                                    }}>
+                                <div className="vstack gap-3 justify-content-center h-100 about-sub-text-left">
                                     <div>
                                         <p
                                             className="m-0 mb-2 fs-48 text-uppercase"
@@ -309,7 +281,7 @@ const AboutUsMain = ({
 
             <section className="section-space-small">
                 <div className="container">
-                    <div className="text-center vstack gap-4 px-5">
+                    <div className="text-center vstack gap-4 px-3 px-md-5">
                         <SectionTitle className="font-tt-drugs text-uppercase fw-light">
                             {SECTION4?.title}
                         </SectionTitle>
@@ -320,7 +292,7 @@ const AboutUsMain = ({
 
                     {groupedTeam.map((group, index) => (
                         <div
-                            className="row mt-70 gx-5 justify-content-center"
+                            className="row mt-70 gx-md-5 gy-4 justify-content-center"
                             key={index}>
                             {group.map((vm) => (
                                 <div
@@ -333,6 +305,12 @@ const AboutUsMain = ({
                                             width={342}
                                             height={459}
                                             className="object-fit-cover"
+                                            style={{
+                                                width: '100%',
+                                                maxWidth: 342,
+                                                height: 'auto',
+                                                aspectRatio: '342 / 459',
+                                            }}
                                         />
                                     </div>
                                     <div className="text-center color-555">

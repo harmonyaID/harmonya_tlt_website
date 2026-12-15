@@ -30,8 +30,8 @@ const MapList = ({
     value: string
 }) => {
     return (
-        <div className="row g-4 border-bottom pb-3">
-            <div className="col-1">{icon}</div>
+        <div className="row g-3 border-bottom pb-3">
+            <div className="col-auto">{icon}</div>
             <div className="col">
                 <p className="m-0">
                     <span className="fw-semibold">{title}:</span> {value}
@@ -103,11 +103,11 @@ const IslandGuideAboutTheIsland = ({ content }: { content: any }) => {
             <div style={{ background: '#F0FDFB' }}>
                 <section className="section-space-small">
                     <div className="container">
-                        <div className="row gx-5">
-                            <div className="col-md-7">
+                        <div className="row gx-md-5 gy-4">
+                            <div className="col-12 col-md-7">
                                 <div
+                                    className="ig-media-tall"
                                     style={{
-                                        height: '901px',
                                         width: '100%',
                                         position: 'relative',
                                         overflow: 'hidden',
@@ -120,8 +120,8 @@ const IslandGuideAboutTheIsland = ({ content }: { content: any }) => {
                                     />
                                 </div>
                             </div>
-                            <div className="col d-flex align-items-center justify-content-center w-100">
-                                <div className="w-75 mx-auto">
+                            <div className="col-12 col-md d-flex align-items-center justify-content-center">
+                                <div className="ig-map-info mx-auto">
                                     <p className="m-0 text-uppercase text-primary fs-32 font-tt-drugs">
                                         {SECTION2?.mapTitle}
                                     </p>
@@ -169,12 +169,10 @@ const IslandGuideAboutTheIsland = ({ content }: { content: any }) => {
 
             {/*    SECTION 3   */}
             <section className="section-space-small mt-5">
-                <div className="row">
-                    <div className="col-md-6">
+                <div className="row gx-0">
+                    <div className="col-12 col-md-6">
                         <div className="d-flex align-items-center justify-content-center w-100 h-100">
-                            <div
-                                className="mx-auto color-555"
-                                style={{ width: '65%' }}>
+                            <div className="mx-auto color-555 ig-section3-text">
                                 <p className="text-uppercase fs-48 font-tt-drugs mb-3">
                                     {SECTION3?.title}
                                 </p>
@@ -251,10 +249,10 @@ const IslandGuideAboutTheIsland = ({ content }: { content: any }) => {
                             </div>
                         </div>
                     </div>
-                    <div className="col">
+                    <div className="col-12 col-md">
                         <div
+                            className="ig-media-tall"
                             style={{
-                                height: '901px',
                                 width: '100%',
                                 position: 'relative',
                                 overflow: 'hidden',
@@ -276,13 +274,13 @@ const IslandGuideAboutTheIsland = ({ content }: { content: any }) => {
                         {SECTION3?.funFactTitle}
                     </p>
 
-                    <div className="row g-5 mt-4">
+                    <div className="row g-4 g-md-5 mt-4">
                         {SECTION3?.funFacts?.map((vm, idx) => (
-                            <div className="col-md-3 h-100" key={idx}>
+                            <div className="col-12 col-sm-6 col-md-3 h-100" key={idx}>
                                 <div className="text-center vstack gap-3">
                                     <div
+                                        className="ig-media-card"
                                         style={{
-                                            height: '425px',
                                             width: '100%',
                                             position: 'relative',
                                             overflow: 'hidden',
@@ -319,7 +317,7 @@ const IslandGuideAboutTheIsland = ({ content }: { content: any }) => {
                             </SectionTitle>
                         </div>
 
-                        <div className="col-md-6 offset-1">
+                        <div className="col-12 col-md-6 offset-md-1 mt-3 mt-md-0">
                             <RenderHtml
                                 html={SECTION4.vsDescription}
                                 className="font-tt-drugs"
@@ -330,13 +328,12 @@ const IslandGuideAboutTheIsland = ({ content }: { content: any }) => {
                     <div className="row mt-70">
                         {SECTION4?.vsContents?.map((vm, idx) => (
                             <div
-                                className="col-md-6 h-100 overflow-hidden"
+                                className="col-12 col-md-6 h-100 overflow-hidden mb-5 mb-md-0"
                                 key={idx}>
-                                <div className="row g-5">
+                                <div className="row g-3 g-md-5">
                                     <div
-                                        className="col-md-6"
+                                        className="col-12 col-md-6 ig-media-card"
                                         style={{
-                                            height: '425px',
                                             position: 'relative',
                                             overflow: 'hidden',
                                         }}>
@@ -374,12 +371,12 @@ const IslandGuideAboutTheIsland = ({ content }: { content: any }) => {
                         {SECTION5?.title}
                     </p>
 
-                    <div className="row g-5 mt-4">
-                        <div className="col-md-5 offset-1">
+                    <div className="row g-4 g-md-5 mt-4">
+                        <div className="col-12 col-md-5 offset-md-1">
                             <div className="vstack gap-4">
                                 <div
+                                    className="ig-media-card"
                                     style={{
-                                        height: '425px',
                                         width: '100%',
                                         position: 'relative',
                                         overflow: 'hidden',
@@ -407,11 +404,11 @@ const IslandGuideAboutTheIsland = ({ content }: { content: any }) => {
                                 </BtnLinkBasic>
                             </div>
                         </div>
-                        <div className="col-md-5">
-                            <div className="vstack h-100 mt-70 gap-4">
+                        <div className="col-12 col-md-5">
+                            <div className="vstack h-100 ig-offset-top gap-4">
                                 <div
+                                    className="ig-media-card"
                                     style={{
-                                        height: '425px',
                                         width: '100%',
                                         position: 'relative',
                                         overflow: 'hidden',

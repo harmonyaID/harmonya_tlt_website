@@ -81,7 +81,7 @@ const FormInput: FC<FormInputProps> = (props) => {
                     onInput={handleOnInput}
                     onChange={handleChange}
                     className={joinClassNameHelper(
-                        'form-control',
+                        'form-control form-input-no-focus',
                         classNameInput,
                     )}
                     disabled={disabled}

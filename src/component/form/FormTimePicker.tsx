@@ -62,6 +62,8 @@ const FormTimePicker: FC<FormInputTimePickerProps> = (props) => {
             dateFormat: format,
             // time_24hr: true,
             static: true,
+            // jangan ganti dengan <input type=time> native di mobile (jadi dobel & tidak bisa ditutup)
+            disableMobile: true,
             time_24hr: !has12HourFormat,
             onReady: _handleClearBtn,
             ...config,
@@ -102,12 +104,11 @@ const FormTimePicker: FC<FormInputTimePickerProps> = (props) => {
         const elem = document.getElementById(idInput)
         const timePicker = _configTimePicker(elem)
 
-        elem?.addEventListener(
-            'change',
-            (e: ChangeEvent<HTMLInputElement> | any) => {
-                _handleChange(e || {})
-            },
-        )
+        const onElemChange = (e: ChangeEvent<HTMLInputElement> | any) => {
+            _handleChange(e || {})
+        }
+
+        elem?.addEventListener('change', onElemChange)
 
         // Handle in modal
         if (modals.length && isResetValue) {
@@ -123,6 +124,7 @@ const FormTimePicker: FC<FormInputTimePickerProps> = (props) => {
         }
 
         return () => {
+            elem?.removeEventListener('change', onElemChange)
             timePicker.destroy()
         }
     }, [])
@@ -151,7 +153,7 @@ const FormTimePicker: FC<FormInputTimePickerProps> = (props) => {
                             name={props.name}
                             onChange={(e) => _handleChange(e)}
                             className={
-                                'form-control' +
+                                'form-control form-input-no-focus' +
                                 (classInput ? ` ${classInput}` : '')
                             }
                             disabled={disabled}
@@ -171,7 +173,8 @@ const FormTimePicker: FC<FormInputTimePickerProps> = (props) => {
                     name={props.name}
                     onChange={(e) => _handleChange(e)}
                     className={
-                        'form-control' + (classInput ? ` ${classInput}` : '')
+                        'form-control form-input-no-focus' +
+                        (classInput ? ` ${classInput}` : '')
                     }
                     disabled={disabled}
                     autoComplete={autoComplete}
