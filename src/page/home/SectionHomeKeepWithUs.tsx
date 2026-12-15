@@ -7,7 +7,7 @@ import KeepUp03 from '@/asset/image/home/home-keep-up-03.jpg'
 import { PropsSectionContent } from '@/type/sectionContent.type'
 import RenderHtml from '@/component/general/RenderHtml'
 import { WrapImageHoverOverlay } from '@/component/general/WrapImage'
-import { ReactNode, useEffect, useState } from 'react'
+import { ReactNode } from 'react'
 import Link from 'next/link'
 import { imgReelConfig } from '@/config/urlImage.config'
 import ValidImage from '@/component/general/ValidImage'
@@ -48,31 +48,54 @@ const CardImage = ({
 const UIMoreInfo = ({ name = '' }: { name?: string }) => (
     <div className="position-absolute second-info top-0 end-0 pt-3 pe-3">
         <div className="">
-            <div className="bg-green-500 rounded-pill px-3 py-1 fs-16 text-uppercase text-white">
+            <div
+                className="bg-green-500 rounded-pill px-3 py-1 fs-16 text-uppercase text-white text-truncate"
+                style={{ maxWidth: 220 }}>
                 {name}
             </div>
         </div>
     </div>
 )
 
+const BLOG_LIMIT = 3
+
+// HTML (excerpt / content) -> teks polos singkat untuk deskripsi hover
+const toShortText = (html: unknown, max = 160) => {
+    const text = String(html || '')
+        .replace(/<(style|script)[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/\s+/g, ' ')
+        .trim()
+    return text.length > max ? text.slice(0, max).trimEnd() + '...' : text
+}
+
+// 3 blog untuk section: utamakan `blogs` pilihan CMS, kekurangannya diisi
+// dari list blog terbaru (tanpa duplikat)
+const pickBlogs = (blogs: any, list: any) => {
+    const picked: any[] = []
+    const seen = new Set<string>()
+
+    ;[blogs, list].forEach((source) => {
+        if (!Array.isArray(source)) return
+        source.forEach((blog) => {
+            const key = String(blog?.id ?? blog?.slug ?? '')
+            if (!blog || !key || seen.has(key)) return
+            if (picked.length >= BLOG_LIMIT) return
+            seen.add(key)
+            picked.push(blog)
+        })
+    })
+
+    return picked
+}
+
 const SectionHomeKeepWithUs = ({
     content = {},
     list = [],
 }: PropsSectionContent & { list?: any }) => {
-    // const {list, isLoading,} = useGeneralDataList({
-    //     configSearch: {
-    //         page: 0
-    //     }
-    // })
-
-    const typeOne = list[0] || {}
-    const typeOneSEO = typeOne ? typeOne?.seo : {}
-
-    const typeTwo = list[1] || {}
-    const typeTwoSEO = typeTwo ? typeTwo?.seo : {}
-
-    const typeThree = list[2] || {}
-    const typeThreeSEO = typeThree ? typeThree?.seo : {}
+    const blogs = pickBlogs(content?.blogs, list)
 
     return (
         <SectionGeneral className="container section-home-keep-us">
@@ -82,67 +105,75 @@ const SectionHomeKeepWithUs = ({
                     html={content.content || ''}
                 />
 
-                <BtnLinkBasic className="btn-outline-grey-100 font-tt-drugs rounded-pill hover-icon-white">
+                <BtnLinkBasic
+                    href={content.buttonLink || '#'}
+                    className="btn-outline-grey-100 font-tt-drugs rounded-pill text-uppercase hover-icon-white">
                     <div className="hstack align-items-center gap-1">
-                        More Articles <IconArrowGray />
+                        {content.buttonText || 'More Articles'}{' '}
+                        <IconArrowGray />
                     </div>
                 </BtnLinkBasic>
             </div>
 
-            <div className="row pt-5 g-4">
-                {typeOne ? (
-                    <div className="col-lg-3 col-md-6">
-                        <CardImage
-                            src={typeOne.featuredImage || ''}
-                            alt={typeOne.name || ''}
-                            moreInfo={<UIMoreInfo name={typeOne.name} />}
-                            link={typeOneSEO?.canonicalUrl || '#'}
-                        />
-                    </div>
-                ) : null}
+            {blogs.length ? (
+                <div className="row pt-5 g-4">
+                    {blogs.map((blog: any, index: number) => {
+                        // card ke-3 lebar (setengah baris), 2 pertama kecil
+                        const isWide = index === 2
+                        const category = blog?.categories?.[0]?.name || ''
+                        const url = blog?.link
+                            ? blog.link
+                            : blog?.slug
+                              ? '/blog/' + blog.slug
+                              : '#'
+                        const description = toShortText(
+                            blog?.excerpt || blog?.content,
+                        )
 
-                {typeTwo ? (
-                    <div className="col-lg-3 col-md-6">
-                        <CardImage
-                            src={typeTwo.featuredImage || ''}
-                            alt={typeTwo.name || ''}
-                            moreInfo={<UIMoreInfo name={typeTwo.name} />}
-                            link={typeTwoSEO?.canonicalUrl || '#'}
-                        />
-                    </div>
-                ) : null}
+                        return (
+                            <div
+                                key={blog?.id ?? index}
+                                className={
+                                    isWide ? 'col-lg-6' : 'col-lg-3 col-md-6'
+                                }>
+                                <CardImage
+                                    src={blog?.thumbnail || ''}
+                                    alt={blog?.title || ''}
+                                    link={url}
+                                    moreInfo={
+                                        category ? (
+                                            <UIMoreInfo name={category} />
+                                        ) : null
+                                    }
+                                    message={
+                                        <div
+                                            className={
+                                                'message-bottom text-white ' +
+                                                (isWide
+                                                    ? 'px-4 px-lg-5 pb-4 pb-lg-5'
+                                                    : 'px-4 pb-4')
+                                            }>
+                                            <p
+                                                className={
+                                                    'font-tt-drugs text-uppercase text-clamp-3 ' +
+                                                    (isWide ? 'fs-24' : 'fs-20')
+                                                }>
+                                                {blog?.title}
+                                            </p>
 
-                {typeThree && typeThree.id ? (
-                    <div className="col-lg-6">
-                        <CardImage
-                            src={typeThree.featuredImage || ''}
-                            alt={typeThree.name || ''}
-                            moreInfo={<UIMoreInfo name={typeThree.name} />}
-                            link={typeThreeSEO?.canonicalUrl || '#'}
-                            message={
-                                <div className="message-bottom text-white px-5 pb-5">
-                                    {/*<p className="fs-24 font-tt-drugs text-uppercase">*/}
-                                    {/*    Reaching Out with Care: Health Visits to*/}
-                                    {/*    Nusa Ceningan*/}
-                                    {/*</p>*/}
-
-                                    {/*<p className="fs-16 fw-light mb-0">*/}
-                                    {/*    Reaching Out with Care: Health Visits to*/}
-                                    {/*    Nusa Ceningan Our Love for Lembongan*/}
-                                    {/*    journey took*/}
-                                    {/*</p>*/}
-
-                                    <RenderHtml
-                                        className="fs-20 text-white wp-head-font-tt-drugs mb-4 text-clamp-3"
-                                        // @ts-ignore
-                                        html={typeThree.description}
-                                    />
-                                </div>
-                            }
-                        />
-                    </div>
-                ) : null}
-            </div>
+                                            {description ? (
+                                                <p className="fs-16 fw-light mb-0 text-clamp-3">
+                                                    {description}
+                                                </p>
+                                            ) : null}
+                                        </div>
+                                    }
+                                />
+                            </div>
+                        )
+                    })}
+                </div>
+            ) : null}
         </SectionGeneral>
     )
 }

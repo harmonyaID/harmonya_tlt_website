@@ -22,7 +22,7 @@ import dataMenuNavbarServerside from '@/hook/dataMenuNavbarServerside.hook'
 import FooterNewsLatterStatic from '@/component/layout/FooterNewsLatterStatic.layout'
 import { getPropertyHomePage } from '@/service/api/property.api'
 import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterStatic.layout'
-import { getListExpTypes } from '@/service/api/experience.api'
+import { getBlogList } from '@/service/api/blog.api'
 import { getListOffers } from '@/service/api/offer.api'
 import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 
@@ -53,9 +53,18 @@ const Home = async () => {
         return res?.result || {}
     })
 
-    const typeExperiences = await getListExpTypes({ limit: 50, page: 1 }).then(
-        (res) => res?.result || {},
-    )
+    // SECTION10: blog pilihan CMS (`blogs`). Kurang dari 3 -> dilengkapi
+    // dari list blog terbaru (ambil lebih supaya cukup setelah duplikat
+    // dibuang)
+    const sectionBlogs = Array.isArray(value?.SECTION10?.blogs)
+        ? value.SECTION10.blogs
+        : []
+    const latestBlogs =
+        sectionBlogs.length >= 3
+            ? []
+            : await getBlogList({ page: 1, limit: 6 })
+                  .then((res) => res?.result || [])
+                  .catch(() => [])
 
     const offers = await getListOffers({
         page: 0,
@@ -85,7 +94,7 @@ const Home = async () => {
             <SectionHomeDedication content={value?.SECTION9 || {}} />
             <SectionHomeKeepWithUs
                 content={value?.SECTION10 || {}}
-                list={typeExperiences || []}
+                list={latestBlogs}
             />
             <SectionHomeLocation content={value?.SECTION11 || {}} />
             <SectionHomeFAQ content={value?.SECTION12 || {}} list={dataFAQs} />
