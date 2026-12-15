@@ -44,5 +44,7 @@ export interface AvailabilityCalendarProps {
     onMonthChange?: (startDate: string, endDate: string) => void // range 2 bulan yang tampil
     initialMonth?: string | Date
     selectable?: boolean
+    // data ketersediaan masih diambil -> kalender redup & belum bisa dipilih
+    isLoading?: boolean
     className?: string
 }

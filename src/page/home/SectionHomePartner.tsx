@@ -19,7 +19,7 @@ const SectionHomePartner = ({
         <SectionGeneral>
             <div className="container">
                 <RenderHtml
-                    className="pb-5 font-tt-drugs text-uppercase text-grey-300"
+                    className="pb-5 text-center font-tt-drugs text-uppercase text-grey-300"
                     html={content.content}
                 />
 

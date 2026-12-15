@@ -169,3 +169,64 @@
 @include media-breakpoint-down(md) {
   .island-guide-img { height: 280px; }
 }
+
+// HOME - ISLAND STORIES (section 10)
+.section-home-keep-us {
+  // judul & deskripsi blog hanya muncul saat hover; di layar sentuh /
+  // tablet-mobile tidak ada hover -> selalu tampil di atas gradasi gelap
+  @mixin keep-us-always-show {
+    .wp-image-hover-overlay-black .overlay-black {
+      opacity: 1;
+      z-index: 1;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.8) 0%,
+        rgba(0, 0, 0, 0.35) 45%,
+        rgba(0, 0, 0, 0) 70%
+      );
+    }
+  }
+
+  @include media-breakpoint-down(lg) {
+    @include keep-us-always-show;
+  }
+
+  @media (hover: none) {
+    @include keep-us-always-show;
+  }
+
+  @include media-breakpoint-between(md, lg) {
+    .wp-banner-img {
+      height: 460px !important;
+    }
+  }
+
+  @include media-breakpoint-down(md) {
+    .wp-banner-img {
+      height: 400px !important;
+    }
+  }
+}
+
+// AVAILABILITY CALENDAR: label harga dikecilkan di mobile supaya tidak
+// berdempetan antar tanggal
+@include media-breakpoint-down(md) {
+  .availability-calendar__day-price {
+    font-size: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  // PROPERTY RESULT - location: alamat & "Get Direction" bertumpuk,
+  // link sejajar dengan teks alamat (setelah ikon pin)
+  .property-location-direction {
+    margin-left: 1.75rem;
+    font-size: 1rem;
+  }
+}
+
+// tablet: 2 bulan berdampingan -> label harga sedikit dikecilkan
+@include media-breakpoint-between(md, lg) {
+  .availability-calendar__day-price {
+    font-size: 0.5625rem;
+  }
+}
