@@ -455,7 +455,7 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                     type="button"
                                                                                     onClick={() =>
                                                                                         _handleChangeAdultCount(
-                                                                                            1,
+                                                                                            -1,
                                                                                         )
                                                                                     }
                                                                                     className="rounded-circle text-primary hstack justify-content-center align-items-center p-0"
@@ -466,7 +466,7 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                             '#EBF7F6',
                                                                                         border: '1px solid #98C9C9',
                                                                                     }}>
-                                                                                    <Plus
+                                                                                    <Minus
                                                                                         strokeWidth={
                                                                                             4
                                                                                         }
@@ -484,7 +484,7 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                     type="button"
                                                                                     onClick={() =>
                                                                                         _handleChangeAdultCount(
-                                                                                            -1,
+                                                                                            1,
                                                                                         )
                                                                                     }
                                                                                     className="rounded-circle text-primary hstack justify-content-center align-items-center p-0"
@@ -495,7 +495,7 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                             '#EBF7F6',
                                                                                         border: '1px solid #98C9C9',
                                                                                     }}>
-                                                                                    <Minus
+                                                                                    <Plus
                                                                                         strokeWidth={
                                                                                             4
                                                                                         }
@@ -528,7 +528,7 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                     type="button"
                                                                                     onClick={() =>
                                                                                         _handleChangeChildCount(
-                                                                                            1,
+                                                                                            -1,
                                                                                         )
                                                                                     }
                                                                                     className="rounded-circle text-primary hstack justify-content-center align-items-center p-0"
@@ -538,9 +538,8 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                         background:
                                                                                             '#EBF7F6',
                                                                                         border: '1px solid #98C9C9',
-                                                                                        cursor: 'pointer',
                                                                                     }}>
-                                                                                    <Plus
+                                                                                    <Minus
                                                                                         strokeWidth={
                                                                                             4
                                                                                         }
@@ -558,7 +557,7 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                     type="button"
                                                                                     onClick={() =>
                                                                                         _handleChangeChildCount(
-                                                                                            -1,
+                                                                                            1,
                                                                                         )
                                                                                     }
                                                                                     className="rounded-circle text-primary hstack justify-content-center align-items-center p-0"
@@ -568,8 +567,9 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                         background:
                                                                                             '#EBF7F6',
                                                                                         border: '1px solid #98C9C9',
+                                                                                        cursor: 'pointer',
                                                                                     }}>
-                                                                                    <Minus
+                                                                                    <Plus
                                                                                         strokeWidth={
                                                                                             4
                                                                                         }

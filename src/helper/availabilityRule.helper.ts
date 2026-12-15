@@ -145,3 +145,23 @@ export const expandBookedDates = (
     })
     return result
 }
+
+// Harga ringkas per malam, mis. 'IDR 1.5M' / '$250'
+// (dipakai kalender Availability & date range picker form booking)
+export const formatCompactPrice = (
+    price?: unknown,
+    currency?: string | null,
+) => {
+    const value = toNumber(price)
+    if (value === null || value <= 0) return ''
+    try {
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: currency || 'USD',
+            notation: 'compact',
+            maximumFractionDigits: 1,
+        }).format(value)
+    } catch {
+        return String(Math.round(value))
+    }
+}

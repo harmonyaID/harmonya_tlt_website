@@ -13,6 +13,8 @@ import ValidImage from '@/component/general/ValidImage'
 const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
     const { formSearch, _handleChange, _handleSearch } = usePropertyHeroSearch()
 
+    console.log('content: ', content)
+
     return (
         <>
             <section className="section-hero-general section-home-hero bg-green-800">
@@ -97,7 +99,7 @@ const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
                                                         htmlFor="inputGues"
                                                         className="form-label font-tt-drugs fw-500">
                                                         {content.searchLabelGuest ||
-                                                            'COLLECTIONS'}
+                                                            'Guest'}
                                                     </label>
                                                     <input
                                                         type="number"
@@ -106,7 +108,9 @@ const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
                                                         className="form-control form-transparent-underline-black"
                                                         id="inputGues"
                                                         name="guest"
-                                                        placeholder="e.g 2 Adults, 0 Children"
+                                                        placeholder={
+                                                            content.searchPlaceholderGuest
+                                                        }
                                                         value={formSearch.guest}
                                                         onChange={(e) =>
                                                             _handleChange(
@@ -122,7 +126,8 @@ const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
                                                     <label
                                                         htmlFor="selectCollction"
                                                         className="form-label font-tt-drugs fw-500">
-                                                        COLLECTIONS
+                                                        {content.searchLabelCollection ||
+                                                            'COLLECTIONS'}
                                                     </label>
                                                     {/*<select*/}
                                                     {/*    name=""*/}

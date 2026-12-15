@@ -135,7 +135,7 @@ const FormInputDatePicker: FC<FormInputDatePickerProps> = (props) => {
                         name={props.name}
                         onChange={(e) => _handleChange(e)}
                         className={joinClassNameHelper(
-                            'form-control',
+                            'form-control form-input-no-focus',
                             classNameInput,
                             {
                                 'focus-required': required,
