@@ -42,7 +42,7 @@ const BlockInfo = ({
             {/*    {description}*/}
             {/*</p>*/}
             <RenderHtml
-                className="fs-20 text-grey-400 wp-head-font-tt-drugs mb-4 text-clamp-3"
+                className="fs-20 text-grey-400 wp-head-font-tt-drugs mb-4 text-clamp-3 exp-main-desc"
                 // @ts-ignore
                 html={description}
             />
@@ -69,9 +69,9 @@ const SectionImageAndContent = ({
 }: BlockInfoProps & { image?: string }) => (
     <section className="section-space-small">
         <div className="container">
-            <div className="row g-5 align-items-center">
+            <div className="row gx-lg-5 gy-4 align-items-center">
                 <div className="col-md-6">
-                    <WrapImageHoverOverlay className="h-480-px">
+                    <WrapImageHoverOverlay className="h-480-px exp-main-img">
                         <ValidImage
                             src={image || IMAGE_EMPTY}
                             alt={
@@ -85,7 +85,7 @@ const SectionImageAndContent = ({
                 </div>
 
                 <div className="col-md-6">
-                    <div className="ps-5 ms-auto">
+                    <div className="ps-lg-5 ms-auto">
                         <BlockInfo
                             title={title}
                             subTitle={subTitle}
@@ -108,9 +108,10 @@ const SectionContentAndImage = ({
 }: BlockInfoProps & { image?: string }) => (
     <section className="section-space-small bg-neutral-100">
         <div className="container">
-            <div className="row align-items-center">
-                <div className="col-md-6">
-                    <div className="pe-5">
+            <div className="row gx-lg-5 gy-4 align-items-center">
+                {/* mobile: gambar di atas teks (sama dengan section lain) */}
+                <div className="col-md-6 order-2 order-md-1">
+                    <div className="pe-lg-5">
                         <BlockInfo
                             title={title}
                             subTitle={subTitle}
@@ -120,8 +121,8 @@ const SectionContentAndImage = ({
                     </div>
                 </div>
 
-                <div className="col-md-6 ">
-                    <WrapImageHoverOverlay className="h-480-px">
+                <div className="col-md-6 order-1 order-md-2">
+                    <WrapImageHoverOverlay className="h-480-px exp-main-img">
                         <ValidImage
                             src={image || IMAGE_EMPTY}
                             alt={
@@ -140,8 +141,6 @@ const SectionContentAndImage = ({
 
 const SectionExpMain = ({ list = [] }: { list?: any }) => {
     const pathname = usePathname() || '/'
-    // console.log('list: ', list)
-    // console.log('pathname: ', pathname)
 
     return (
         <>

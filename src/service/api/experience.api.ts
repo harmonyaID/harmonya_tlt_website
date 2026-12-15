@@ -11,8 +11,11 @@ import {
     SrvContentExpTypeDetail,
 } from '@/service/api/_crm.endPoint'
 
-export const getListExperiences = (formSearch: object) =>
-    _shapeMethodGetSearch(SrvContentExp, formSearch, 'tcSrvContentExp')
+// `tc` berbeda per pemakai di halaman yang sama -> request tidak saling cancel
+export const getListExperiences = (
+    formSearch: object,
+    tc: string = 'tcSrvContentExp',
+) => _shapeMethodGetSearch(SrvContentExp, formSearch, tc)
 
 export const getDetailExperience = async (slug: string) =>
     await _shapeMethodGet(SrvContentExpDetail(slug), 'tcSrvContentExpDetail')
@@ -27,8 +30,11 @@ export const getDetailExpTypes = async (
 ) => await _shapeMethodGet(SrvContentExpTypeDetail(slug), tc)
 
 // Area
-export const getListExpArea = (formSearch: object) =>
-    _shapeMethodGetSearch(SrvContentExpArea, formSearch, 'tcSrvContentExpArea')
+// `tc` berbeda per pemakai di halaman yang sama -> request tidak saling cancel
+export const getListExpArea = (
+    formSearch: object,
+    tc: string = 'tcSrvContentExpArea',
+) => _shapeMethodGetSearch(SrvContentExpArea, formSearch, tc)
 
 export const getDetailExpArea = async (
     slug?: string,

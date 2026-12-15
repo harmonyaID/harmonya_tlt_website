@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { formatDateOnly } from '@/helper/formatDate.helper'
 // create quote lewat server (hindari CORS Guesty)
@@ -10,11 +10,20 @@ import {
     saveBooking,
 } from '@/helper/guestyBooking.helper'
 import { PAYMENT_PATH } from '@/config/pagePath.config'
+import { pushToDataLayer } from '@/helper/gtm.helper'
+import {
+    GTM_PROPERTY_GUESTY_BEGIN_BOOKING,
+    GTM_PROPERTY_VARIENAT_GUESTY_BEGIN_BOOKING,
+} from '@/config/gtm.config'
 
 export type BookingVariantOption = {
     guestyId: string
     nickname: string
     guests?: number | null // kapasitas maksimal tamu (dari API)
+    slug?: string // slug variant, untuk event GTM
+    // true -> pilihan ini property itu sendiri (bukan variant)
+    isProperty?: boolean
+    [key: string]: any
 }
 
 // permintaan memilih property dari luar form (klik accommodation).
@@ -33,10 +42,13 @@ const usePropertyVariantBooking = (
         variants,
         maxGuests,
         selectVariant,
+        propertyVariant,
     }: {
         variants?: BookingVariantOption[]
         maxGuests?: number | null
         selectVariant?: BookingVariantSelect | null
+        // detail property variant (halaman variant), untuk event GTM
+        propertyVariant?: any
     } = {},
 ) => {
     const router = useRouter()
@@ -52,9 +64,13 @@ const usePropertyVariantBooking = (
 
     // klik accommodation -> property otomatis terpilih di form
     // (penyesuaian state saat render, bukan di useEffect)
+    // true setelah tamu mulai mengisi form / memilih accommodation
+    const [isTouched, setIsTouched] = useState(false)
+
     const [selectedAt, setSelectedAt] = useState(0)
     if (selectVariant?.at && selectVariant.at !== selectedAt) {
         setSelectedAt(selectVariant.at)
+        setIsTouched(true)
         if (selectVariant.guestyId !== formRequest.variantId) {
             // ketersediaan tiap property berbeda -> tanggal dipilih ulang
             setFormRequest((prev) => ({
@@ -87,7 +103,34 @@ const usePropertyVariantBooking = (
         ? selectedVariant?.guests || null
         : maxGuests || null
 
+    // ---------- GTM ----------
+    // yang dibooking selalu sebuah listing: property variant (halaman variant
+    // / accommodation yang dipilih) atau, bila property tidak punya variant,
+    // property itu sendiri
+    const gtmProperty = isSelectVariant ? selectedVariant : propertyVariant
+    const gtmSlug: string = isSelectVariant
+        ? selectedVariant?.slug || ''
+        : propertyVariant?.seo?.slug || ''
+    const isPropertyVariant = !(isSelectVariant && selectedVariant?.isProperty)
+
+    // begin booking: sekali, saat tamu mulai mengisi form dan property
+    // (variant) yang dibooking sudah diketahui
+    const isStartBooking = useRef(false)
+    useEffect(() => {
+        if (!isTouched || isStartBooking.current || !gtmSlug) return
+        isStartBooking.current = true
+
+        pushToDataLayer({
+            event:
+                (isPropertyVariant
+                    ? GTM_PROPERTY_VARIENAT_GUESTY_BEGIN_BOOKING
+                    : GTM_PROPERTY_GUESTY_BEGIN_BOOKING) + gtmSlug,
+            property: gtmProperty,
+        })
+    }, [isTouched, gtmSlug])
+
     const _handleChange = (name, value) => {
+        setIsTouched(true)
         setBooking(null) // input berubah -> quote lama tidak valid lagi
         setError('')
         setFormRequest((prev) => ({
@@ -139,7 +182,13 @@ const usePropertyVariantBooking = (
                 })
                 if (!result)
                     setError('These dates are not available for booking.')
-                else setBooking(result)
+                // slug ikut disimpan -> dipakai event GTM "booked" di payment
+                else
+                    setBooking({
+                        ...result,
+                        propertySlug: gtmSlug,
+                        isPropertyVariant,
+                    })
             })
             .catch((err) => {
                 setError(

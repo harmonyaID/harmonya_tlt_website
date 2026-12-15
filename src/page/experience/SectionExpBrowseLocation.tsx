@@ -33,7 +33,8 @@ const SectionExpBrowseLocation = ({
                         <LoadingSpinner />
                     </div>
                 ) : (
-                    <div className="row gy-4 justify-content-center">
+                    // card mulai dari kiri (tidak di-center)
+                    <div className="row gy-4">
                         {locations.map((vm: any, index: number) => (
                             <div
                                 key={vm?.id || index}

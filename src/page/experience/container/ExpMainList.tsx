@@ -15,6 +15,7 @@ import Pagination from '@/component/general/Pagination'
 import InfoNotAvailable from '@/component/general/InfoEmpty'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
 import ValidImage from '@/component/general/ValidImage'
+import ExpTagList from '@/page/experience/component/ExpTagList'
 import SectionExpBlogByType from '@/page/experience/SectionExpBlogByType'
 import SectionExpBrowseLocation from '@/page/experience/SectionExpBrowseLocation'
 
@@ -47,14 +48,17 @@ const ExpMainList = ({
                     className,
                 )}>
                 <div className="container">
-                    <RenderHtml
-                        className="wp-font-tt-drugs text-uppercase text-grey-200 pb-4"
-                        html={'<h3>' + title + '</h3>'}
-                    />
+                    {/* tanpa title -> judul section tidak dirender */}
+                    {title ? (
+                        <RenderHtml
+                            className="wp-font-tt-drugs text-uppercase text-grey-200 pb-4"
+                            html={'<h3>' + title + '</h3>'}
+                        />
+                    ) : null}
 
-                    {isLoading ? (
+                    {isLoading && areaId ? (
                         <ExpLoadingList />
-                    ) : !isEmpty(list) ? (
+                    ) : !isEmpty(list) && areaId ? (
                         <>
                             <div className="row gy-5">
                                 {list.map((vm: any, index: number) => {
@@ -111,6 +115,9 @@ const ExpMainList = ({
                                                         {vm.name || ''}
                                                     </p>
                                                 </div>
+                                                {/* tag: maksimal 3 + "N+",
+                                                    sama seperti card lain */}
+                                                <ExpTagList tags={vm?.tags} />
                                             </Link>
                                         </div>
                                     )
