@@ -252,6 +252,99 @@
     padding: 0.25rem 0.5rem;
   }
 
+  .wp-range-calendar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.25rem 0.75rem 0.5rem;
+  }
+
+  .wp-range-calendar-note {
+    color: $gray-600;
+    font-size: 0.8125rem;
+  }
+
+  // mobile: popup selebar form supaya kolom tanggal cukup untuk label harga
+  @include media-breakpoint-down(md) {
+    .wp-range-calendar-popup.wp-range-calendar-has-price {
+      left: 0;
+      right: 0;
+      width: auto;
+
+      .datepicker-picker,
+      .datepicker-view {
+        width: 100%;
+      }
+
+      .wp-range-calendar-months {
+        padding: 0.25rem;
+      }
+
+      .wp-range-calendar-month {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      // label harga sedikit lebih kecil supaya ada jarak antar tanggal
+      .datepicker-grid .datepicker-cell.day .wp-range-calendar-price {
+        font-size: 0.5rem;
+        letter-spacing: -0.01em;
+      }
+    }
+  }
+
+  // harga per malam di bawah tanggal: bulan dilebarkan (desktop) supaya
+  // label harga antar tanggal tidak berdempetan
+  .wp-range-calendar-has-price .datepicker-view {
+    @include media-breakpoint-up(md) {
+      width: 19.5rem;
+    }
+  }
+
+  .wp-range-calendar-has-price .datepicker-grid .datepicker-cell.day {
+    display: block;
+    height: 2.75rem;
+    padding-top: 0.375rem;
+    line-height: 1.2;
+    text-align: center;
+
+    // inline-block -> garis coret tanggal booked tidak ikut ke harga
+    .wp-range-calendar-price {
+      display: inline-block;
+      width: 100%;
+      min-height: 0.75rem;
+      color: $gray-600;
+      font-size: 0.5625rem;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    &.selected .wp-range-calendar-price {
+      color: $white;
+    }
+  }
+
+  .wp-range-calendar-clear {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $gray-600;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: underline;
+
+    &:hover:not(:disabled) {
+      color: $black;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
   .wp-range-calendar-header {
     display: flex;
     align-items: center;
@@ -326,6 +419,26 @@
         text-decoration: line-through;
         cursor: not-allowed;
         opacity: 0.6;
+      }
+
+      // tidak bisa dipilih karena aturan menginap (min/max malam, hari
+      // check-in) -> hanya diredupkan, tidak dicoret seperti booked
+      &.blocked,
+      &.blocked:hover {
+        color: $gray-500;
+        background-color: transparent;
+        text-decoration: none;
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      // data ketersediaan masih diambil -> redup, belum bisa dipilih
+      &.loading,
+      &.loading:hover {
+        color: $gray-500;
+        background-color: transparent;
+        cursor: progress;
+        opacity: 0.45;
       }
 
       // preview check-out saat hover

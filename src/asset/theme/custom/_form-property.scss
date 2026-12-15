@@ -5,6 +5,20 @@
     border-radius: 0;
   }
 
+  // tanpa highlight fokus (ring / warna border) saat input aktif
+  .form-control,
+  .form-select,
+  &.form-control,
+  &.form-select {
+    &:focus,
+    &:focus-visible,
+    &.focus {
+      outline: none;
+      box-shadow: none;
+      border-color: var(--bs-border-color);
+    }
+  }
+
   .input-group-addon {
     background-color: unset !important;
     height: 37px!important;
