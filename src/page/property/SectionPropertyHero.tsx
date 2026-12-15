@@ -13,8 +13,6 @@ import ValidImage from '@/component/general/ValidImage'
 const SectionPropertyHero = ({ content = {} }: { content?: any | {} }) => {
     const { formSearch, _handleChange, _handleSearch } = usePropertyHeroSearch()
 
-    console.log('content: ', content)
-
     return (
         <>
             <section className="section-hero-general section-home-hero bg-green-800">

@@ -39,6 +39,7 @@ const AvailabilityCalendar: FC<AvailabilityCalendarProps> = ({
     onMonthChange,
     initialMonth,
     selectable = true,
+    isLoading = false,
     className = '',
 }) => {
     // aturan dipakai bersama date range picker form booking
@@ -263,7 +264,12 @@ const AvailabilityCalendar: FC<AvailabilityCalendarProps> = ({
 
     return (
         <div
-            className={joinClassNameHelper('availability-calendar', className)}
+            className={joinClassNameHelper(
+                'availability-calendar',
+                isLoading ? 'is-loading' : '',
+                className,
+            )}
+            aria-busy={isLoading}
             onMouseLeave={() => setHoverDate('')}>
             <div className="availability-calendar__body row g-4">
                 {renderMonth(viewMonth, 'first')}
