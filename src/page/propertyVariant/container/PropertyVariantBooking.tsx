@@ -70,7 +70,8 @@ const PropertyVariantBooking = ({
     )
 
     // tanggal yang sudah dibooking untuk property yang sedang dipilih
-    const { bookedDates, fetchBookedDates } = useGuestyBookedDates(listingId)
+    const { bookedDates, datePrices, isDateLoaded, fetchBookedDates } =
+        useGuestyBookedDates(listingId)
 
     // aturan yang sama dengan kalender Availability (setting `availability`
     // CMS): advance notice, booking window, preparation time, hari check-in,
@@ -189,6 +190,12 @@ const PropertyVariantBooking = ({
                                         align="end"
                                         unavailableDates={unavailableDates}
                                         rules={dateRules}
+                                        prices={datePrices}
+                                        // belum pilih property -> tidak ada
+                                        // data yang ditunggu
+                                        isDateLoaded={
+                                            listingId ? isDateLoaded : undefined
+                                        }
                                         onMonthChange={fetchBookedDates}
                                     />
                                 </WrapFormContext>

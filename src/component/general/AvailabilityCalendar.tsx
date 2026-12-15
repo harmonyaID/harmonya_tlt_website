@@ -6,7 +6,7 @@ import joinClassNameHelper from '@/helper/joinClassName.helper'
 import {
     buildAvailabilityRules,
     buildStatusMap,
-    toNumber,
+    formatCompactPrice,
 } from '@/helper/availabilityRule.helper'
 import {
     AvailabilityCalendarDay,
@@ -21,26 +21,10 @@ const DATE_FORMAT = 'YYYY-MM-DD'
 const WEEK_DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa']
 const EMPTY_RANGE: AvailabilityDateRange = { fromDate: '', toDate: '' }
 
-// Harga ringkas per malam, mis. 'IDR 1.5M' / '$250'
-const formatPrice = (price?: number | null, currency?: string | null) => {
-    const value = toNumber(price)
-    if (value === null || value <= 0) return ''
-    try {
-        return new Intl.NumberFormat('en-US', {
-            style: 'currency',
-            currency: currency || 'USD',
-            notation: 'compact',
-            maximumFractionDigits: 1,
-        }).format(value)
-    } catch {
-        return String(Math.round(value))
-    }
-}
-
 const buildPriceMap = (calendar: AvailabilityCalendarDay[] = []) => {
     const map = new Map<string, string>()
     calendar.forEach((day) => {
-        const label = formatPrice(day?.price, day?.currency)
+        const label = formatCompactPrice(day?.price, day?.currency)
         if (day?.date && label)
             map.set(moment(day.date).format(DATE_FORMAT), label)
     })
@@ -203,7 +187,9 @@ const AvailabilityCalendar: FC<AvailabilityCalendarProps> = ({
                 <span className="availability-calendar__day-number">
                     {date.date()}
                 </span>
-                {status === 'available' || status === 'onRequest' ? (
+                {status === 'available' ||
+                status === 'onRequest' ||
+                status === 'booked' ? (
                     <span className="availability-calendar__day-price">
                         {priceMap.get(key) || ''}
                     </span>
