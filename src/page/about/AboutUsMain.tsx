@@ -55,7 +55,7 @@ const AboutUsMain = ({
         <>
             <section className="section-space-small">
                 <div className="container">
-                    <div className="text-center vstack gap-4 px-3 px-md-5 font-tt-drugs ">
+                    <div className="text-center vstack gap-4 px-md-5 font-tt-drugs ">
                         <SectionTitle className="text-uppercase fw-light">
                             {SECTION2?.title}
                         </SectionTitle>
@@ -63,10 +63,13 @@ const AboutUsMain = ({
                     </div>
                 </div>
 
-                <div className="container-fluid mt-70 px-3 px-md-5">
+                <div className="container-fluid mt-70 about-slide-wrap px-md-5">
                     <SwipeSlideBanner
                         items={SECTION2?.posts || []}
+                        classNameArrowLeft="about-slide-arrow about-slide-arrow-left"
+                        classNameArrowRight="about-slide-arrow about-slide-arrow-right"
                         breakpoints={{
+                            0: { slidesPerView: 1, spaceBetween: 16 },
                             576: { slidesPerView: 1, spaceBetween: 20 },
                             992: { slidesPerView: 1, spaceBetween: 24 },
                             1200: { slidesPerView: 1.2, spaceBetween: 24 },
@@ -281,7 +284,7 @@ const AboutUsMain = ({
 
             <section className="section-space-small">
                 <div className="container">
-                    <div className="text-center vstack gap-4 px-3 px-md-5">
+                    <div className="text-center vstack gap-4 px-md-5">
                         <SectionTitle className="font-tt-drugs text-uppercase fw-light">
                             {SECTION4?.title}
                         </SectionTitle>

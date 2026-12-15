@@ -17,7 +17,7 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
             id="propertyManagementForm">
             <div className="container">
                 <div className="row justify-content-center">
-                    <div className="col-lg-8 col-md-8">
+                    <div className="col-lg-8 col-md-10">
                         <p className="fs-48 text-grey-200 text-uppercase text-center font-tt-drugs">
                             {content?.title}
                         </p>
@@ -29,7 +29,7 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                 </div>
 
                 <div className="row justify-content-center pt-4">
-                    <div className="col-md-6">
+                    <div className="col-lg-6 col-md-10">
                         <FormWrap
                             actions={{
                                 handleSubmit: _handleSubmit,
