@@ -91,9 +91,16 @@
             opacity: 0.35;
         }
 
+        // tanggal yang sudah dibooking -> dicoret & redup, tanpa background
         &.is-booked {
-            background: var(--ac-booked);
-            color: #fff;
+            .availability-calendar__day-number {
+                text-decoration: line-through;
+                opacity: 0.4;
+            }
+
+            .availability-calendar__day-price {
+                opacity: 0.4;
+            }
         }
 
         &.is-onRequest {
@@ -110,6 +117,16 @@
             background: var(--ac-selected);
             color: #fff;
             font-weight: 700;
+
+            // check-out boleh jatuh di tanggal booked -> jangan dicoret
+            .availability-calendar__day-number {
+                text-decoration: none;
+                opacity: 1;
+            }
+
+            .availability-calendar__day-price {
+                opacity: 1;
+            }
         }
     }
 
@@ -152,9 +169,15 @@
             height: 16px;
             border: 1px solid $neutral-300;
 
+            // legend booked: kotak kosong dengan garis coret
             &.is-booked {
-                background: var(--ac-booked);
-                border-color: var(--ac-booked);
+                background: linear-gradient(
+                    to top right,
+                    transparent calc(50% - 1px),
+                    var(--ac-booked) calc(50% - 1px),
+                    var(--ac-booked) calc(50% + 1px),
+                    transparent calc(50% + 1px)
+                );
             }
 
             &.is-onRequest {

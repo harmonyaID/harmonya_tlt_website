@@ -37,7 +37,7 @@ const AboutUsPropertyManagement = () => {
         <>
             <section className="section-space-small">
                 <div className="container">
-                    <div className="row gx-5">
+                    <div className="row gx-md-5">
                         <div className="col">
                             <div className="w-100 vstack gap-3 text-grey-200 wp-hover-image">
                                 <WrapImageHoverOverlay
@@ -53,11 +53,7 @@ const AboutUsPropertyManagement = () => {
                             </div>
                         </div>
                         <div className="col-md-6 font-tt-drugs color-555">
-                            <div
-                                className="vstack gap-3 justify-content-center h-100"
-                                style={{
-                                    paddingLeft: '50px',
-                                }}>
+                            <div className="vstack gap-3 justify-content-center h-100 about-sub-text-left">
                                 <div>
                                     <p
                                         className="m-0 mb-2 fs-48 text-uppercase"
@@ -88,7 +84,7 @@ const AboutUsPropertyManagement = () => {
                         </div>
                     </div>
 
-                    <div className="row gx-5 flex-row-reverse mt-70">
+                    <div className="row gx-md-5 flex-md-row-reverse mt-70">
                         <div className="col">
                             <div className="w-100 vstack gap-3 text-grey-200 wp-hover-image">
                                 <WrapImageHoverOverlay
@@ -105,11 +101,7 @@ const AboutUsPropertyManagement = () => {
                             </div>
                         </div>
                         <div className="col-md-5 font-tt-drugs color-555">
-                            <div
-                                className="vstack gap-3 justify-content-center h-100"
-                                style={{
-                                    paddingRight: '50px',
-                                }}>
+                            <div className="vstack gap-3 justify-content-center h-100 about-sub-text-right">
                                 <div>
                                     <p
                                         className="m-0 mb-2 fs-48 text-uppercase"
@@ -139,14 +131,14 @@ const AboutUsPropertyManagement = () => {
 
             <section className="section-space-small bg-neutral-100">
                 <div className="container">
-                    <div className="text-center vstack gap-4 px-5">
+                    <div className="text-center vstack gap-4 px-3 px-md-5">
                         <SectionTitle className="font-tt-drugs text-uppercase fw-light">
                             What We Do
                         </SectionTitle>
                     </div>
 
                     <div
-                        className="row"
+                        className="row gy-5 gy-md-0"
                         style={{
                             marginTop: '70px',
                         }}>
@@ -220,7 +212,7 @@ const AboutUsPropertyManagement = () => {
                             </SectionTitle>
                         </div>
 
-                        <div className="col-md-5 offset-1">
+                        <div className="col-12 col-md-5 offset-md-1 mt-3 mt-md-0">
                             <p className="font-tt-drugs fw-semibold">
                                 Management Built Around Your Property
                             </p>
@@ -233,7 +225,7 @@ const AboutUsPropertyManagement = () => {
                         </div>
                     </div>
 
-                    <div className="row gx-5">
+                    <div className="row gx-md-5 gy-5 gy-md-0">
                         <div className="col-md-4 font-tt-drugs color-555">
                             <div className="vstack gap-4 overflow-hidden">
                                 <ValidImage
@@ -241,7 +233,7 @@ const AboutUsPropertyManagement = () => {
                                     alt="Full Property Management"
                                     width={480}
                                     height={350}
-                                    className="object-fit-cover"
+                                    className="object-fit-cover about-card-img"
                                 />
                                 <p className="text-uppercase fs-32 m-0">
                                     Full Property Management
@@ -259,7 +251,7 @@ const AboutUsPropertyManagement = () => {
                                     alt="Booking Management"
                                     width={480}
                                     height={350}
-                                    className="object-fit-cover"
+                                    className="object-fit-cover about-card-img"
                                 />
                                 <p className="text-uppercase fs-32 m-0">
                                     Booking Management
@@ -277,7 +269,7 @@ const AboutUsPropertyManagement = () => {
                                     alt="Commercial & Booking Management"
                                     width={480}
                                     height={350}
-                                    className="object-fit-cover"
+                                    className="object-fit-cover about-card-img"
                                 />
                                 <p className="text-uppercase fs-32 m-0">
                                     Commercial & Booking Management
@@ -300,7 +292,7 @@ const AboutUsPropertyManagement = () => {
                             </SectionTitle>
                         </div>
 
-                        <div className="col-md-5 offset-1">
+                        <div className="col-12 col-md-5 offset-md-1 mt-3 mt-md-0">
                             <p className="font-tt-drugs">
                                 We work exclusively in Nusa Lembongan & Nusa
                                 Ceningan. That focus gives owners an experienced
@@ -312,7 +304,7 @@ const AboutUsPropertyManagement = () => {
                     </div>
 
                     <div
-                        className="row gx-5"
+                        className="row gx-md-5 gy-5 gy-md-0"
                         style={{
                             marginTop: '70px',
                         }}>
@@ -404,13 +396,13 @@ const AboutUsPropertyManagement = () => {
 
             <section className="section-space-small">
                 <div className="container">
-                    <div className="text-center vstack gap-4 px-5">
+                    <div className="text-center vstack gap-4 px-3 px-md-5">
                         <SectionTitle className="font-tt-drugs text-uppercase fw-light">
                             PEOPLE BEHIND THE LEMBONGAN TRAVELLER
                         </SectionTitle>
                     </div>
 
-                    <div className="row g-5 mt-70">
+                    <div className="row g-4 g-md-5 mt-70">
                         <div className="col-md-4 font-tt-drugs color-555">
                             <div className="vstack gap-4 overflow-hidden">
                                 <ValidImage
@@ -418,7 +410,7 @@ const AboutUsPropertyManagement = () => {
                                     alt="founder"
                                     width={480}
                                     height={350}
-                                    className="object-fit-cover"
+                                    className="object-fit-cover about-card-img"
                                 />
                                 <p
                                     className="text-uppercase m-0 text-center"
@@ -434,7 +426,7 @@ const AboutUsPropertyManagement = () => {
                                     alt="Reservation"
                                     width={480}
                                     height={350}
-                                    className="object-fit-cover"
+                                    className="object-fit-cover about-card-img"
                                 />
                                 <p
                                     className="text-uppercase m-0 text-center"
@@ -450,7 +442,7 @@ const AboutUsPropertyManagement = () => {
                                     alt="Marketing"
                                     width={480}
                                     height={350}
-                                    className="object-fit-cover"
+                                    className="object-fit-cover about-card-img"
                                 />
                                 <p
                                     className="text-uppercase m-0 text-center"
@@ -466,7 +458,7 @@ const AboutUsPropertyManagement = () => {
                                     alt="Operations"
                                     width={480}
                                     height={350}
-                                    className="object-fit-cover"
+                                    className="object-fit-cover about-card-img"
                                 />
                                 <p
                                     className="text-uppercase m-0 text-center"
@@ -482,7 +474,7 @@ const AboutUsPropertyManagement = () => {
                                     alt="engineering"
                                     width={480}
                                     height={350}
-                                    className="object-fit-cover"
+                                    className="object-fit-cover about-card-img"
                                 />
                                 <p
                                     className="text-uppercase m-0 text-center"
@@ -498,7 +490,7 @@ const AboutUsPropertyManagement = () => {
                                     alt="finance"
                                     width={480}
                                     height={350}
-                                    className="object-fit-cover"
+                                    className="object-fit-cover about-card-img"
                                 />
                                 <p
                                     className="text-uppercase m-0 text-center"
@@ -513,7 +505,7 @@ const AboutUsPropertyManagement = () => {
 
             <section className="section-space-small">
                 <div className="container">
-                    <div className="text-center vstack gap-4 px-5">
+                    <div className="text-center vstack gap-4 px-3 px-md-5">
                         <SectionTitle className="font-tt-drugs text-uppercase fw-light">
                             our portfolio
                         </SectionTitle>
@@ -569,6 +561,7 @@ const AboutUsPropertyManagement = () => {
                                     </Link>
 
                                     <div
+                                        className="about-portfolio-overlay"
                                         style={{
                                             position: 'absolute',
                                             top: '50%',
@@ -577,10 +570,7 @@ const AboutUsPropertyManagement = () => {
                                             zIndex: 2,
                                         }}>
                                         <div
-                                            className="vstack gap-4 justify-content-center text-white text-center h-100 ps-5 font-tt-drugs"
-                                            style={{
-                                                maxWidth: '380px',
-                                            }}>
+                                            className="vstack gap-4 justify-content-center text-white text-center h-100 ps-md-5 font-tt-drugs about-slide-text">
                                             <p className="mb-0 fs-48 text-uppercase">
                                                 {dataElement?.title}
                                             </p>

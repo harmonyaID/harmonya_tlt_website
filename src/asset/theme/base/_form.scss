@@ -86,3 +86,8 @@
     display: block !important;
   }
 }
+
+// flatpickr (FormTimePicker): popup hanya tampil saat sedang open
+.flatpickr-calendar:not(.open):not(.inline) {
+  display: none !important;
+}

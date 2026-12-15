@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from 'react'
+import { useMemo, useState } from 'react'
 import PhoneInput, {
     Country,
     getCountries,
@@ -13,11 +13,13 @@ import useComponentInputConfigHook from '@/hook/base/useComponentInputConfig.hoo
 import _ from 'lodash'
 import { eventChange } from '@/helper/base/actionEvent.helper'
 
-const FormPhone = (props: FormInputProps & {
+const FormPhone = (
+    props: FormInputProps & {
         isUseHook?: boolean
         variant?: 'default' | 'underline'
         defaultCountry?: Country
-    }) => {
+    },
+) => {
     const ctx = useHookContextForm()
 
     const { dataValue, handleChange } = useComponentInputConfigHook(
@@ -61,7 +63,20 @@ const FormPhone = (props: FormInputProps & {
     const [country, setCountry] = useState<Country>(defaultCountry)
     const [open, setOpen] = useState(false)
 
+    const [search, setSearch] = useState('')
+
     const countries = getCountries()
+
+    const filteredCountries = useMemo(() => {
+        const q = search.trim().toLowerCase().replace(/^\+/, '')
+        if (!q) return countries
+        return countries.filter(
+            (code) =>
+                (en[code] || '').toLowerCase().includes(q) ||
+                code.toLowerCase().includes(q) ||
+                getCountryCallingCode(code).startsWith(q),
+        )
+    }, [countries, search])
 
     const _handleChange = (value) => {
         if (!_.isEmpty(ctx.__value) && isUseHook) {
@@ -93,7 +108,10 @@ const FormPhone = (props: FormInputProps & {
                                 ? underlineReset
                                 : { borderRadius: '7px 0 0 7px' }
                         }
-                        onClick={() => setOpen(!open)}>
+                        onClick={() => {
+                            setOpen(!open)
+                            setSearch('')
+                        }}>
                         +{getCountryCallingCode(country)}
                     </button>
 
@@ -104,7 +122,30 @@ const FormPhone = (props: FormInputProps & {
                                 maxHeight: 250,
                                 overflowY: 'auto',
                             }}>
-                            {countries.map((code) => (
+                            <div
+                                className="px-2 pb-2"
+                                style={{
+                                    position: 'sticky',
+                                    top: 0,
+                                    background: '#fff',
+                                    zIndex: 1,
+                                }}>
+                                <input
+                                    type="text"
+                                    className="form-control form-control-sm form-input-no-focus"
+                                    placeholder="Search country"
+                                    value={search}
+                                    autoFocus
+                                    onChange={(e) => setSearch(e.target.value)}
+                                    onClick={(e) => e.stopPropagation()}
+                                />
+                            </div>
+                            {filteredCountries.length === 0 && (
+                                <div className="dropdown-item-text text-muted">
+                                    No country found
+                                </div>
+                            )}
+                            {filteredCountries.map((code) => (
                                 <button
                                     type="button"
                                     key={code}
@@ -112,6 +153,7 @@ const FormPhone = (props: FormInputProps & {
                                     onClick={() => {
                                         setCountry(code)
                                         setOpen(false)
+                                        setSearch('')
                                     }}>
                                     {en[code]} (+{getCountryCallingCode(code)})
                                 </button>
@@ -125,7 +167,7 @@ const FormPhone = (props: FormInputProps & {
                     international
                     value={dataValue}
                     onChange={(value) => _handleChange(value as Country)}
-                    className="form-control"
+                    className="form-control form-input-no-focus"
                     style={isUnderline ? underlineReset : undefined}
                     placeholder={placeholder || 'Phone number'}
                 />

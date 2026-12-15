@@ -40,6 +40,11 @@ interface FormDateRangeCalendarProps {
         minNights?: number | null
         maxNights?: number | null
     }
+    // harga per malam per tanggal -> { 'YYYY-MM-DD': 'A$440.8' }
+    prices?: Record<string, string>
+    // cek apakah data ketersediaan tanggal (YYYY-MM-DD) sudah dimuat.
+    // Selama belum, tanggal tampil "loading" dan tidak bisa dipilih.
+    isDateLoaded?: (date: string) => boolean
 }
 
 const startOfDay = (value: Date | moment.Moment) =>
@@ -73,6 +78,8 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
     onMonthChange,
     align = 'start',
     rules,
+    prices,
+    isDateLoaded,
 }) => {
     const ctx = useHookContextForm()
     const defaultId = useId()
@@ -185,8 +192,18 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
     const minNights = Number(rules?.minNights) > 0 ? Number(rules?.minNights) : 1
     const maxNights = Number(rules?.maxNights) > 0 ? Number(rules?.maxNights) : 0
 
-    // tanggal yang tidak bisa dipilih karena booked / aturan menginap
+    // tanggal yang benar-benar sudah dibooking -> satu-satunya yang dicoret.
+    // Batas check-out (booked pertama setelah check-in) tetap bisa dipilih
+    // sebagai check-out, jadi tidak dicoret saat memilih check-out.
     const _isBooked = (date: moment.Moment) => {
+        const key = date.format(KEY_FORMAT)
+        if (!unavailableDates?.has(key)) return false
+        return !(picking === 'end' && !!startKey && key === checkoutLimitKey)
+    }
+
+    // tanggal yang tidak bisa dipilih: booked / aturan menginap
+    // (aturan menginap hanya menonaktifkan, tidak mencoret)
+    const _isBlocked = (date: moment.Moment) => {
         const key = date.format(KEY_FORMAT)
 
         // sedang memilih check-out
@@ -207,8 +224,14 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
         )
     }
 
+    // data ketersediaan tanggal ini masih diambil
+    const _isLoading = (date: moment.Moment) =>
+        !!isDateLoaded &&
+        !_isDisabled(date) &&
+        !isDateLoaded(date.format(KEY_FORMAT))
+
     const _selectDate = (date: moment.Moment) => {
-        if (_isDisabled(date) || _isBooked(date)) return
+        if (_isDisabled(date) || _isBlocked(date) || _isLoading(date)) return
 
         // pilih check-in (atau klik sebelum check-in saat memilih check-out)
         if (picking === 'start' || !start || date.isBefore(start, 'day')) {
@@ -224,6 +247,14 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
         _emit(endName, date)
         setPicking('start')
         _close()
+    }
+
+    // hapus tanggal yang sudah dipilih -> mulai lagi dari check-in
+    const _clear = () => {
+        _emit(startName, null)
+        _emit(endName, null)
+        setPicking('start')
+        setHoverDate(null)
     }
 
     // range yang ditampilkan (termasuk preview saat hover memilih check-out)
@@ -244,8 +275,10 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
         const isBooked = _isBooked(date)
 
         return joinClassNameHelper('datepicker-cell day', {
-            disabled: !!_isDisabled(date) || isBooked,
+            disabled: !!_isDisabled(date),
             booked: isBooked,
+            blocked: !isBooked && _isBlocked(date),
+            loading: _isLoading(date),
             selected: !!(isStart || isEnd),
             'range-start': !!(isStart && rangeEnd),
             'range-end': !!(isEnd && start),
@@ -254,6 +287,22 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
                 !!(isEnd && picking === 'end' && hoverDate && !end),
         })
     }
+
+    // `isDateLoaded` diisi -> harga akan datang: sediakan tempatnya dari awal
+    // supaya tinggi popup tidak berubah saat data masuk
+    const hasPrices =
+        !!isDateLoaded || (!!prices && Object.keys(prices).length > 0)
+
+    // ada tanggal di bulan yang tampil yang datanya masih diambil
+    const isViewLoading =
+        !!isDateLoaded &&
+        Array.from({ length: monthCount }).some((_, i) => {
+            const month = viewMonth.clone().add(i, 'month')
+            return (
+                _isLoading(month.clone().startOf('month')) ||
+                _isLoading(month.clone().endOf('month').startOf('day'))
+            )
+        })
 
     const _renderMonth = (month: moment.Moment, index: number) => {
         const firstDay = month.clone().startOf('month')
@@ -336,13 +385,25 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
                                             picking === 'end' &&
                                             setHoverDate(
                                                 _isDisabled(date) ||
-                                                    _isBooked(date)
+                                                    _isBlocked(date) ||
+                                                    _isLoading(date)
                                                     ? null
                                                     : date,
                                             )
                                         }
                                         onClick={() => _selectDate(date)}>
-                                        {date.date()}
+                                        <span className="wp-range-calendar-day">
+                                            {date.date()}
+                                        </span>
+                                        {hasPrices ? (
+                                            <span className="wp-range-calendar-price">
+                                                {(!_isDisabled(date) &&
+                                                    prices?.[
+                                                        date.format(KEY_FORMAT)
+                                                    ]) ||
+                                                    ''}
+                                            </span>
+                                        ) : null}
                                     </span>
                                 )
                             })}
@@ -417,6 +478,7 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
                     className={joinClassNameHelper(
                         'datepicker datepicker-dropdown active wp-range-calendar-popup',
                         {
+                            'wp-range-calendar-has-price': hasPrices,
                             'datepicker-orient-top': isTop,
                             'wp-range-calendar-popup-end': align === 'end',
                         },
@@ -429,6 +491,23 @@ const FormDateRangeCalendar: FC<FormDateRangeCalendarProps> = ({
                                     i,
                                 ),
                             )}
+                        </div>
+
+                        <div className="wp-range-calendar-footer">
+                            <span className="wp-range-calendar-note">
+                                {isViewLoading
+                                    ? 'Checking availability...'
+                                    : minNights > 1
+                                      ? `Minimum stay ${minNights} nights`
+                                      : ''}
+                            </span>
+                            <button
+                                type="button"
+                                className="wp-range-calendar-clear"
+                                disabled={!start && !end}
+                                onClick={_clear}>
+                                Clear Dates
+                            </button>
                         </div>
                     </div>
                 </div>
