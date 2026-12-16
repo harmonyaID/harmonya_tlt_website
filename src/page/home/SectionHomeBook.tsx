@@ -41,9 +41,13 @@ const SectionHomeBook = ({
                                 <div className="container position-relative z-1">
                                     <div className="row justify-content-center">
                                         <div className="col text-center text-white">
-                                            <div className="vstack gap-3">
-                                                <p className="fs-20 mb-5 font-tt-drugs text-uppercase fw-light">
-                                                    Limited Offers
+                                            <div className="vstack gap-2">
+                                                <p className="fs-20 mb-4 pb-1 font-tt-drugs text-uppercase fw-light">
+                                                    {items &&
+                                                    items[index] &&
+                                                    items[index]?.label
+                                                        ? items[index]?.label
+                                                        : 'Limited Offers'}
                                                 </p>
                                                 <p className="fs-48 font-tt-drugs mb-0">
                                                     {vm.title}
@@ -55,7 +59,7 @@ const SectionHomeBook = ({
                                                     />
                                                 </div>
 
-                                                <div className="mt-5">
+                                                <div className="mt-4">
                                                     <BtnLinkPrimary
                                                         className="rounded-pill text-uppercase fs-14"
                                                         isIconArrow
