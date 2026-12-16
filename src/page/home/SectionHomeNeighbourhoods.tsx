@@ -27,7 +27,7 @@ const SectionHomeNeighbourhoods = ({ content = {} }: PropsSectionContent) => {
                                     className="w-100 vstack gap-3 text-grey-200 wp-hover-image"
                                     href={vm.buttonLink || '#'}>
                                     <WrapImageHoverOverlay
-                                        className="section-blog-banner-reel"
+                                        className="section-blog-banner-reel h-580-px"
                                         contentOverlay={
                                             <div className="h-100 w-100 d-flex justify-content-center align-items-center">
                                                 <BtnBasic className="btn-outline-white rounded-pill">

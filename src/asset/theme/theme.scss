@@ -464,6 +464,10 @@ a {text-decoration: none;}
   position: relative;
   overflow: hidden;
   @extend .img-cover-general;
+
+  &.h-580-px {
+    height: 520px;
+  }
 }
 
 
