@@ -8,8 +8,7 @@ import { slugify } from '@/helper/slugify.helper'
 import { PropertyAccommodationItem } from '@/page/property/hook/usePropertyAccommodation'
 
 const formatPrice = (price?: number | null, currency?: string | null) => {
-    if (price === null || price === undefined || !(Number(price) > 0))
-        return ''
+    if (price === null || price === undefined || !(Number(price) > 0)) return ''
     try {
         return new Intl.NumberFormat('en-US', {
             style: 'currency',
@@ -90,25 +89,25 @@ const PropertyAccommodation = ({
                                             ) : null}
                                         </div>
 
-                                        <div className="hstack gap-2 flex-wrap">
-                                            {/* maksimal 3 tag, sisanya "N+" */}
-                                            {item.tags.slice(0, 3).map((tag) => (
-                                                <span
-                                                    key={tag}
-                                                    className="border border-grey-200 px-2 fs-12">
-                                                    {tag}
-                                                </span>
-                                            ))}
-                                            {item.tags.length > 3 ? (
-                                                <span
-                                                    title={item.tags
-                                                        .slice(3)
-                                                        .join(', ')}
-                                                    className="border border-grey-200 px-2 fs-12">
-                                                    {item.tags.length - 3}+
-                                                </span>
-                                            ) : null}
-                                        </div>
+                                        {/*<div className="hstack gap-2 flex-wrap">*/}
+                                        {/*    /!* maksimal 3 tag, sisanya "N+" *!/*/}
+                                        {/*    {item.tags.slice(0, 3).map((tag) => (*/}
+                                        {/*        <span*/}
+                                        {/*            key={tag}*/}
+                                        {/*            className="border border-grey-200 px-2 fs-12">*/}
+                                        {/*            {tag}*/}
+                                        {/*        </span>*/}
+                                        {/*    ))}*/}
+                                        {/*    {item.tags.length > 3 ? (*/}
+                                        {/*        <span*/}
+                                        {/*            title={item.tags*/}
+                                        {/*                .slice(3)*/}
+                                        {/*                .join(', ')}*/}
+                                        {/*            className="border border-grey-200 px-2 fs-12">*/}
+                                        {/*            {item.tags.length - 3}+*/}
+                                        {/*        </span>*/}
+                                        {/*    ) : null}*/}
+                                        {/*</div>*/}
                                     </div>
 
                                     {price ? (

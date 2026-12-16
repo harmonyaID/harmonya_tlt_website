@@ -35,3 +35,80 @@
   }
 }
 
+
+// ---------- Tombol Share & Ask Question (card booking) ----------
+.property-booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  .btn {
+    flex: 1 1 8.5rem;
+    white-space: nowrap;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+
+  svg {
+    flex: none;
+
+    // ikon mengikuti warna teks tombol (putih saat hover / tombol penuh)
+    [stroke] {
+      stroke: currentColor;
+    }
+  }
+}
+
+// form inquiry tidak tertutup navbar saat di-scroll dari tombol Ask Question
+.property-inquiry-section {
+  scroll-margin-top: 5rem;
+}
+
+// ---------- Modal share property ----------
+.modal-property-share {
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem 0.5rem;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.25rem;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--bs-grey-300);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--bs-neutral-100, #f3f4f6);
+      color: var(--bs-grey-200);
+    }
+  }
+
+  &__copy {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 0.375rem 0.375rem 0.375rem 1rem;
+    border: 1px solid var(--bs-neutral-200, #e5e7eb);
+    border-radius: 50rem;
+  }
+
+  &__url {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: normal;
+    font-size: 0.8125rem;
+    color: var(--bs-grey-300);
+  }
+}
