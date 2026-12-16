@@ -39,7 +39,8 @@ const PaymentSummary = ({
 }) => {
     if (!booking) return null
     const money = (v: number) => formatMoney(v, booking.currency)
-    const hasExtra = booking.fees > 0 || booking.taxes > 0
+    const discount = booking.discount || 0
+    const hasExtra = booking.fees > 0 || booking.taxes > 0 || discount > 0
 
     return (
         <div className="p-4 border border-neutral-200 rounded-4">
@@ -70,6 +71,17 @@ const PaymentSummary = ({
 
                 {hasExtra ? (
                     <div className="vstack gap-2">
+                        {discount > 0 ? (
+                            <div className="d-flex justify-content-between fs-12 text-primary">
+                                <span className="text-uppercase fw-600">
+                                    Promo
+                                    {booking.couponCode
+                                        ? ` (${booking.couponCode})`
+                                        : ''}
+                                </span>
+                                <span>-{money(discount)}</span>
+                            </div>
+                        ) : null}
                         {booking.fees > 0 ? (
                             <div className="d-flex justify-content-between fs-12 text-grey-300">
                                 <span className="text-uppercase fw-600 text-grey-200">
