@@ -57,6 +57,7 @@ const usePropertyVariantBooking = (
         fromDate: '',
         toDate: '',
         guest: '',
+        couponCode: '',
     })
     const [booking, setBooking] = useState<GuestyBooking | null>(null)
     const [error, setError] = useState('')
@@ -147,6 +148,7 @@ const usePropertyVariantBooking = (
         const checkIn = formatDateOnly(formRequest.fromDate)
         const checkOut = formatDateOnly(formRequest.toDate)
         const guests = Number(formRequest.guest) || 0
+        const couponCode = formRequest.couponCode.trim()
 
         if (isSelectVariant && !selectedVariant)
             return setError('Please select a property first.')
@@ -170,7 +172,8 @@ const usePropertyVariantBooking = (
             checkOutDateLocalized: checkOut,
             guestsCount: guests,
             source: '',
-            couponCode: '',
+            // kode promo (coupon Guesty) hanya dikirim bila diisi
+            ...(couponCode ? { couponCode } : {}),
         })
             .then((res) => {
                 const result = parseQuote(res?.data, {
@@ -179,6 +182,7 @@ const usePropertyVariantBooking = (
                     guests,
                     checkIn,
                     checkOut,
+                    couponCode,
                 })
                 if (!result)
                     setError('These dates are not available for booking.')
@@ -191,6 +195,12 @@ const usePropertyVariantBooking = (
                     })
             })
             .catch((err) => {
+                // kode promo salah / tidak berlaku untuk property & tanggal ini
+                if (err?.response?.data?.error?.code === 'ERR_COUPON_NOT_VALID')
+                    return setError(
+                        `Promo code "${couponCode}" is not valid for this property or these dates.`,
+                    )
+
                 setError(
                     err?.response?.data?.error?.message ||
                         err?.response?.data?.message ||
