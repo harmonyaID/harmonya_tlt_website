@@ -43,8 +43,11 @@ const SectionHomeBook = ({
                                         <div className="col text-center text-white">
                                             <div className="vstack gap-2">
                                                 <p className="fs-20 mb-4 pb-1 font-tt-drugs text-uppercase fw-light">
-                                                    {items[index].label ||
-                                                        'Limited Offers'}
+                                                    {items &&
+                                                    items[index] &&
+                                                    items[index]?.label
+                                                        ? items[index]?.label
+                                                        : 'Limited Offers'}
                                                 </p>
                                                 <p className="fs-48 font-tt-drugs mb-0">
                                                     {vm.title}
