@@ -279,6 +279,7 @@ const usePaymentBook = () => {
                 guests: booking.guests,
                 checkIn: booking.checkIn,
                 checkOut: booking.checkOut,
+                couponCode: booking.couponCode,
             })
             if (!latest) throw new Error('These dates are no longer available.')
             const amount = Math.round(latest.total * 100) / 100
