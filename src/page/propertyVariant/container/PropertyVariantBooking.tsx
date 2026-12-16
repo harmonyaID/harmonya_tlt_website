@@ -16,6 +16,7 @@ import FormSelectOption from '@/component/form/FormSelectOption'
 import useGuestyBookedDates from '@/page/propertyVariant/hook/useGuestyBookedDates.hook'
 import { formatMoney } from '@/helper/guestyBooking.helper'
 import BookingPayInfo from '@/page/payment/component/BookingPayInfo'
+import PropertyBookingActions from '@/page/propertyVariant/component/PropertyBookingActions'
 
 const LabelForm = ({ children }: { children?: ReactNode }) => (
     <p className="fs-14 text-neutral-500 mb-2 font-tt-drugs text-uppercase fw-500">
@@ -328,23 +329,13 @@ const PropertyVariantBooking = ({
 
                 <hr />
 
-                <div className="row g-2">
-                    <div className="col-lg-6 col-md-12">
-                        <BtnPrimary
-                            type="button"
-                            className="rounded-pill w-100">
-                            SHARE
-                        </BtnPrimary>
-                    </div>
-                    <div className="col-lg-6 col-md-12">
-                        <BtnPrimary
-                            type="button"
-                            className="rounded-pill w-100"
-                            isOutline>
-                            ASK QUESTION
-                        </BtnPrimary>
-                    </div>
-                </div>
+                <PropertyBookingActions
+                    title={
+                        propertyVariant?.nickname ||
+                        propertyVariant?.name ||
+                        title
+                    }
+                />
             </div>
         </>
     )
