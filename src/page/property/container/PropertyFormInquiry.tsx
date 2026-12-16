@@ -4,6 +4,7 @@ import FormInput from '@/component/form/FormInput'
 import FormTextArea from '@/component/form/FormTextarea'
 import { BtnPrimary } from '@/component/general/Button'
 import FormWrap from '@/component/wrapping/Form.wrap'
+import { PROPERTY_INQUIRY_SECTION_ID } from '@/page/propertyVariant/component/PropertyBookingActions'
 
 const PropertyFormInquiry = ({
     propertyId = '',
@@ -14,7 +15,9 @@ const PropertyFormInquiry = ({
         usePropertyFormInquiryHook(propertyId)
 
     return (
-        <section className="section-space-small bg-neutral-100">
+        <section
+            id={PROPERTY_INQUIRY_SECTION_ID}
+            className="section-space-small bg-neutral-100 property-inquiry-section">
             <div className="container">
                 <div className="row justify-content-center">
                     <div className="col-lg-6 col-md-9">
