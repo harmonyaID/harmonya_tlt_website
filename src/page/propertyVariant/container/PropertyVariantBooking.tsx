@@ -215,6 +215,15 @@ const PropertyVariantBooking = ({
                                     value={formRequest.guest}
                                 />
                             </div>
+                            <div className="border-bottomP pb-0">
+                                <LabelForm>Promo Code</LabelForm>
+                                <FormInput
+                                    name="couponCode"
+                                    placeholder="Enter promo code (optional)"
+                                    className="form-property"
+                                    value={formRequest.couponCode}
+                                />
+                            </div>
                         </div>
                     </WrapFormContext>
 
@@ -253,6 +262,23 @@ const PropertyVariantBooking = ({
                                 )}
                             </span>
                         </div>
+                        {booking.discount ? (
+                            <div className="d-flex justify-content-between fs-14 text-primary">
+                                <span>
+                                    Promo
+                                    {booking.couponCode
+                                        ? ` (${booking.couponCode})`
+                                        : ''}
+                                </span>
+                                <span>
+                                    -
+                                    {formatMoney(
+                                        booking.discount,
+                                        booking.currency,
+                                    )}
+                                </span>
+                            </div>
+                        ) : null}
                         {booking.fees > 0 ? (
                             <div className="d-flex justify-content-between fs-14 text-grey-300">
                                 <span>Fees</span>
