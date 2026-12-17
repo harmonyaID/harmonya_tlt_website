@@ -127,7 +127,7 @@ const SectionBlogDetail = ({ detail = {} }: { detail?: any }) => {
                                     html={detail?.content || ''}
                                 />
 
-                                {detail.properties?.length && (
+                                {detail.properties?.length ? (
                                     <div className="vstack gap-3">
                                         <h1 className="fs-32 font-tt-drugs">
                                             Where to Stay{' '}
@@ -288,7 +288,7 @@ const SectionBlogDetail = ({ detail = {} }: { detail?: any }) => {
                                             })}
                                         </div>
                                     </div>
-                                )}
+                                ) : null}
                             </SectionContent>
 
                             <div className="row gx-3 gy-4 pt-5 align-items-center justify-content-between text-grey-500">
