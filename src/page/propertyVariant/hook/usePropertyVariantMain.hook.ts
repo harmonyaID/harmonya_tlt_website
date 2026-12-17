@@ -34,7 +34,7 @@ const usePropertyVariantMainHook = (query: QueryParams = {}) => {
         limit: 30,
         bathroom: '',
         bedroom: '',
-        typeId: '',
+        typeId: [] as string[], // Property type (multi, checkbox)
         amenitiesId: '',
     })
 
@@ -46,9 +46,12 @@ const usePropertyVariantMainHook = (query: QueryParams = {}) => {
 
     const _filterParams = ({ bathroom, bedroom, ...passSearch }: any = {}) => ({
         ...passSearch,
-        ...(bathroom ? { bathroomMax: bathroom, bathroomMin: 0 } : {}),
-        ...(bedroom ? { bedroomMax: bedroom, bedroomMin: 0 } : {}),
-        propertyTypeIds: _handleParamSearch(passSearch?.typeId),
+        // jumlah persis: min = max = nilai yang dipilih
+        ...(bathroom ? { bathroomMax: bathroom, bathroomMin: bathroom } : {}),
+        ...(bedroom ? { bedroomMax: bedroom, bedroomMin: bedroom } : {}),
+        propertyTypeIds: Array.isArray(passSearch?.typeId)
+            ? passSearch.typeId
+            : _handleParamSearch(passSearch?.typeId),
         tagIds: _handleParamSearch(tagId),
         amenitiesCategoryIds: _handleParamSearch(passSearch?.amenitiesId),
     })

@@ -14,7 +14,7 @@ const usePropertyList = () => {
         limit: 30,
         bathroom: '',
         bedroom: '',
-        typeId: '',
+        typeId: [] as string[], // Property type (multi, checkbox)
         tagId: [] as string[], // Collection (multi)
         amenitiesId: '',
     })
@@ -35,7 +35,9 @@ const usePropertyList = () => {
             ...rest,
             ...(bathroom ? { bathroomMax: bathroom, bathroomMin: bathroom } : {}),
             ...(bedroom ? { bedroomMax: bedroom, bedroomMin: bedroom } : {}),
-            propertyTypeIds: _handleParamSearch(passSearch?.typeId),
+            propertyTypeIds: Array.isArray(passSearch?.typeId)
+                ? passSearch.typeId
+                : _handleParamSearch(passSearch?.typeId),
             // Collection = property tag
             tagIds: passSearch?.tagId || [],
             amenitiesCategoryIds: _handleParamSearch(passSearch?.amenitiesId),
@@ -81,7 +83,7 @@ const usePropertyList = () => {
         const { typeId, tagIds } = getPropertyStayFilter()
         const hasFilter = !!typeId || tagIds.length > 0
         const initial = hasFilter
-            ? { ...search, typeId, tagId: tagIds }
+            ? { ...search, typeId: typeId ? [typeId] : [], tagId: tagIds }
             : search
 
         if (hasFilter) {
