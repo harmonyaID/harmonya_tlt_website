@@ -30,7 +30,7 @@ import PropertyFormSelectBedRooms from '@/page/property/component/PropertyFormSe
 import { WrapFormContext } from '@/context/Form.Context'
 import PropertyFormSelectBathRoom from '@/page/property/component/PropertyFormSelectBathRoom'
 import { countTotalBeds } from '@/helper/count.helper'
-import PropertyFormSelectTreeType from '@/page/property/component/PropertyFormSelectTreeType'
+import PropertyFormCheckType from '@/page/property/component/PropertyFormCheckType'
 import PropertyFormSelectTag from '@/page/property/component/PropertyFormSelectTag'
 import PropertyFormSelectAmenities from '@/page/property/component/PropertyFormSelectAmenities'
 import ValidImage from '@/component/general/ValidImage'
@@ -143,7 +143,7 @@ const SectionListProperty = () => {
                                     actions={{
                                         change: _handleChange,
                                     }}>
-                                    <PropertyFormSelectTreeType />
+                                    <PropertyFormCheckType />
                                     <PropertyFormSelectTag />
                                     <PropertyFormSelectBedRooms
                                         value={search.bedroom}

@@ -25,7 +25,7 @@ const PaymentFormGuest = ({
 
         <div className="vstack gap-3">
             <FormInput
-                label="First name"
+                label="Full name"
                 placeholder="Full Name"
                 name="firstName"
                 required

@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation'
 import { SectionTitle } from '@/component/text/Heading'
 import IconFilter from '@/component/icon/IconFilter'
 import { WrapFormContext } from '@/context/Form.Context'
-import PropertyFormSelectTreeType from '@/page/property/component/PropertyFormSelectTreeType'
+import PropertyFormCheckType from '@/page/property/component/PropertyFormCheckType'
 import PropertyFormSelectBedRooms from '@/page/property/component/PropertyFormSelectBedRooms'
 import PropertyFormSelectBathRoom from '@/page/property/component/PropertyFormSelectBathRoom'
 import PropertyFormSelectAmenities from '@/page/property/component/PropertyFormSelectAmenities'
@@ -80,7 +80,7 @@ const PropertyVariantMain = ({
                                     actions={{
                                         change: _handleChange,
                                     }}>
-                                    <PropertyFormSelectTreeType />
+                                    <PropertyFormCheckType />
                                     <PropertyFormSelectBedRooms
                                         value={search.bedroom}
                                     />
