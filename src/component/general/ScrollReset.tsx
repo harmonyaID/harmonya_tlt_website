@@ -14,8 +14,47 @@ const ScrollReset = ({
     const ref = useRef(null)
 
     useEffect(() => {
-        // window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+        // link anchor (mis. /#neighbourhoods): jangan kembali ke atas,
+        // gulung ke section tujuannya
+        let hash = ''
+        try {
+            hash = decodeURIComponent(window.location.hash.slice(1))
+        } catch {}
+
+        if (!hash) {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+            return
+        }
+
+        // diulang beberapa kali: tinggi halaman masih berubah saat gambar /
+        // konten selesai dimuat. Berhenti begitu pengunjung menggulung sendiri
+        let isCancelled = false
+        const cancel = () => {
+            isCancelled = true
+        }
+        const scrollToHash = () => {
+            if (isCancelled) return
+            const target = document.getElementById(hash)
+            if (target)
+                target.scrollIntoView({ behavior: 'instant', block: 'start' })
+            else window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+        }
+
+        scrollToHash()
+        const timers = [300, 1000, 2000].map((ms) =>
+            setTimeout(scrollToHash, ms),
+        )
+        window.addEventListener('wheel', cancel, { passive: true })
+        window.addEventListener('touchmove', cancel, { passive: true })
+        window.addEventListener('keydown', cancel)
+
+        return () => {
+            cancel()
+            timers.forEach(clearTimeout)
+            window.removeEventListener('wheel', cancel)
+            window.removeEventListener('touchmove', cancel)
+            window.removeEventListener('keydown', cancel)
+        }
     }, [pathname])
 
     return (

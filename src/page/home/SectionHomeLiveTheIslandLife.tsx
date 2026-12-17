@@ -107,11 +107,13 @@ const SectionHomeLiveTheIslandLife = ({
                                                     dataElement.buttonLink ||
                                                     '#'
                                                 }
-                                                // simpan filter Type untuk halaman stay
-                                                // (tanpa propertyTypeId -> dikosongkan)
+                                                // simpan filter Type + Collection (param
+                                                // `tags` item) untuk halaman stay;
+                                                // tanpa nilai -> dikosongkan
                                                 onClick={() =>
                                                     setPropertyStayFilter(
                                                         dataElement.propertyTypeId,
+                                                        dataElement.tags,
                                                     )
                                                 }>
                                                 <WrapImageHoverOverlay
