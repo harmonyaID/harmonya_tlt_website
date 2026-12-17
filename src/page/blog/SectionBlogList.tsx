@@ -21,6 +21,34 @@ import { useState } from 'react'
 import { BtnBasic } from '@/component/general/Button'
 
 const CATEGORY_LIMIT = 4
+const CARD_CATEGORY_LIMIT = 3
+
+const CategoryBadge = ({
+    children,
+    title,
+    truncate = false,
+}: {
+    children: React.ReactNode
+    title?: string
+    truncate?: boolean
+}) => (
+    <div
+        title={title}
+        className={joinClassNameHelper(
+            'badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2',
+            truncate ? 'text-truncate' : '',
+        )}
+        style={{
+            background: '#EBF7F6',
+            border: '1px solid #98C9C9',
+            color: '#555555',
+            minWidth: 0,
+            maxWidth: truncate ? 140 : undefined,
+            flexShrink: truncate ? 1 : 0,
+        }}>
+        {children}
+    </div>
+)
 
 const SectionBlogList = () => {
     const [isLimit, setIsLimit] = useState(true)
@@ -141,23 +169,47 @@ const SectionBlogList = () => {
                                                           {vm.title}
                                                       </p>
 
-                                                      <div className="hstack gap-3 flex-wrap">
-                                                          {vm.categories?.map(
-                                                              (cat) => (
-                                                                  <div
+                                                      <div className="hstack gap-2 flex-wrap">
+                                                          {vm.categories
+                                                              ?.slice(
+                                                                  0,
+                                                                  CARD_CATEGORY_LIMIT,
+                                                              )
+                                                              .map((cat) => (
+                                                                  <CategoryBadge
                                                                       key={
                                                                           cat.id
                                                                       }
-                                                                      className="badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2"
-                                                                      style={{
-                                                                          background:
-                                                                              '#EBF7F6',
-                                                                          border: '1px solid #98C9C9',
-                                                                          color: '#555555',
-                                                                      }}>
+                                                                      title={
+                                                                          cat.name
+                                                                      }
+                                                                      truncate>
                                                                       {cat.name}
-                                                                  </div>
-                                                              ),
+                                                                  </CategoryBadge>
+                                                              ))}
+                                                          {vm.categories
+                                                              ?.length >
+                                                              CARD_CATEGORY_LIMIT && (
+                                                              <CategoryBadge
+                                                                  title={vm.categories
+                                                                      .slice(
+                                                                          CARD_CATEGORY_LIMIT,
+                                                                      )
+                                                                      .map(
+                                                                          (
+                                                                              cat,
+                                                                          ) =>
+                                                                              cat.name,
+                                                                      )
+                                                                      .join(
+                                                                          ', ',
+                                                                      )}>
+                                                                  +
+                                                                  {vm
+                                                                      .categories
+                                                                      .length -
+                                                                      CARD_CATEGORY_LIMIT}
+                                                              </CategoryBadge>
                                                           )}
                                                       </div>
 
