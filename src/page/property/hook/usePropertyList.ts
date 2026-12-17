@@ -76,11 +76,15 @@ const usePropertyList = () => {
     }
 
     useEffect(() => {
-        // filter Type dari home (sessionStorage), tanpa nilai -> tidak difilter
-        const typeId = getPropertyStayFilter()
-        const initial = typeId ? { ...search, typeId } : search
+        // filter Type / Collection (tags) dari home (sessionStorage),
+        // tanpa nilai -> tidak difilter
+        const { typeId, tagIds } = getPropertyStayFilter()
+        const hasFilter = !!typeId || tagIds.length > 0
+        const initial = hasFilter
+            ? { ...search, typeId, tagId: tagIds }
+            : search
 
-        if (typeId) {
+        if (hasFilter) {
             setSearch(initial)
             setIsPrefilled(true)
         }

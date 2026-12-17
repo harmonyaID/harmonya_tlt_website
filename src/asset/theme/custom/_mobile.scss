@@ -292,3 +292,13 @@
     .pm-team-photo { height: 220px; }
   }
 }
+
+// section tujuan link anchor (mis. /#neighbourhoods): judul tidak tertutup
+// navbar yang menempel di atas
+.section-anchor {
+  scroll-margin-top: 5.5rem;
+
+  @include media-breakpoint-down(lg) {
+    scroll-margin-top: 4rem;
+  }
+}

@@ -12,7 +12,10 @@ const SectionHomeNeighbourhoods = ({ content = {} }: PropsSectionContent) => {
     const contentItems = content?.items || []
     console.log('contentItems', contentItems)
     return (
-        <section className="section-space-small overflow-hidden">
+        <section
+            // anchor menu navbar: /#neighbourhoods
+            id="neighbourhoods"
+            className="section-space-small overflow-hidden section-anchor">
             <div className="container">
                 <RenderHtml
                     className="wp-general-content-head-and-desc"
