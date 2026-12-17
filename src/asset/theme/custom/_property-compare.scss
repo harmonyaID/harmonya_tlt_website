@@ -25,6 +25,66 @@
     }
 }
 
+// Property type: checkbox Villa / Resort (bisa pilih lebih dari satu)
+.property-filter-type {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 34px;
+
+    @include media-breakpoint-up(lg) {
+        margin-right: 0;
+    }
+}
+
+.property-filter-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: #626262;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    cursor: pointer;
+    user-select: none;
+
+    input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    &__box {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        border: 1px solid #555555;
+        border-radius: 2px;
+        background: #ffffff center / 12px 12px no-repeat;
+        transition:
+            background-color 0.15s ease,
+            border-color 0.15s ease;
+    }
+
+    &:hover &__box {
+        border-color: #138f8f;
+    }
+
+    input:checked + &__box {
+        border-color: #0f7373;
+        background-color: #00a79c;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 6.2l2.6 2.6L10 3.2' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E");
+    }
+
+    input:focus-visible + &__box {
+        outline: 2px solid #138f8f;
+        outline-offset: 2px;
+    }
+}
+
 // garis pemisah setinggi pill
 .property-filter-divider {
     display: block;
