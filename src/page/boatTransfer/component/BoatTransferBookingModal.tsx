@@ -143,7 +143,6 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
         createBoatContactForm(formRequest)
             .then((res) => {
                 if (isSuccess(res)) {
-                    actionModal(MDBoatTransferBooking, true)
 
                     pushToDataLayer({
                         event: GTM_BOAT_BOOKED + boat?.seo?.slug,
@@ -152,6 +151,8 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                     })
 
                     router.push(THANK_YOU_BOAT)
+
+                    actionModal(MDBoatTransferBooking, true)
                 }
             })
             .finally(() => setIsLoading(false))
