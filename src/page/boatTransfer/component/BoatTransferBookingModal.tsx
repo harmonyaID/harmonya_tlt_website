@@ -143,7 +143,6 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
         createBoatContactForm(formRequest)
             .then((res) => {
                 if (isSuccess(res)) {
-                    actionModal(MDBoatTransferBooking, true)
 
                     pushToDataLayer({
                         event: GTM_BOAT_BOOKED + boat?.seo?.slug,
@@ -152,6 +151,8 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                     })
 
                     router.push(THANK_YOU_BOAT)
+
+                    actionModal(MDBoatTransferBooking, true)
                 }
             })
             .finally(() => setIsLoading(false))
@@ -176,6 +177,8 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
     }
 
     useEffect(() => {
+        router.prefetch(THANK_YOU_BOAT)
+
         if (!boatId) return
 
         const fetchDetail = async () => {
@@ -295,25 +298,37 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                 label="route"
                                                                 required
                                                             />
-                                                            <div className="border rounded-3 py-2 hstack justify-content-between align-items-center px-3">
-                                                                <div>
+                                                            <div className="border rounded-3 py-2 hstack justify-content-between align-items-center px-3 gap-3">
+                                                                <div
+                                                                    style={{
+                                                                        flex: '1 1 0',
+                                                                        minWidth: 0,
+                                                                    }}>
                                                                     <p className="text-uppercase fw-light fs-16 m-0">
                                                                         From
                                                                     </p>
-                                                                    <p className="fw-medium fs-16 m-0">
-                                                                        {
+                                                                    <p
+                                                                        className="fw-medium fs-16 m-0 text-hover-full"
+                                                                        data-full={
                                                                             formRequest.fromLocation
-                                                                        }
+                                                                        }>
+                                                                        <span>
+                                                                            {
+                                                                                formRequest.fromLocation
+                                                                            }
+                                                                        </span>
                                                                     </p>
                                                                 </div>
                                                                 <div
                                                                     onClick={
                                                                         _handleChangeSchedule
                                                                     }
-                                                                    className="rounded-circle hstack justify-content-center align-items-center"
+                                                                    className="rounded-circle hstack justify-content-center align-items-center flex-shrink-0"
                                                                     style={{
                                                                         width: '40px',
                                                                         height: '40px',
+                                                                        marginInline:
+                                                                            '40px',
                                                                         background:
                                                                             '#EBF7F6',
                                                                         border: '1px solid #98C9C9',
@@ -332,14 +347,24 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                         />
                                                                     </svg>
                                                                 </div>
-                                                                <div>
+                                                                <div
+                                                                    style={{
+                                                                        flex: '1 1 0',
+                                                                        minWidth: 0,
+                                                                    }}>
                                                                     <p className="text-uppercase fw-light fs-16 m-0">
                                                                         To
                                                                     </p>
-                                                                    <p className="fw-medium fs-16 m-0">
-                                                                        {
+                                                                    <p
+                                                                        className="fw-medium fs-16 m-0 text-hover-full"
+                                                                        data-full={
                                                                             formRequest.toLocation
-                                                                        }
+                                                                        }>
+                                                                        <span>
+                                                                            {
+                                                                                formRequest.toLocation
+                                                                            }
+                                                                        </span>
                                                                     </p>
                                                                 </div>
                                                             </div>

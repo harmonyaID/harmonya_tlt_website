@@ -136,6 +136,8 @@ const usePropertyVariantBookingBookeasy = (propertyVariant: any) => {
     }
 
     useEffect(() => {
+        router.prefetch(THANK_YOU_BOOKEASY)
+
         if (propertyVariant) {
             setFormRequest((prev) => ({
                 ...prev,

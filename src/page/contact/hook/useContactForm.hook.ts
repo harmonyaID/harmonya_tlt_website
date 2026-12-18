@@ -1,5 +1,5 @@
 'use client'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import useNestedFormHook from '@/hook/base/useNestedForm.hook'
 import { addFormContact } from '@/service/api/contact.api'
 import { isSuccess } from '@/helper/base/condition.helper'
@@ -70,6 +70,10 @@ const useContactFormHook = () => {
                 })
         }
     }
+
+    useEffect(() => {
+        router.prefetch(THANK_YOU_CONTACT)
+    }, [])
 
     return {
         formRequest,

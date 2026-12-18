@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import PhoneInput, {
     Country,
     getCountries,
@@ -61,6 +61,18 @@ const FormPhone = (
     } = props
 
     const [country, setCountry] = useState<Country>(defaultCountry)
+
+    // Local value keeps the library's input stable; a stale prop while typing
+    // fast makes its internal effects ping-pong (max update depth exceeded).
+    const [phone, setPhone] = useState(dataValue)
+    const lastEmitted = useRef(dataValue)
+
+    useEffect(() => {
+        if (dataValue !== lastEmitted.current) {
+            lastEmitted.current = dataValue
+            setPhone(dataValue)
+        }
+    }, [dataValue])
     const [open, setOpen] = useState(false)
 
     const [search, setSearch] = useState('')
@@ -79,10 +91,14 @@ const FormPhone = (
     }, [countries, search])
 
     const _handleChange = (value) => {
+        if (value === lastEmitted.current) return
+        lastEmitted.current = value
+        setPhone(value)
+
         if (!_.isEmpty(ctx.__value) && isUseHook) {
             ctx.__handleChange(name, value)
         } else {
-            actions?.onChange?.(props.name, props.value)
+            actions?.onChange?.(props.name, value)
         }
     }
 
@@ -165,7 +181,7 @@ const FormPhone = (
                 <PhoneNumberInput
                     country={country}
                     international
-                    value={dataValue}
+                    value={phone}
                     onChange={(value) => _handleChange(value as Country)}
                     className="form-control form-input-no-focus"
                     style={isUnderline ? underlineReset : undefined}

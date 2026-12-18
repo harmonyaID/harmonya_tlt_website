@@ -173,3 +173,30 @@
 .modal-boat-transfer-booking::-webkit-scrollbar-track {
   background: #f1f1f1;
 }
+
+// Long text: ellipsis at rest, full text wraps in an overlay on hover
+// (overlay is absolute, so the layout size never changes). Needs data-full.
+.text-hover-full {
+  position: relative;
+
+  > span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:hover::after {
+    content: attr(data-full);
+    position: absolute;
+    top: -4px;
+    left: -8px;
+    right: -8px;
+    z-index: 10;
+    padding: 4px 8px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    overflow-wrap: anywhere;
+  }
+}
