@@ -177,6 +177,8 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
     }
 
     useEffect(() => {
+        router.prefetch(THANK_YOU_BOAT)
+
         if (!boatId) return
 
         const fetchDetail = async () => {
