@@ -23,6 +23,27 @@ export const GTM_PROPERTY_VARIENAT_GUESTY_BEGIN_BOOKING =
 export const GTM_PROPERTY_VARIENAT_GUESTY_BOOKED =
     'property.variant.guesty.booked.'
 
+// Tahapan booking Guesty (setelah prefix property di atas, sebelum slug):
+//   property.guesty.<action>.<slug> / property.variant.guesty.<action>.<slug>
+// urutan funnel: begin.booking -> check.availability -> available /
+// unavailable -> book.now -> payment.view -> payment.submit ->
+// payment.failed (bila gagal) -> booked
+export const GTM_GUESTY_PREFIX_PROPERTY = 'property.guesty.'
+export const GTM_GUESTY_PREFIX_PROPERTY_VARIANT = 'property.variant.guesty.'
+export const GTM_GUESTY_ACTION_CHECK_AVAILABILITY = 'check.availability'
+export const GTM_GUESTY_ACTION_AVAILABLE = 'available'
+export const GTM_GUESTY_ACTION_UNAVAILABLE = 'unavailable'
+export const GTM_GUESTY_ACTION_BOOK_NOW = 'book.now'
+export const GTM_GUESTY_ACTION_PAYMENT_VIEW = 'payment.view'
+export const GTM_GUESTY_ACTION_PAYMENT_SUBMIT = 'payment.submit'
+export const GTM_GUESTY_ACTION_PAYMENT_FAILED = 'payment.failed'
+
+// Property Inquiry (form INQUIRY di detail property / property variant)
+// key event = prefix + slug property, mis. `property.inquiry.sent.villa-utopia`
+export const GTM_PROPERTY_INQUIRY_SENT = 'property.inquiry.sent.'
+export const GTM_PROPERTY_VARIENAT_INQUIRY_SENT =
+    'property.variant.inquiry.sent.'
+
 // Contact Form
 export const GTM_CONTACT_FORM_VIEW = 'contact.form.view'
 export const GTM_CONTACT_FORM_BEGIN_CONTACT = 'contact.form.begin.contact'

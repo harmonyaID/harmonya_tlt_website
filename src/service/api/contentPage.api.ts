@@ -1,6 +1,8 @@
 import {
     _shapeMethodGet,
     _shapeMethodGetSearch,
+    _shapeMethodGetSearchStrict,
+    _shapeMethodGetStrict,
     _shapeMethodPost,
 } from '@/service/api/@config/configAPIPublic'
 import {
@@ -28,6 +30,14 @@ export const getContentHomePage = async (formSearch = {}) =>
         formSearch,
         'tcSrvContentHomePage',
     )
+
+// Versi SSR untuk konten utama halaman: null = halaman tidak ada,
+// throw ApiUnavailableError = API gagal (lihat _shapeMethodGetStrict)
+export const getContentHomePageStrict = (formSearch = {}) =>
+    _shapeMethodGetSearchStrict(SrvContentHomePage, formSearch)
+
+export const getPageDetailStrict = (slug = '') =>
+    _shapeMethodGetStrict(SrvContentPageDetail(slug))
 
 export const getPageDetail = async (slug = '', tc = 'tcSrvContentHomePage') =>
     await _shapeMethodGet(SrvContentPageDetail(slug), tc)
