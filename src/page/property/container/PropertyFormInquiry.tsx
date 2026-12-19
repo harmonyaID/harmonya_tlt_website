@@ -8,11 +8,16 @@ import { PROPERTY_INQUIRY_SECTION_ID } from '@/page/propertyVariant/component/Pr
 
 const PropertyFormInquiry = ({
     propertyId = '',
+    property,
+    isPropertyVariant = false,
 }: {
     propertyId?: string | number
+    // detail property / property variant, untuk event GTM
+    property?: any
+    isPropertyVariant?: boolean
 }) => {
     const { formRequest, isLoading, _handleChange, _handleSubmit } =
-        usePropertyFormInquiryHook(propertyId)
+        usePropertyFormInquiryHook(propertyId, { property, isPropertyVariant })
 
     return (
         <section

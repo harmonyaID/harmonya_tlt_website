@@ -1,7 +1,4 @@
-import {
-    getContentHomePage,
-    getPageDetail,
-} from '@/service/api/contentPage.api'
+import { getPageDetailStrict } from '@/service/api/contentPage.api'
 import {
     TEMPLATE_BLOG,
     TEMPLATE_EXPERIENCE,
@@ -66,11 +63,12 @@ const page = async ({ params }: PropsData) => {
 
     // console.log('slug: ', slug)
 
-    const contentPage = await getPageDetail(slug[0])
-        .then((res) => res?.result || {})
-        .catch((err) => {
-            return {}
-        })
+    // - halaman tidak ada di CMS -> {} -> NotFoundTemplate di bawah
+    // - API CMS gagal / tidak bisa dihubungi -> error dilempar -> halaman
+    //   error (src/app/error.tsx), bukan halaman 404
+    const contentPage = await getPageDetailStrict(slug[0]).then(
+        (res) => res?.result || {},
+    )
 
     const { template } = contentPage
 

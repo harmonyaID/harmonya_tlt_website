@@ -14,7 +14,12 @@ import { pushToDataLayer } from '@/helper/gtm.helper'
 import {
     GTM_PROPERTY_GUESTY_BEGIN_BOOKING,
     GTM_PROPERTY_VARIENAT_GUESTY_BEGIN_BOOKING,
+    GTM_GUESTY_ACTION_AVAILABLE,
+    GTM_GUESTY_ACTION_BOOK_NOW,
+    GTM_GUESTY_ACTION_CHECK_AVAILABILITY,
+    GTM_GUESTY_ACTION_UNAVAILABLE,
 } from '@/config/gtm.config'
+import { pushGuestyBookingEvent } from '@/helper/gtmGuestyBooking.helper'
 
 export type BookingVariantOption = {
     guestyId: string
@@ -165,6 +170,23 @@ const usePropertyVariantBooking = (
         setError('')
         setBooking(null)
 
+        // GTM: tamu klik Check Availability (input sudah lengkap)
+        const gtmBase = {
+            slug: gtmSlug,
+            isPropertyVariant,
+            property: { guestyId: listingId, name: listingName },
+        }
+        const gtmSearch = {
+            checkIn,
+            checkOut,
+            guests,
+            hasPromoCode: !!couponCode,
+        }
+        pushGuestyBookingEvent(GTM_GUESTY_ACTION_CHECK_AVAILABILITY, {
+            ...gtmBase,
+            booking: gtmSearch,
+        })
+
         // quote = cek ketersediaan + harga (preview)
         addQuoteGuestyServerV2({
             listingId,
@@ -184,17 +206,46 @@ const usePropertyVariantBooking = (
                     checkOut,
                     couponCode,
                 })
-                if (!result)
+                if (!result) {
                     setError('These dates are not available for booking.')
+                    pushGuestyBookingEvent(GTM_GUESTY_ACTION_UNAVAILABLE, {
+                        ...gtmBase,
+                        booking: gtmSearch,
+                        reason: 'not_available',
+                    })
+                }
                 // slug ikut disimpan -> dipakai event GTM "booked" di payment
-                else
+                else {
                     setBooking({
                         ...result,
                         propertySlug: gtmSlug,
                         isPropertyVariant,
                     })
+                    // GTM: tanggal tersedia + harga tampil
+                    pushGuestyBookingEvent(GTM_GUESTY_ACTION_AVAILABLE, {
+                        ...gtmBase,
+                        booking: {
+                            ...gtmSearch,
+                            nights: result.nights,
+                            total: result.total,
+                            discount: result.discount || 0,
+                            currency: result.currency,
+                        },
+                    })
+                }
             })
             .catch((err) => {
+                // GTM: cek ketersediaan gagal (promo salah / error Guesty)
+                pushGuestyBookingEvent(GTM_GUESTY_ACTION_UNAVAILABLE, {
+                    ...gtmBase,
+                    booking: gtmSearch,
+                    reason:
+                        err?.response?.data?.error?.code ===
+                        'ERR_COUPON_NOT_VALID'
+                            ? 'invalid_promo_code'
+                            : 'error',
+                })
+
                 // kode promo salah / tidak berlaku untuk property & tanggal ini
                 if (err?.response?.data?.error?.code === 'ERR_COUPON_NOT_VALID')
                     return setError(
@@ -212,6 +263,27 @@ const usePropertyVariantBooking = (
 
     const _handleBookNow = () => {
         if (!booking) return
+
+        // GTM: tamu klik Book Now -> lanjut ke halaman payment
+        pushGuestyBookingEvent(GTM_GUESTY_ACTION_BOOK_NOW, {
+            slug: booking.propertySlug || '',
+            isPropertyVariant: booking.isPropertyVariant !== false,
+            property: {
+                guestyId: booking.listingId,
+                name: booking.propertyName,
+            },
+            booking: {
+                checkIn: booking.checkIn,
+                checkOut: booking.checkOut,
+                nights: booking.nights,
+                guests: booking.guests,
+                total: booking.total,
+                discount: booking.discount || 0,
+                currency: booking.currency,
+                hasPromoCode: !!booking.couponCode,
+            },
+        })
+
         saveBooking(booking)
         router.push(PAYMENT_PATH)
     }
