@@ -27,6 +27,12 @@ import {
     GTM_PROPERTY_GUESTY_BOOKED,
     GTM_PROPERTY_VARIENAT_GUESTY_BOOKED,
 } from '@/config/gtm.config'
+import {
+    GTM_GUESTY_ACTION_PAYMENT_FAILED,
+    GTM_GUESTY_ACTION_PAYMENT_SUBMIT,
+    GTM_GUESTY_ACTION_PAYMENT_VIEW,
+} from '@/config/gtm.config'
+import { pushGuestyBookingEvent } from '@/helper/gtmGuestyBooking.helper'
 
 // SDK GuestyPay wajib dimuat dari pay.guesty.com (PCI), tidak boleh di-bundle
 // Docs: https://github.com/guestyorg/tokenization-js/wiki/v3-Integration
@@ -123,6 +129,38 @@ const usePaymentBook = () => {
 
     const isCard = formRequest.paymentMethod === 'credit_card'
     const isExpired = isQuoteExpired(booking)
+
+    // ---------- GTM (hanya dataLayer, tidak mengubah alur Guesty) ----------
+    const _pushGtm = (action: string, extra: Record<string, any> = {}) => {
+        if (!booking) return
+        pushGuestyBookingEvent(action, {
+            slug: booking.propertySlug || '',
+            isPropertyVariant: booking.isPropertyVariant !== false,
+            property: {
+                guestyId: booking.listingId,
+                name: booking.propertyName,
+            },
+            booking: {
+                checkIn: booking.checkIn,
+                checkOut: booking.checkOut,
+                nights: booking.nights,
+                guests: booking.guests,
+                total: booking.total,
+                discount: booking.discount || 0,
+                currency: booking.currency,
+                hasPromoCode: !!booking.couponCode,
+            },
+            ...extra,
+        })
+    }
+
+    // halaman payment dibuka dengan booking yang valid (sekali)
+    const isPaymentViewed = useRef(false)
+    useEffect(() => {
+        if (!isReady || !booking || isPaymentViewed.current) return
+        isPaymentViewed.current = true
+        _pushGtm(GTM_GUESTY_ACTION_PAYMENT_VIEW)
+    }, [isReady, booking?.quoteId])
 
     // Payment provider listing (dibutuhkan form kartu GuestyPay)
     useEffect(() => {
@@ -246,6 +284,12 @@ const usePaymentBook = () => {
         setPendingReservation({ reservationId, confirmationCode })
         setError(message || 'Your payment failed. Please try another card.')
         setIsLoading(false)
+        // GTM: reservasi sudah dibuat, pembayaran kartu gagal
+        _pushGtm(GTM_GUESTY_ACTION_PAYMENT_FAILED, {
+            paymentMethod: formRequest.paymentMethod,
+            stage: 'payment',
+            reservationId,
+        })
     }
 
     const _handleSubmit = async () => {
@@ -256,6 +300,12 @@ const usePaymentBook = () => {
 
         setIsLoading(true)
         setError('')
+
+        // GTM: tamu klik Pay / Book Now (form sudah valid)
+        _pushGtm(GTM_GUESTY_ACTION_PAYMENT_SUBMIT, {
+            paymentMethod: formRequest.paymentMethod,
+            isRetry: !!pendingReservation.reservationId,
+        })
 
         const { firstName, lastName } = splitName(formRequest.firstName)
         const guest = {
@@ -426,6 +476,11 @@ const usePaymentBook = () => {
         } catch (err: any) {
             setError(apiError(err, 'Something went wrong. Please try again.'))
             setIsLoading(false)
+            // GTM: gagal sebelum reservasi / pembayaran selesai
+            _pushGtm(GTM_GUESTY_ACTION_PAYMENT_FAILED, {
+                paymentMethod: formRequest.paymentMethod,
+                stage: 'booking',
+            })
         }
     }
 

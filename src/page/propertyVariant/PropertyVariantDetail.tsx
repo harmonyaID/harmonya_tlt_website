@@ -374,7 +374,11 @@ const PropertyVariantDetail = ({
 
             {/*<PropertyThingsToExplore />*/}
             {/*<PropertyOther allSlug={allSlug} />*/}
-            <PropertyFormInquiry propertyId={detail?.id} />
+            <PropertyFormInquiry
+                propertyId={detail?.id}
+                property={detail}
+                isPropertyVariant
+            />
         </>
     )
 }
