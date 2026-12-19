@@ -11,7 +11,7 @@ import FooterLayout from '@/component/layout/Footer.layout'
 import FooterNewsLetterLayout from '@/component/layout/FooterNewsLetter.layout'
 import SectionHomeBook from '@/page/home/SectionHomeBook'
 import {
-    getContentHomePage,
+    getContentHomePageStrict,
     getFAQHomePage,
     getMediaPartner,
 } from '@/service/api/contentPage.api'
@@ -28,7 +28,9 @@ import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 export const dynamic = 'force-dynamic'
 
 const Home = async () => {
-    const content = await getContentHomePage({ locale: 'en' }).then(
+    // API CMS gagal -> error dilempar -> halaman error (src/app/error.tsx),
+    // bukan homepage kosong
+    const content = await getContentHomePageStrict({ locale: 'en' }).then(
         (res) => res?.result || {},
     )
 

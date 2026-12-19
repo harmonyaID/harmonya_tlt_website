@@ -560,7 +560,7 @@ const PropertyDetail = ({
 
             <PropertyThingsToExplore />
             <PropertyOther allSlug={allSlug} />
-            <PropertyFormInquiry propertyId={id} />
+            <PropertyFormInquiry propertyId={id} property={detail} />
         </>
     )
 }
