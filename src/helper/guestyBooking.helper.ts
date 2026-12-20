@@ -189,6 +189,8 @@ export interface GuestyBookingResult {
     checkIn?: string
     checkOut?: string
     total?: number
+    // yang sudah ditagih Guesty saat booking (bisa < total bila deposit)
+    amountPaid?: number
     currency?: string
 }
 

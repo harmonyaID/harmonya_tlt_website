@@ -28,13 +28,14 @@ const PaymentSummary = ({
     booking,
     isLoading = false,
     isCard = true,
-    isRetryPayment = false,
+    isLocked = false,
     error = '',
 }: {
     booking: GuestyBooking | null
     isLoading?: boolean
     isCard?: boolean
-    isRetryPayment?: boolean
+    // reservasi sudah dibuat & tagihan gagal -> tombol bayar dikunci
+    isLocked?: boolean
     error?: string
 }) => {
     if (!booking) return null
@@ -126,10 +127,10 @@ const PaymentSummary = ({
                 <BtnPrimary
                     type="submit"
                     isLoading={isLoading}
-                    isDisabled={isLoading}
+                    isDisabled={isLoading || isLocked}
                     className="w-100 text-uppercase font-tt-drugs">
-                    {isRetryPayment
-                        ? 'Try Payment Again'
+                    {isLocked
+                        ? 'Booking created'
                         : isCard
                           ? `Pay ${money(booking.total)}`
                           : 'Book Now'}

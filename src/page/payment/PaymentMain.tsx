@@ -20,7 +20,7 @@ const PaymentMain = () => {
         isReady,
         isLoading,
         isExpired,
-        isRetryPayment,
+        isLocked,
         error,
     } = usePaymentBook()
 
@@ -75,7 +75,7 @@ const PaymentMain = () => {
                                                 formRequest.paymentMethod ===
                                                 'credit_card'
                                             }
-                                            isRetryPayment={isRetryPayment}
+                                            isLocked={isLocked}
                                             error={error}
                                         />
                                     </div>
