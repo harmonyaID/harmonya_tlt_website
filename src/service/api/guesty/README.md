@@ -201,29 +201,29 @@ Tombol: **"Pay A$xxx"** (aktif setelah form kartu valid).
                                            → cardToken (_id)
 3. POST /v1/guests-crud                    → guestId
 4. POST /v1/reservations-v3/quote          status "confirmed" → reservationId, confirmationCode
-5. POST /v1/payment-methods                simpan kartu ke guest/reservasi
-     { guestId, paymentProviderId, confirmationCode, _id: cardToken, reuse: false }
-     → paymentMethodId (status harus "ACTIVE")
-6. POST /v1/payments                       CHARGE kartu (tanpa shouldBePaidAt = langsung)
-     { reservationId, paymentMethodId, amount, note: "Website booking" }
-     (503 "not ready" → retry otomatis 1s, 2s, 4s)
-7. hasil payment.status:
-     SUCCEEDED                 → /success/guesty (status: paid)
-     PENDING_AUTH              → buka authenticationUrl (3DS bank) di tab baru
-                                 → /success/guesty (status: pending_auth)
-     PENDING / PROCESSING      → /success/guesty (status: processing)
-     FAILED / ERROR / CANCELLED→ tetap di /payment, pesan error,
-                                 tamu bisa coba kartu lain (reservasi TIDAK dibuat ulang)
+     → kartu dari langkah 2 sudah terhubung ke quote, jadi GUESTY YANG MENAGIH
+       sesuai aturan pembayaran listing (lunas, atau deposit + sisa nanti).
+       Website TIDAK memanggil /v1/payment-methods maupun /v1/payments.
+5. GET  /v1/reservations/{id}              dicek berkala ±30 detik (money.payments)
+6. hasil tagihan Guesty:
+     ada SUCCEEDED (lunas / deposit)   → /success/guesty (status: paid, total & paid now)
+     PENDING_AUTH                      → buka authenticationUrl (3DS bank) di tab baru
+                                         → /success/guesty (status: pending_auth)
+     masih diproses / dijadwalkan nanti→ /success/guesty (status: processing)
+     FAILED / ERROR / CANCELLED        → tetap di /payment, pesan error + confirmation
+                                         code, tombol bayar DIKUNCI (tim menghubungi tamu)
 ```
 
 Semua request di atas melalui `/guesty-open-api/...` dengan `Authorization: Bearer <token>`.
 
-### 5.3 Retry kartu lain
+### 5.3 Kenapa website tidak menagih sendiri
 
-Jika reservasi sudah dibuat tapi kartu gagal (langkah 5–7), `reservationId` &
-`confirmationCode` disimpan di state (`pendingReservation`). Submit berikutnya
-**melewati pembuatan reservasi** dan langsung menyimpan kartu baru + charge.
-Tombol berubah menjadi **"Try Payment Again"**.
+Sebelumnya website juga memanggil `POST /v1/payments` setelah reservasi dibuat.
+Karena Guesty sudah menagih otomatis sesuai aturan pembayaran, tagihan kedua itu
+gagal → tamu melihat error padahal kartunya sudah terpotong, dan tombol
+"Try Payment Again" berisiko menagih dua kali (contoh: reservasi uji GY-hQkGAaf4,
+ditagih AUD 2.05 oleh Guesty). Total di halaman sukses kini mengikuti angka
+reservasi Guesty, bukan angka quote.
 
 ---
 

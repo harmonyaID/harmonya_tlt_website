@@ -59,6 +59,15 @@ const GuestyBookingConfirmation = () => {
                         Total: {formatMoney(result.total, result.currency)}
                     </p>
                 ) : null}
+                {/* deposit: Guesty menagih sebagian sekarang, sisanya nanti */}
+                {result.amountPaid &&
+                result.total &&
+                result.amountPaid < result.total ? (
+                    <p className="mb-0">
+                        Paid now:{' '}
+                        {formatMoney(result.amountPaid, result.currency)}
+                    </p>
+                ) : null}
             </div>
         </>
     )
