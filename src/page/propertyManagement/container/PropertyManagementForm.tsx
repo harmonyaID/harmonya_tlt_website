@@ -6,10 +6,14 @@ import FormInput from '@/component/form/FormInput'
 import SelectOptionGeneral from '@/common/dataForm/SelectOptionGeneral'
 import FormTextArea from '@/component/form/FormTextarea'
 import { BtnPrimary } from '@/component/general/Button'
+import PropertyFormSelectTreeType from '@/page/property/component/PropertyFormSelectTreeType'
+import usePropertyTypeList from '@/page/property/hook/usePropertyTypeList'
 
 const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
     const { formRequest, isLoading, _handleChange, _handleSubmit } =
         usePropertyManagementFormHook()
+
+    const { typeList } = usePropertyTypeList()
 
     return (
         <section
@@ -42,7 +46,7 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                 <div className="vstack gap-3">
                                     <FormInput
                                         label="Name"
-                                        placeholder="e.g Jhon Doe"
+                                        placeholder="e.g John Doe"
                                         name="name"
                                         required
                                     />
@@ -80,18 +84,13 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                                 required
                                                 placeholder="Select Type"
                                                 name="propertyTypeId"
-                                                options={[
-                                                    {
-                                                        value: '',
-                                                        label: '- Select Type -',
-                                                    },
-                                                ]}
+                                                options={typeList}
                                             />
                                         </div>
                                         <div className="col-md-6">
                                             <FormInput
                                                 label="Number of Rooms"
-                                                placeholder="e.g 102"
+                                                placeholder="e.g 4"
                                                 name="propertyNumberOfRooms"
                                                 required
                                             />

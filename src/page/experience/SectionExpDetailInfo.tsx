@@ -2,6 +2,8 @@ import RenderHtml from '@/component/general/RenderHtml'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
 import ExpSlideImage from '@/page/experience/component/ExpSlideImage'
 import ExpTagList from '@/page/experience/component/ExpTagList'
+import { BtnLinkBasic } from '@/component/general/Button'
+import * as vm from 'node:vm'
 
 const ContactInformation = ({
     label,
@@ -70,6 +72,21 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
                                     className="fs-16 text-grey-400 exp-detail-desc"
                                     html={description || ''}
                                 />
+
+                                <div className="hstack gap-3 flex-nowrap mt-4">
+                                    {content?.catalogs?.length > 0
+                                        ? content?.catalogs?.map((vm, idx) => (
+                                              <BtnLinkBasic
+                                                  target="_blank"
+                                                  key={idx}
+                                                  href={vm.file}
+                                                  isIconArrow
+                                                  className="text-uppercase border fs-14 border-neutral-400 rounded-pill px-5">
+                                                  View Menu {idx + 1}
+                                              </BtnLinkBasic>
+                                          ))
+                                        : null}
+                                </div>
 
                                 <hr />
 
