@@ -735,7 +735,9 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                     </div>
                                                                                 ) : null}
                                                                                 {formRequest.departurePickupPoint !=
-                                                                                    NOT_APPLICABLE && (
+                                                                                    NOT_APPLICABLE &&
+                                                                                    formRequest.departurePickupPoint !=
+                                                                                        HOTEL_VILLA && (
                                                                                     <div className="col-6">
                                                                                         <FormTimePicker
                                                                                             placeholder="12:33"
@@ -808,7 +810,9 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                     </div>
                                                                                 ) : null}
                                                                                 {formRequest.departureDropOffPoint !=
-                                                                                    NOT_APPLICABLE && (
+                                                                                    NOT_APPLICABLE &&
+                                                                                    formRequest.departureDropOffPoint !=
+                                                                                        HOTEL_VILLA && (
                                                                                     <div className="col-6">
                                                                                         <FormTimePicker
                                                                                             placeholder="12:33"
@@ -887,7 +891,9 @@ const BoatTransferBookingModal = ({ boatId }: { boatId?: number }) => {
                                                                                         </div>
                                                                                     ) : null}
                                                                                     {formRequest.returnPickupPoint !=
-                                                                                        NOT_APPLICABLE && (
+                                                                                        NOT_APPLICABLE &&
+                                                                                        formRequest.returnPickupPoint !=
+                                                                                            HOTEL_VILLA && (
                                                                                         <div className="col-6">
                                                                                             <FormTimePicker
                                                                                                 placeholder="12:33"
