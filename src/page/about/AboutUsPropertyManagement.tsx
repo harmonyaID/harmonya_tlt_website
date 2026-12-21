@@ -38,8 +38,13 @@ const AboutUsPropertyManagement = () => {
             <section className="section-space-small">
                 <div className="container">
                     <div className="row gx-md-5">
-                        <div className="col">
-                            <div className="w-100 vstack gap-3 text-grey-200 wp-hover-image">
+                        <div className="col-12 col-md-auto mb-4 mb-md-0">
+                            <div
+                                style={{
+                                    width: 'min(600px, calc(100vw - 24px))',
+                                    maxWidth: '100%',
+                                }}
+                                className=" vstack gap-3 text-grey-200 wp-hover-image">
                                 <WrapImageHoverOverlay
                                     className="section-boat-banner-reel"
                                     contentOverlay={null}>
@@ -52,7 +57,7 @@ const AboutUsPropertyManagement = () => {
                                 </WrapImageHoverOverlay>
                             </div>
                         </div>
-                        <div className="col-md-6 font-tt-drugs color-555">
+                        <div className="col-md-6 font-tt-drugs color-555 p-0">
                             <div className="vstack gap-3 justify-content-center h-100 about-sub-text-left">
                                 <div>
                                     <p
@@ -569,8 +574,7 @@ const AboutUsPropertyManagement = () => {
                                             transform: 'translate(-50%, -50%)',
                                             zIndex: 2,
                                         }}>
-                                        <div
-                                            className="vstack gap-4 justify-content-center text-white text-center h-100 ps-md-5 font-tt-drugs about-slide-text">
+                                        <div className="vstack gap-4 justify-content-center text-white text-center h-100 ps-md-5 font-tt-drugs about-slide-text">
                                             <p className="mb-0 fs-48 text-uppercase">
                                                 {dataElement?.title}
                                             </p>
