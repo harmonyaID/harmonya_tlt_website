@@ -28,7 +28,7 @@ import {
 } from '@/component/general/IconSvg'
 import Link from 'next/link'
 import { slugify } from '@/helper/slugify.helper'
-import { PROPERTY_PATH } from '@/config/pagePath.config'
+import { NEIGHBOURHOOD, PROPERTY_PATH } from '@/config/pagePath.config'
 import { getListExpArea } from '@/service/api/experience.api'
 import { isSuccess } from '@/helper/base/condition.helper'
 import { useEffect, useState } from 'react'
@@ -505,12 +505,13 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                     marginTop:
                                         (idx + 1) % 2 != 0 ? '150px' : '',
                                 }}>
-                                <div
+                                <Link
+                                    href={NEIGHBOURHOOD + vm?.seo?.slug}
                                     style={{
                                         width: 'auto',
                                         height: '588px',
                                     }}
-                                    className="overflow-hidden position-relative">
+                                    className="overflow-hidden position-relative d-block">
                                     <WrapImageHoverOverlay
                                         className="h-100"
                                         contentOverlay={
@@ -532,7 +533,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                             className="object-fit-cover"
                                         />
                                     </WrapImageHoverOverlay>
-                                </div>
+                                </Link>
                                 <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
                                     {vm?.name}
                                 </p>
