@@ -38,10 +38,11 @@ const AboutUsPropertyManagement = () => {
             <section className="section-space-small">
                 <div className="container">
                     <div className="row gx-md-5">
-                        <div className="col-auto">
+                        <div className="col-12 col-md-auto mb-4 mb-md-0">
                             <div
                                 style={{
-                                    width: '600px',
+                                    width: 'min(600px, calc(100vw - 24px))',
+                                    maxWidth: '100%',
                                 }}
                                 className=" vstack gap-3 text-grey-200 wp-hover-image">
                                 <WrapImageHoverOverlay
