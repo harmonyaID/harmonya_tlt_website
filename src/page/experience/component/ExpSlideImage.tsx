@@ -11,20 +11,28 @@ import IconArrowLeft from '@/component/icon/IconArrowLeft'
 import IconArrowRight from '@/component/icon/IconArrowRight'
 import ValidImage from '@/component/general/ValidImage'
 
+const MIN_LOOP_SLIDES = 9
+
 const ExpSlideImage = ({ list = [] }: { list?: any[] }) => {
     const swiperRef = useRef<SwiperType | null>(null)
 
+    // foto berubah -> hitung ulang posisi slide
     useEffect(() => {
         const swiper = swiperRef.current
-        if (swiper && !swiper.destroyed) {
-            swiper.loopDestroy?.()
-            swiper.loopCreate?.()
-            swiper.update()
-        }
+        if (swiper && !swiper.destroyed) swiper.update()
     }, [list])
 
     // tanpa foto -> jangan tampilkan tombol panah & area slider kosong
     if (!list?.length) return null
+
+    // Mode loop Swiper butuh jumlah slide jauh lebih banyak dari yang tampil
+    // sekaligus (maks. 3); kalau kurang, panah macet setelah mentok. Jadi
+    // daftar foto diulang sampai minimal MIN_LOOP_SLIDES slide. Satu foto
+    // saja -> tidak perlu loop.
+    const isLoop = list.length > 1
+    let slides = list
+    if (isLoop)
+        while (slides.length < MIN_LOOP_SLIDES) slides = [...slides, ...list]
 
     return (
         <div className="w-100 pb-5">
@@ -47,21 +55,16 @@ const ExpSlideImage = ({ list = [] }: { list?: any[] }) => {
             </div>
 
             <SwipeSlideBanner
-                items={list}
+                items={slides}
                 isNavigation={false}
                 swiperConfig={{
-                    loop: true,
+                    loop: isLoop,
                 }}
                 passUseRef={swiperRef}
                 breakpoints={{
-                    576: { slidesPerView: 2, spaceBetween: 20, loop: true },
-                    992: { slidesPerView: 3, spaceBetween: 24, loop: true },
-                    1200: {
-                        slidesPerView: 2.5,
-                        spaceBetween: 24,
-                        loopAdditionalSlides: 100,
-                        loop: true,
-                    },
+                    576: { slidesPerView: 2, spaceBetween: 20 },
+                    992: { slidesPerView: 3, spaceBetween: 24 },
+                    1200: { slidesPerView: 2.5, spaceBetween: 24 },
                 }}
                 contentElement={(dataElement: any) => {
                     // const dataTags = dataElement.tags || tags || []

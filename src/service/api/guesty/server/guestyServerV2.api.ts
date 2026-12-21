@@ -100,7 +100,16 @@ export const addGuestGuestyServerV2 = (formParams = {}) =>
 export const addReservationFromQuoteGuestyServerV2 = (formParams = {}) =>
     guestyDirectPost(API_VERSION + '/reservations-v3/quote', formParams)
 
+// Status reservasi + pembayaran yang ditagih Guesty (aturan pembayaran listing)
+export const getReservationGuestyServerV2 = (reservationId: string) =>
+    guestyDirectGet(API_VERSION + '/reservations/' + reservationId, {
+        fields: 'confirmationCode status money.payments money.subTotalPrice money.totalTaxes money.totalPaid money.balanceDue money.currency',
+    })
+
 // ========== PAYMENT
+// Catatan: alur booking website TIDAK lagi memakai 2 fungsi di bawah untuk
+// menagih. Kartu sudah terhubung ke quote saat tokenisasi GuestyPay, dan
+// Guesty menagih sendiri sesuai aturan pembayaran listing saat reservasi dibuat.
 // body = { guestId, paymentProviderId, confirmationCode, _id (token SDK), reuse }
 export const guestyPaymentCreatePaymentMethodServerV2 = (formParams = {}) =>
     guestyDirectPost(API_VERSION + '/payment-methods', formParams)

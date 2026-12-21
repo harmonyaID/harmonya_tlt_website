@@ -17,8 +17,7 @@ import {
     addReservationFromQuoteGuestyServerV2,
     getPaymentProviderListingGuestyServerV2,
     getQuoteGuestyServerV2,
-    guestyPaymentAddToReservationsServerV2,
-    guestyPaymentCreatePaymentMethodServerV2,
+    getReservationGuestyServerV2,
 } from '@/service/api/guesty/server/guestyServerV2.api'
 import { THANK_YOU_GUESTY } from '@/config/pagePath.config'
 import useSessionStorageJson from '@/hook/useSessionStorageJson.hook'
@@ -90,21 +89,90 @@ const apiError = (err: any, fallback = 'Something went wrong.') =>
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-// Guesty menyarankan backoff antara create reservation & create payment
-// (503 "Reservation is not ready for payments yet")
-const addPaymentWithRetry = async (formParams: any) => {
-    const delays = [1000, 2000, 4000]
-    for (let i = 0; ; i++) {
-        try {
-            return await guestyPaymentAddToReservationsServerV2(formParams)
-        } catch (err: any) {
-            if (err?.response?.status === 503 && i < delays.length) {
-                await sleep(delays[i])
-                continue
-            }
-            throw err
-        }
+const round2 = (v: number) => Math.round(v * 100) / 100
+
+// ---------------------------------------------------------------------
+// Pembayaran kartu DITAGIH OLEH GUESTY, bukan oleh website.
+// Kartu sudah terhubung ke quote saat tokenisasi GuestyPay; begitu reservasi
+// dibuat, Guesty menagih sesuai aturan pembayaran listing (mis. lunas, atau
+// deposit 50% sekarang + sisanya nanti). Website hanya membaca hasilnya.
+// Jangan menagih lagi dari website -> tamu bisa tertagih dua kali.
+// ---------------------------------------------------------------------
+const FAILED_STATUSES = ['FAILED', 'ERROR', 'CANCELLED', 'DECLINED']
+// jeda antar pengecekan, total ±30 detik
+const CHARGE_POLL_DELAYS = [
+    1500, 2000, 2500, 3000, 3000, 3500, 4000, 5000, 5000,
+]
+
+const isDueNow = (p: any) =>
+    !p?.shouldBePaidAt ||
+    new Date(p.shouldBePaidAt).getTime() <= Date.now() + 60 * 1000
+
+// baca tagihan Guesty pada reservasi
+const readGuestyCharge = (reservation: any) => {
+    const money = reservation?.money || {}
+    const payments: any[] = (
+        Array.isArray(money.payments) ? money.payments : []
+    ).filter((p) => !p?.isSecurityDeposit && !p?.isAuthorizationHold)
+
+    const succeeded = payments.filter((p) => p?.status === 'SUCCEEDED')
+    const pendingAuth = payments.find((p) => p?.status === 'PENDING_AUTH')
+    const failed = payments.filter(
+        (p) => FAILED_STATUSES.includes(p?.status) && isDueNow(p),
+    )
+    const dueNowPending = payments.filter(
+        (p) =>
+            !['SUCCEEDED', 'PENDING_AUTH', ...FAILED_STATUSES].includes(
+                p?.status,
+            ) && isDueNow(p),
+    )
+
+    const total = round2(
+        Number(money.subTotalPrice || 0) + Number(money.totalTaxes || 0),
+    )
+    const amountPaid = round2(
+        succeeded.reduce((sum, p) => sum + Number(p?.amount || 0), 0),
+    )
+
+    let state: 'paid' | 'pending_auth' | 'failed' | 'waiting' | 'scheduled'
+    if (succeeded.length && !dueNowPending.length) state = 'paid'
+    else if (pendingAuth) state = 'pending_auth'
+    else if (failed.length && !dueNowPending.length) state = 'failed'
+    else if (dueNowPending.length || !payments.length) state = 'waiting'
+    else state = 'scheduled' // semua tagihan dijadwalkan nanti
+
+    const lastFailed = failed[failed.length - 1]
+    const failedReason =
+        lastFailed?.error?.message ||
+        (typeof lastFailed?.error === 'string' ? lastFailed.error : '') ||
+        lastFailed?.attempts?.[lastFailed.attempts.length - 1]?.payload
+            ?.ProcessorResult?.ResponseDescription ||
+        ''
+
+    return {
+        state,
+        total,
+        amountPaid,
+        authenticationUrl:
+            pendingAuth?.authenticationRequiredData?.authenticationUrl || '',
+        failedReason,
     }
+}
+
+// tunggu Guesty selesai menagih (status berhenti di paid/failed/3DS/terjadwal)
+const waitForGuestyCharge = async (reservationId: string) => {
+    let charge = readGuestyCharge(null)
+    for (const delay of CHARGE_POLL_DELAYS) {
+        await sleep(delay)
+        try {
+            const res: any = await getReservationGuestyServerV2(reservationId)
+            charge = readGuestyCharge(res?.data)
+        } catch {
+            // coba lagi di putaran berikutnya
+        }
+        if (charge.state !== 'waiting') break
+    }
+    return charge
 }
 
 const usePaymentBook = () => {
@@ -120,8 +188,9 @@ const usePaymentBook = () => {
     const [isCardValid, setIsCardValid] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState('')
-    // reservasi sudah dibuat tapi kartu gagal -> retry bayar tanpa buat reservasi baru
-    const [pendingReservation, setPendingReservation] = useState({
+    // reservasi sudah dibuat tapi tagihan kartu Guesty gagal -> form dikunci
+    // (tidak ada "coba lagi" otomatis supaya tamu tidak tertagih dua kali)
+    const [lockedReservation, setLockedReservation] = useState({
         reservationId: '',
         confirmationCode: '',
     })
@@ -232,6 +301,7 @@ const usePaymentBook = () => {
         reservationId: string
         confirmationCode?: string
         total: number
+        amountPaid?: number
     }) => {
         if (!booking) return
 
@@ -257,6 +327,7 @@ const usePaymentBook = () => {
                 nights: booking.nights,
                 guests: booking.guests,
                 total: result.total,
+                amountPaid: result.amountPaid ?? 0,
                 currency: booking.currency,
             },
         })
@@ -269,20 +340,28 @@ const usePaymentBook = () => {
             checkIn: booking.checkIn,
             checkOut: booking.checkOut,
             total: result.total,
+            amountPaid: result.amountPaid,
             currency: booking.currency,
         })
         clearBooking()
         router.push(THANK_YOU_GUESTY)
     }
 
-    // kartu gagal setelah reservasi dibuat -> tamu bisa coba kartu lain
+    // tagihan kartu Guesty gagal setelah reservasi dibuat
     const _paymentFailed = (
         reservationId: string,
         confirmationCode: string,
         message?: string,
     ) => {
-        setPendingReservation({ reservationId, confirmationCode })
-        setError(message || 'Your payment failed. Please try another card.')
+        setLockedReservation({ reservationId, confirmationCode })
+        setError(
+            (message
+                ? message + ' '
+                : 'Your card payment was not successful. ') +
+                (confirmationCode
+                    ? `Your booking (${confirmationCode}) has been created and our team will contact you to complete the payment.`
+                    : 'Our team will contact you to complete the payment.'),
+        )
         setIsLoading(false)
         // GTM: reservasi sudah dibuat, pembayaran kartu gagal
         _pushGtm(GTM_GUESTY_ACTION_PAYMENT_FAILED, {
@@ -293,7 +372,7 @@ const usePaymentBook = () => {
     }
 
     const _handleSubmit = async () => {
-        if (!booking || isLoading) return
+        if (!booking || isLoading || lockedReservation.reservationId) return
 
         const invalid = _validate()
         if (invalid) return setError(invalid)
@@ -304,7 +383,7 @@ const usePaymentBook = () => {
         // GTM: tamu klik Pay / Book Now (form sudah valid)
         _pushGtm(GTM_GUESTY_ACTION_PAYMENT_SUBMIT, {
             paymentMethod: formRequest.paymentMethod,
-            isRetry: !!pendingReservation.reservationId,
+            isRetry: false,
         })
 
         const { firstName, lastName } = splitName(formRequest.firstName)
@@ -354,31 +433,29 @@ const usePaymentBook = () => {
             const guestId = guestRes?.data?._id
             if (!guestId) throw new Error('Unable to create guest.')
 
-            // 4. Reservasi dari quote (skip jika retry pembayaran)
-            let { reservationId, confirmationCode } = pendingReservation
-            if (!reservationId) {
-                const reservationRes: any =
-                    await addReservationFromQuoteGuestyServerV2({
-                        quoteId: booking.quoteId,
-                        ...(latest.ratePlanId
-                            ? { ratePlanId: latest.ratePlanId }
-                            : {}),
-                        guestId,
-                        // kartu -> confirmed lalu langsung di-charge
-                        // transfer bank -> ditahan (reserved) 48 jam
-                        status: isCard ? 'confirmed' : 'reserved',
-                        ...(isCard ? {} : { reservedUntil: 48 }),
-                        ignoreCalendar: false,
-                        ignoreTerms: false,
-                        ignoreBlocks: false,
-                    })
-                reservationId =
-                    reservationRes?.data?.reservationId ||
-                    reservationRes?.data?._id
-                confirmationCode = reservationRes?.data?.confirmationCode || ''
-                if (!reservationId)
-                    throw new Error('Unable to create reservation.')
-            }
+            // 4. Reservasi dari quote. Untuk kartu, Guesty langsung menagih
+            //    kartu (hasil tokenisasi langkah 2) sesuai aturan pembayaran
+            //    listing -> website TIDAK menagih sendiri.
+            const reservationRes: any =
+                await addReservationFromQuoteGuestyServerV2({
+                    quoteId: booking.quoteId,
+                    ...(latest.ratePlanId
+                        ? { ratePlanId: latest.ratePlanId }
+                        : {}),
+                    guestId,
+                    // kartu -> confirmed (Guesty menagih)
+                    // transfer bank -> ditahan (reserved) 48 jam
+                    status: isCard ? 'confirmed' : 'reserved',
+                    ...(isCard ? {} : { reservedUntil: 48 }),
+                    ignoreCalendar: false,
+                    ignoreTerms: false,
+                    ignoreBlocks: false,
+                })
+            const reservationId =
+                reservationRes?.data?.reservationId || reservationRes?.data?._id
+            const confirmationCode =
+                reservationRes?.data?.confirmationCode || ''
+            if (!reservationId) throw new Error('Unable to create reservation.')
 
             if (!isCard) {
                 return _finish({
@@ -389,88 +466,38 @@ const usePaymentBook = () => {
                 })
             }
 
-            // 5. Simpan kartu (token GuestyPay) sebagai payment method guest
-            //    (endpoint ini wajib confirmationCode reservasi)
-            if (!confirmationCode)
-                return _paymentFailed(
-                    reservationId,
-                    confirmationCode,
-                    'Reservation created, but online payment could not be started. Our team will contact you.',
-                )
-            let paymentMethodId = ''
-            try {
-                const pmRes: any =
-                    await guestyPaymentCreatePaymentMethodServerV2({
-                        guestId,
-                        paymentProviderId: providerId,
-                        confirmationCode,
-                        _id: cardToken,
-                        reuse: false,
-                    })
-                const pm = pmRes?.data
-                if (pm?.status && pm.status !== 'ACTIVE')
-                    throw new Error(
-                        'Your card could not be verified. Please try another card.',
-                    )
-                paymentMethodId = pm?._id
-            } catch (err) {
-                return _paymentFailed(
-                    reservationId,
-                    confirmationCode,
-                    apiError(err, 'Your card could not be saved.'),
-                )
-            }
-            if (!paymentMethodId)
-                return _paymentFailed(
-                    reservationId,
-                    confirmationCode,
-                    'Your card could not be saved. Please try another card.',
-                )
-
-            // 6. Charge langsung (tanpa shouldBePaidAt)
-            let payment: any
-            try {
-                const payRes: any = await addPaymentWithRetry({
-                    reservationId,
-                    paymentMethodId,
-                    amount,
-                    note: 'Website booking',
-                })
-                payment = payRes?.data
-            } catch (err) {
-                return _paymentFailed(
-                    reservationId,
-                    confirmationCode,
-                    apiError(err, 'Payment failed. Please try another card.'),
-                )
+            // 5. Tunggu hasil tagihan Guesty
+            const charge = await waitForGuestyCharge(reservationId)
+            const result = {
+                reservationId,
+                confirmationCode,
+                // total & yang ditagih mengikuti Guesty (sumber kebenaran)
+                total: charge.total || amount,
+                amountPaid: charge.amountPaid,
             }
 
-            const result = { reservationId, confirmationCode, total: amount }
-
-            switch (payment?.status) {
-                case 'SUCCEEDED':
+            switch (charge.state) {
+                case 'paid':
                     return _finish({ ...result, status: 'paid' })
-                case 'FAILED':
-                case 'ERROR':
-                case 'CANCELLED':
+                case 'failed':
                     return _paymentFailed(
                         reservationId,
                         confirmationCode,
-                        payment?.error?.message ||
-                            (typeof payment?.error === 'string'
-                                ? payment.error
-                                : '') ||
-                            'Your card was declined. Please try another card.',
+                        charge.failedReason
+                            ? `Your card payment was declined (${charge.failedReason}).`
+                            : 'Your card payment was declined.',
                     )
-                case 'PENDING_AUTH': {
+                case 'pending_auth':
                     // bank minta autentikasi tambahan (3DS)
-                    const url =
-                        payment?.authenticationRequiredData?.authenticationUrl
-                    if (url) window.open(url, '_blank', 'noopener')
+                    if (charge.authenticationUrl)
+                        window.open(
+                            charge.authenticationUrl,
+                            '_blank',
+                            'noopener',
+                        )
                     return _finish({ ...result, status: 'pending_auth' })
-                }
                 default:
-                    // PENDING / PROCESSING -> diproses Guesty, konfirmasi via email
+                    // masih diproses / dijadwalkan Guesty -> konfirmasi via email
                     return _finish({ ...result, status: 'processing' })
             }
         } catch (err: any) {
@@ -493,7 +520,7 @@ const usePaymentBook = () => {
         isReady,
         isCard,
         isExpired,
-        isRetryPayment: !!pendingReservation.reservationId,
+        isLocked: !!lockedReservation.reservationId,
         isLoading,
         error,
     }
