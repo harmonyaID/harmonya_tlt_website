@@ -48,3 +48,8 @@ export const GTM_PROPERTY_VARIENAT_INQUIRY_SENT =
 export const GTM_CONTACT_FORM_VIEW = 'contact.form.view'
 export const GTM_CONTACT_FORM_BEGIN_CONTACT = 'contact.form.begin.contact'
 export const GTM_CONTACT_FORM_CONTACTED = 'contact.form.contacted'
+
+// Property management Form
+export const GTM_PROPERTY_MANAGEMENT_VIEW = 'property.management.view.'
+export const GTM_PROPERTY_MANAGEMENT_BEGIN = 'property.management.begin.'
+export const GTM_PROPERTY_MANAGEMENT_SUBMIT = 'property.management.submit.'
