@@ -4,22 +4,28 @@ import ExpSlideImage from '@/page/experience/component/ExpSlideImage'
 import ExpTagList from '@/page/experience/component/ExpTagList'
 import { BtnLinkBasic } from '@/component/general/Button'
 import * as vm from 'node:vm'
+import Link from 'next/link'
 
 const ContactInformation = ({
     label,
     value,
     className,
+    href = '#',
 }: {
     label?: string
     value?: string
     className?: string
+    href?: string
 }) => {
     return (
         <div className={joinClassNameHelper('vstack gap-1', className)}>
             <p className="fs-16 text-grey-400 fw-bold mb-0">{label}</p>
-            <p className="fs-16 text-grey-400 fw-normal mb-0 text-break">
+            <Link
+                href={href}
+                target={'_blank'}
+                className="fs-16 text-grey-400 fw-normal mb-0 text-break">
                 {value}
-            </p>
+            </Link>
         </div>
     )
 }
@@ -118,17 +124,20 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
                                     label="Whatsapp"
                                     value={whatsapp || '-'}
                                     className="mb-3"
+                                    href={`https://wa.me/${whatsapp}`}
                                 />
 
                                 <ContactInformation
                                     label="Instagram"
                                     value={instagram || '-'}
                                     className="mb-3"
+                                    href={`https://www.instagram.com/${instagram}`}
                                 />
 
                                 <ContactInformation
                                     label="Website"
                                     value={website || '-'}
+                                    href={website}
                                 />
 
                                 {/*<ContactInformation*/}
