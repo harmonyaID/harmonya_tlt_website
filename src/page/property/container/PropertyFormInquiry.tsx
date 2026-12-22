@@ -49,7 +49,7 @@ const PropertyFormInquiry = ({
                                             <div className="flex-fill">
                                                 <FormInput
                                                     label="Name"
-                                                    placeholder="e.g Jhon Doe"
+                                                    placeholder="e.g John Doe"
                                                     name="name"
                                                     required
                                                 />

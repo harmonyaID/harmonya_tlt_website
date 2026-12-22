@@ -47,7 +47,10 @@ const PropertySliderAndGallery = ({
                     onSwiper={(swiper) => {
                         swiperRef.current = swiper
                     }}
-                    loop={sortedPhotos.length > 2}
+                    // loop + centeredSlides (1.2 per view) butuh minimal 5
+                    // foto; kurang dari itu -> rewind (tanpa Swiper Loop Warning)
+                    loop={sortedPhotos.length >= 5}
+                    rewind={sortedPhotos.length > 1 && sortedPhotos.length < 5}
                     spaceBetween={12}
                     slidesPerView={1.1}
                     centeredSlides
