@@ -64,7 +64,7 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                         <div className="col-md-6">
                                             <FormInput
                                                 label="Email"
-                                                placeholder="e.g jhondoe@gmail.com"
+                                                placeholder="e.g john@gmail.com"
                                                 name="email"
                                                 type="email"
                                                 required
@@ -108,12 +108,20 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                     <SelectOptionGeneral
                                         label="Service of Interest"
                                         required
-                                        placeholder="Select Service of Interest"
+                                        placeholder="e.g Property Management"
                                         name="serviceOfInterestId"
                                         options={[
                                             {
-                                                value: '',
-                                                label: '- Select Service -',
+                                                value: 'full property management',
+                                                label: 'Full Property Management',
+                                            },
+                                            {
+                                                value: 'booking management',
+                                                label: 'Booking Management',
+                                            },
+                                            {
+                                                value: 'commercial & booking management',
+                                                label: 'Commercial & Booking Management',
                                             },
                                         ]}
                                     />
