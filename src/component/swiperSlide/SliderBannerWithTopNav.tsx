@@ -1,27 +1,48 @@
 'use client'
 import { useRef, useEffect } from 'react'
 import type { Swiper as SwiperType } from 'swiper'
-import Image from 'next/image'
 import SwipeSlideBanner from '@/component/swiperSlide/SwipeSlideBanner'
 import { imgReelConfig } from '@/config/urlImage.config'
 import { WrapImageHoverOverlay } from '@/component/general/WrapImage'
 import IconArrowLeft from '@/component/icon/IconArrowLeft'
 import IconArrowRight from '@/component/icon/IconArrowRight'
 import ValidImage from '@/component/general/ValidImage'
-import * as vm from 'node:vm'
+
+// slidesPerView default SwipeSlideBanner (layar terkecil)
+const BASE_SLIDES_PER_VIEW = 1.15
+
+// Swiper loop butuh slide >= ceil(slidesPerView) + slidesPerGroup (+ tambahan
+// loopAdditionalSlides). Kurang dari itu -> "Swiper Loop Warning" & panah
+// macet. Hitung kebutuhan terbesar dari semua breakpoint.
+const minLoopSlides = (breakpoints: Record<string, any> = {}) => {
+    const maxPerView = Math.max(
+        BASE_SLIDES_PER_VIEW,
+        ...Object.values(breakpoints || {}).map(
+            (bp: any) => Number(bp?.slidesPerView) || 1,
+        ),
+    )
+    return Math.ceil(maxPerView) + 1
+}
+
+// loop diatur komponen ini, bukan per breakpoint (loopAdditionalSlides: 100
+// dari pemanggil lama membuat Swiper meminta 100 slide tambahan)
+const stripLoopParams = (breakpoints: Record<string, any> = {}) =>
+    Object.fromEntries(
+        Object.entries(breakpoints || {}).map(([key, bp]: [string, any]) => {
+            const rest = { ...(bp || {}) }
+            delete rest.loop
+            delete rest.loopAdditionalSlides
+            return [key, rest]
+        }),
+    )
 
 const SliderBannerWithTopNav = ({
     list = [],
     content,
     breakpoints = {
-        576: { slidesPerView: 2, spaceBetween: 20, loop: true },
-        992: { slidesPerView: 3, spaceBetween: 24, loop: true },
-        1200: {
-            slidesPerView: 2.5,
-            spaceBetween: 24,
-            loopAdditionalSlides: 100,
-            loop: true,
-        },
+        576: { slidesPerView: 2, spaceBetween: 20 },
+        992: { slidesPerView: 3, spaceBetween: 24 },
+        1200: { slidesPerView: 2.5, spaceBetween: 24 },
     },
 }: {
     list?: any[]
@@ -30,13 +51,14 @@ const SliderBannerWithTopNav = ({
 }) => {
     const swiperRef = useRef<SwiperType | null>(null)
 
+    const items = list || []
+    // cukup slide -> loop; kurang -> rewind (mentok ujung lompat ke awal)
+    const isLoop = items.length >= minLoopSlides(breakpoints)
+
+    // isi berubah -> hitung ulang posisi slide
     useEffect(() => {
         const swiper = swiperRef.current
-        if (swiper && !swiper.destroyed) {
-            swiper.loopDestroy?.()
-            swiper.loopCreate?.()
-            swiper.update()
-        }
+        if (swiper && !swiper.destroyed) swiper.update()
     }, [list])
 
     const renderContent = (vm: any) => {
@@ -76,13 +98,13 @@ const SliderBannerWithTopNav = ({
             </div>
 
             <SwipeSlideBanner
-                items={list}
+                // mode loop/rewind berganti -> buat ulang Swiper
+                key={isLoop ? 'loop' : 'rewind'}
+                items={items}
                 isNavigation={false}
-                swiperConfig={{
-                    loop: true,
-                }}
+                swiperConfig={isLoop ? { loop: true } : { rewind: true }}
                 passUseRef={swiperRef}
-                breakpoints={breakpoints}
+                breakpoints={stripLoopParams(breakpoints)}
                 contentElement={(dataElement: any) => {
                     // const dataTags = dataElement.tags || tags || []
 

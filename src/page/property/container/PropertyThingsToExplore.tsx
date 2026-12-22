@@ -31,12 +31,18 @@ const PropertyThingsToExplore = () => {
     //         },
     //     })
 
+    // Swiper loop butuh slide >= ceil(slidesPerView) + 1 (3.5 -> 5);
+    // kalau kurang -> "Swiper Loop Warning" & slider macet, jadi pakai rewind
+    const MIN_LOOP_SLIDES = 5
+
     const { list } = useExpListHook({
         configSearch: {
             typeId: 1,
             limit: 20,
         },
     })
+
+    const playList = (list || []).filter((vm) => vm?.type?.name === 'Play')
 
     return (
         <>
@@ -52,22 +58,18 @@ const PropertyThingsToExplore = () => {
                         </div>
 
                         <SwipeSlideBanner
-                            items={list.filter(
-                                (vm) => vm?.type?.name === 'Play',
-                            )}
+                            items={playList}
                             isNavigation={false}
-                            swiperConfig={{
-                                loop: true,
-                            }}
+                            swiperConfig={
+                                playList.length >= MIN_LOOP_SLIDES
+                                    ? { loop: true }
+                                    : { rewind: true }
+                            }
                             passUseRef={swiperRef}
                             breakpoints={{
                                 576: { slidesPerView: 2, spaceBetween: 20 },
                                 992: { slidesPerView: 3, spaceBetween: 24 },
-                                1200: {
-                                    slidesPerView: 3.5,
-                                    spaceBetween: 24,
-                                    loopAdditionalSlides: 100,
-                                },
+                                1200: { slidesPerView: 3.5, spaceBetween: 24 },
                             }}
                             contentElement={(dataElement: any) => {
                                 const { seo = {} } = dataElement
