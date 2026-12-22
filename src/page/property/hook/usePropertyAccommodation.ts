@@ -61,7 +61,7 @@ const usePropertyAccommodation = (propertyId?: string | number | null) => {
                 console.log(err)
             }
 
-            return variants.map((v): PropertyAccommodationItem => {
+            const list = variants.map((v): PropertyAccommodationItem => {
                 const l = listingMap.get(v.guestyId)
                 const tags: string[] = (v.tags || [])
                     .map((t: any) => t?.name)
@@ -80,6 +80,15 @@ const usePropertyAccommodation = (propertyId?: string | number | null) => {
                     currency: l?.prices?.currency ?? null,
                 }
             })
+
+            // urut nama A-Z (tanpa beda huruf besar/kecil; angka dibaca
+            // sebagai angka: "Villa 2" sebelum "Villa 10")
+            return list.sort((a, b) =>
+                a.nickname.localeCompare(b.nickname, 'en', {
+                    sensitivity: 'base',
+                    numeric: true,
+                }),
+            )
         }
 
         load()
