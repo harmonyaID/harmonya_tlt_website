@@ -28,7 +28,12 @@ import {
 } from '@/component/general/IconSvg'
 import Link from 'next/link'
 import { slugify } from '@/helper/slugify.helper'
-import { NEIGHBOURHOOD, PROPERTY_PATH } from '@/config/pagePath.config'
+import {
+    EXPERIENCE_PATH,
+    NEIGHBOURHOOD,
+    PROPERTY_PATH,
+    STAY_PATH,
+} from '@/config/pagePath.config'
 import { getListExpArea } from '@/service/api/experience.api'
 import { isSuccess } from '@/helper/base/condition.helper'
 import { useEffect, useState } from 'react'
@@ -172,46 +177,52 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                     loop: true,
                                 },
                             }}
-                            content={(vm) => (
-                                <div
-                                    key={vm.id}
-                                    className="overflow-hidden vstack gap-2 h-100">
+                            content={(vm) => {
+                                const path = EXPERIENCE_PATH
+
+                                return (
                                     <div
-                                        style={{
-                                            width: 'auto',
-                                            height: '577px',
-                                        }}
-                                        className="overflow-hidden position-relative">
-                                        <WrapImageHoverOverlay
-                                            className="h-100"
-                                            contentOverlay={
-                                                <div className="h-100 w-100 d-flex justify-content-center align-items-center">
-                                                    <BtnBasic className="btn-outline-white rounded-pill">
-                                                        <div className="hstack align-items-center gap-1">
-                                                            Explore{' '}
-                                                            <CodeIconArrow />
-                                                        </div>
-                                                    </BtnBasic>
-                                                </div>
-                                            }>
-                                            <ValidImage
-                                                src={imgReelConfig(
-                                                    vm.thumbnail || '',
-                                                )}
-                                                alt={vm?.name || 'Experience'}
-                                                fill
-                                                className="object-fit-cover"
-                                            />
-                                        </WrapImageHoverOverlay>
+                                        key={vm.id}
+                                        className="overflow-hidden vstack gap-2 h-100">
+                                        <div
+                                            style={{
+                                                width: 'auto',
+                                                height: '577px',
+                                            }}
+                                            className="overflow-hidden position-relative">
+                                            <WrapImageHoverOverlay
+                                                className="h-100"
+                                                contentOverlay={
+                                                    <div className="h-100 w-100 d-flex justify-content-center align-items-center">
+                                                        <BtnBasic className="btn-outline-white rounded-pill">
+                                                            <div className="hstack align-items-center gap-1">
+                                                                Explore{' '}
+                                                                <CodeIconArrow />
+                                                            </div>
+                                                        </BtnBasic>
+                                                    </div>
+                                                }>
+                                                <ValidImage
+                                                    src={imgReelConfig(
+                                                        vm.thumbnail || '',
+                                                    )}
+                                                    alt={
+                                                        vm?.name || 'Experience'
+                                                    }
+                                                    fill
+                                                    className="object-fit-cover"
+                                                />
+                                            </WrapImageHoverOverlay>
+                                        </div>
+                                        <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2 text-truncate">
+                                            {vm?.name}
+                                        </p>
+                                        <p className="m-0 fs-16 fw-light color-555 desc-two-line">
+                                            {vm?.excerpt}
+                                        </p>
                                     </div>
-                                    <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2 text-truncate">
-                                        {vm?.name}
-                                    </p>
-                                    <p className="m-0 fs-16 fw-light color-555 desc-two-line">
-                                        {vm?.excerpt}
-                                    </p>
-                                </div>
-                            )}
+                                )
+                            }}
                         />
                     </div>
                 </div>
@@ -355,7 +366,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                             content={(vm) => {
                                 const { slug } = vm.seo || {}
                                 const listDetail = slug
-                                    ? '/stay/' + slugify(slug)
+                                    ? `${STAY_PATH}/` + slugify(slug)
                                     : '#'
 
                                 const fineAmenities = (passName: string) => {

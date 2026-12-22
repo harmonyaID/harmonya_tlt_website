@@ -85,13 +85,34 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                                 placeholder="Select Property Type"
                                                 name="propertyTypeId"
                                                 options={typeList}
+                                                value={
+                                                    formRequest.propertyTypeId
+                                                }
+                                                isUseHook={false}
+                                                isMulti={false}
+                                                actions={{
+                                                    onChange: (
+                                                        name,
+                                                        value,
+                                                        data,
+                                                    ) => {
+                                                        _handleChange(
+                                                            name,
+                                                            value,
+                                                        )
+                                                        _handleChange(
+                                                            'propertyType',
+                                                            data.label,
+                                                        )
+                                                    },
+                                                }}
                                             />
                                         </div>
                                         <div className="col-md-6">
                                             <FormInput
                                                 label="Number of Rooms"
                                                 placeholder="e.g 4"
-                                                name="propertyNumberOfRooms"
+                                                name="numberOfRooms"
                                                 required
                                             />
                                         </div>
@@ -99,7 +120,7 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                             <FormInput
                                                 label="Property Location"
                                                 placeholder="e.g Lembongan"
-                                                name="propertyName"
+                                                name="propertyLocation"
                                                 required
                                             />
                                         </div>
@@ -109,7 +130,7 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                         label="Service of Interest"
                                         required
                                         placeholder="e.g Property Management"
-                                        name="serviceOfInterestId"
+                                        name="serviceOfInterest"
                                         options={[
                                             {
                                                 value: 'full property management',

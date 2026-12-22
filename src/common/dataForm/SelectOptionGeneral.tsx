@@ -85,7 +85,7 @@ const SelectOptionGeneral = (props: SelectOptionGeneralProps) => {
                 if (isMulti) {
                     actions.onChange(props.name, data[valueKey], data)
                 } else {
-                    actions.onChange(props.name, data[valueKey] || '')
+                    actions.onChange(props.name, data[valueKey] || '', data)
                 }
             }
         }
