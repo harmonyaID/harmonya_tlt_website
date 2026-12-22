@@ -64,7 +64,7 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                         <div className="col-md-6">
                                             <FormInput
                                                 label="Email"
-                                                placeholder="e.g jhondoe@gmail.com"
+                                                placeholder="e.g john@gmail.com"
                                                 name="email"
                                                 type="email"
                                                 required
@@ -85,13 +85,34 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                                 placeholder="Select Property Type"
                                                 name="propertyTypeId"
                                                 options={typeList}
+                                                value={
+                                                    formRequest.propertyTypeId
+                                                }
+                                                isUseHook={false}
+                                                isMulti={false}
+                                                actions={{
+                                                    onChange: (
+                                                        name,
+                                                        value,
+                                                        data,
+                                                    ) => {
+                                                        _handleChange(
+                                                            name,
+                                                            value,
+                                                        )
+                                                        _handleChange(
+                                                            'propertyType',
+                                                            data.label,
+                                                        )
+                                                    },
+                                                }}
                                             />
                                         </div>
                                         <div className="col-md-6">
                                             <FormInput
                                                 label="Number of Rooms"
                                                 placeholder="e.g 4"
-                                                name="propertyNumberOfRooms"
+                                                name="numberOfRooms"
                                                 required
                                             />
                                         </div>
@@ -99,7 +120,7 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                             <FormInput
                                                 label="Property Location"
                                                 placeholder="e.g Lembongan"
-                                                name="propertyName"
+                                                name="propertyLocation"
                                                 required
                                             />
                                         </div>
@@ -108,12 +129,20 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                     <SelectOptionGeneral
                                         label="Service of Interest"
                                         required
-                                        placeholder="Select Service of Interest"
-                                        name="serviceOfInterestId"
+                                        placeholder="e.g Property Management"
+                                        name="serviceOfInterest"
                                         options={[
                                             {
-                                                value: '',
-                                                label: '- Select Service -',
+                                                value: 'full property management',
+                                                label: 'Full Property Management',
+                                            },
+                                            {
+                                                value: 'booking management',
+                                                label: 'Booking Management',
+                                            },
+                                            {
+                                                value: 'commercial & booking management',
+                                                label: 'Commercial & Booking Management',
                                             },
                                         ]}
                                     />

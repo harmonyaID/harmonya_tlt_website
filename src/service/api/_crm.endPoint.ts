@@ -113,3 +113,6 @@ export const SrvMenuNavigation = baseApi + '/menus/main-navigation'
 
 // Visitor
 export const SrvTrackVisitor = baseApi + '/track-visitor'
+
+// Property Management Form
+export const SrvPropertyManagementForm = baseApi + '/property-management-forms'

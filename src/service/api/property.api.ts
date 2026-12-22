@@ -10,6 +10,7 @@ import {
     SrvPropertyAmenities,
     SrvPropertyContact,
     SrvPropertyInquiry,
+    SrvPropertyManagementForm,
     SrvPropertyTag,
     SrvPropertyType,
 } from '@/service/api/_crm.endPoint'
@@ -64,3 +65,6 @@ export const createPropertyInquiryForm = async (form: any) =>
 
 export const createPropertyContactForm = async (form: any) =>
     await _shapeMethodPost(SrvPropertyContact, form)
+
+export const createPropertyManagementForm = async (form: any) =>
+    await _shapeMethodPost(SrvPropertyManagementForm, form)
