@@ -82,7 +82,7 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                             <SelectOptionGeneral
                                                 label="Property Type"
                                                 required
-                                                placeholder="Select Type"
+                                                placeholder="Select Property Type"
                                                 name="propertyTypeId"
                                                 options={typeList}
                                             />
@@ -108,12 +108,12 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                     <SelectOptionGeneral
                                         label="Service of Interest"
                                         required
-                                        placeholder="Select Type"
+                                        placeholder="Select Service of Interest"
                                         name="serviceOfInterestId"
                                         options={[
                                             {
                                                 value: '',
-                                                label: '- Select Type -',
+                                                label: '- Select Service -',
                                             },
                                         ]}
                                     />

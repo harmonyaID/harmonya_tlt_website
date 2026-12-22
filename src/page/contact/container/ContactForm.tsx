@@ -30,7 +30,7 @@ const ContactForm = () => {
                     <div className="vstack gap-3">
                         <FormInput
                             label="Name"
-                            placeholder="e.g Jhon Doe"
+                            placeholder="e.g John Doe"
                             name="name"
                             required
                         />
@@ -58,7 +58,7 @@ const ContactForm = () => {
                         <SelectOptionGeneral
                             label="Type of Inquiry"
                             required
-                            placeholder="Select Type"
+                            placeholder="Select Type of Inquiry"
                             name="formTypeId"
                             options={[
                                 { value: '', label: '- Select Type -' },
