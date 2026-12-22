@@ -143,12 +143,12 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                             Things to See & Do
                         </h1>
 
-                        <p className="fs-20 fw-light">
-                            Nusa Lembongan has become one of Bali’s most
-                            sought-after retreat destinations. Just 30 minutes
-                            by fast boat from Bali, the island offers a peaceful
-                            setting for yoga retreats,
-                        </p>
+                        {/*<p className="fs-20 fw-light">*/}
+                        {/*    Nusa Lembongan has become one of Bali’s most*/}
+                        {/*    sought-after retreat destinations. Just 30 minutes*/}
+                        {/*    by fast boat from Bali, the island offers a peaceful*/}
+                        {/*    setting for yoga retreats,*/}
+                        {/*</p>*/}
                     </div>
 
                     <div>
@@ -223,12 +223,12 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                         <h1 className="text-uppercase fs-48 font-tt-drugs color-555">
                             Places we love
                         </h1>
-                        <p className="m-0 fs-20 fw-light w-50">
-                            Nusa Lembongan has become one of Bali’s most
-                            sought-after retreat destinations. Just 30 minutes
-                            by fast boat from Bali, the island offers a peaceful
-                            setting for yoga retreats,
-                        </p>
+                        {/*<p className="m-0 fs-20 fw-light w-50">*/}
+                        {/*    Nusa Lembongan has become one of Bali’s most*/}
+                        {/*    sought-after retreat destinations. Just 30 minutes*/}
+                        {/*    by fast boat from Bali, the island offers a peaceful*/}
+                        {/*    setting for yoga retreats,*/}
+                        {/*</p>*/}
                     </div>
 
                     <BtnLinkBasic
@@ -314,12 +314,12 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                         <h1 className="text-uppercase fs-48 font-tt-drugs color-555">
                             Stay
                         </h1>
-                        <p className="m-0 fs-20 fw-light w-50">
-                            Nusa Lembongan has become one of Bali’s most
-                            sought-after retreat destinations. Just 30 minutes
-                            by fast boat from Bali, the island offers a peaceful
-                            setting for yoga retreats,
-                        </p>
+                        {/*<p className="m-0 fs-20 fw-light w-50">*/}
+                        {/*    Nusa Lembongan has become one of Bali’s most*/}
+                        {/*    sought-after retreat destinations. Just 30 minutes*/}
+                        {/*    by fast boat from Bali, the island offers a peaceful*/}
+                        {/*    setting for yoga retreats,*/}
+                        {/*</p>*/}
                     </div>
 
                     <BtnLinkBasic
