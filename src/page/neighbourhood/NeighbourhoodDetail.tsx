@@ -28,7 +28,12 @@ import {
 } from '@/component/general/IconSvg'
 import Link from 'next/link'
 import { slugify } from '@/helper/slugify.helper'
-import { NEIGHBOURHOOD, PROPERTY_PATH } from '@/config/pagePath.config'
+import {
+    EXPERIENCE_PATH,
+    NEIGHBOURHOOD,
+    PROPERTY_PATH,
+    STAY_PATH,
+} from '@/config/pagePath.config'
 import { getListExpArea } from '@/service/api/experience.api'
 import { isSuccess } from '@/helper/base/condition.helper'
 import { useEffect, useState } from 'react'
@@ -61,7 +66,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
             show: true,
         },
     ]
-
+    // console.log(detail?.seo?.slug, detail?.experienceSection1)
     useEffect(() => {
         _handleGetOtherArea()
     }, [])
@@ -143,12 +148,12 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                             Things to See & Do
                         </h1>
 
-                        <p className="fs-20 fw-light">
-                            Nusa Lembongan has become one of Bali’s most
-                            sought-after retreat destinations. Just 30 minutes
-                            by fast boat from Bali, the island offers a peaceful
-                            setting for yoga retreats,
-                        </p>
+                        {/*<p className="fs-20 fw-light">*/}
+                        {/*    Nusa Lembongan has become one of Bali’s most*/}
+                        {/*    sought-after retreat destinations. Just 30 minutes*/}
+                        {/*    by fast boat from Bali, the island offers a peaceful*/}
+                        {/*    setting for yoga retreats,*/}
+                        {/*</p>*/}
                     </div>
 
                     <div>
@@ -172,46 +177,60 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                     loop: true,
                                 },
                             }}
-                            content={(vm) => (
-                                <div
-                                    key={vm.id}
-                                    className="overflow-hidden vstack gap-2 h-100">
+                            content={(vm) => {
+                                const path =
+                                    EXPERIENCE_PATH +
+                                    '/' +
+                                    vm?.type?.seo?.slug +
+                                    '/' +
+                                    detail?.seo?.slug +
+                                    '/' +
+                                    vm?.seo?.slug
+
+                                return (
                                     <div
-                                        style={{
-                                            width: 'auto',
-                                            height: '577px',
-                                        }}
-                                        className="overflow-hidden position-relative">
-                                        <WrapImageHoverOverlay
-                                            className="h-100"
-                                            contentOverlay={
-                                                <div className="h-100 w-100 d-flex justify-content-center align-items-center">
-                                                    <BtnBasic className="btn-outline-white rounded-pill">
-                                                        <div className="hstack align-items-center gap-1">
-                                                            Explore{' '}
-                                                            <CodeIconArrow />
-                                                        </div>
-                                                    </BtnBasic>
-                                                </div>
-                                            }>
-                                            <ValidImage
-                                                src={imgReelConfig(
-                                                    vm.thumbnail || '',
-                                                )}
-                                                alt={vm?.name || 'Experience'}
-                                                fill
-                                                className="object-fit-cover"
-                                            />
-                                        </WrapImageHoverOverlay>
+                                        key={vm.id}
+                                        className="overflow-hidden vstack gap-2 h-100">
+                                        <Link
+                                            href={path}
+                                            style={{
+                                                width: 'auto',
+                                                height: '577px',
+                                            }}
+                                            className="overflow-hidden position-relative d-block">
+                                            <WrapImageHoverOverlay
+                                                className="h-100"
+                                                contentOverlay={
+                                                    <div className="h-100 w-100 d-flex justify-content-center align-items-center">
+                                                        <BtnBasic className="btn-outline-white rounded-pill">
+                                                            <div className="hstack align-items-center gap-1">
+                                                                Explore{' '}
+                                                                <CodeIconArrow />
+                                                            </div>
+                                                        </BtnBasic>
+                                                    </div>
+                                                }>
+                                                <ValidImage
+                                                    src={imgReelConfig(
+                                                        vm.thumbnail || '',
+                                                    )}
+                                                    alt={
+                                                        vm?.name || 'Experience'
+                                                    }
+                                                    fill
+                                                    className="object-fit-cover"
+                                                />
+                                            </WrapImageHoverOverlay>
+                                        </Link>
+                                        <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2 text-truncate">
+                                            {vm?.name}
+                                        </p>
+                                        <p className="m-0 fs-16 fw-light color-555 desc-two-line">
+                                            {vm?.excerpt}
+                                        </p>
                                     </div>
-                                    <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2 text-truncate">
-                                        {vm?.name}
-                                    </p>
-                                    <p className="m-0 fs-16 fw-light color-555 desc-two-line">
-                                        {vm?.excerpt}
-                                    </p>
-                                </div>
-                            )}
+                                )
+                            }}
                         />
                     </div>
                 </div>
@@ -223,12 +242,12 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                         <h1 className="text-uppercase fs-48 font-tt-drugs color-555">
                             Places we love
                         </h1>
-                        <p className="m-0 fs-20 fw-light w-50">
-                            Nusa Lembongan has become one of Bali’s most
-                            sought-after retreat destinations. Just 30 minutes
-                            by fast boat from Bali, the island offers a peaceful
-                            setting for yoga retreats,
-                        </p>
+                        {/*<p className="m-0 fs-20 fw-light w-50">*/}
+                        {/*    Nusa Lembongan has become one of Bali’s most*/}
+                        {/*    sought-after retreat destinations. Just 30 minutes*/}
+                        {/*    by fast boat from Bali, the island offers a peaceful*/}
+                        {/*    setting for yoga retreats,*/}
+                        {/*</p>*/}
                     </div>
 
                     <BtnLinkBasic
@@ -261,48 +280,61 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                     loop: true,
                                 },
                             }}
-                            content={(vm) => (
-                                <Link
-                                    href={''}
-                                    key={vm.id}
-                                    className="overflow-hidden vstack gap-2">
-                                    <div
-                                        style={{
-                                            width: 'auto',
-                                            height: '330px',
-                                        }}
-                                        className="overflow-hidden position-relative">
-                                        <WrapImageHoverOverlay
-                                            className="h-100"
-                                            contentOverlay={
-                                                <div className="h-100 w-100 d-flex justify-content-center align-items-center">
-                                                    <BtnBasic className="btn-outline-white rounded-pill">
-                                                        <div className="hstack align-items-center gap-1">
-                                                            Explore{' '}
-                                                            <CodeIconArrow />
-                                                        </div>
-                                                    </BtnBasic>
-                                                </div>
-                                            }>
-                                            <ValidImage
-                                                src={imgReelConfig(
-                                                    vm.thumbnsil || '',
-                                                )}
-                                                alt={vm?.name || 'Experience'}
-                                                fill
-                                                className="object-fit-cover"
-                                            />
-                                        </WrapImageHoverOverlay>
-                                    </div>
-                                    <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
-                                        {vm?.name}
-                                    </p>
-                                    <ExpTagList
-                                        tags={vm?.tags}
-                                        className="hstack gap-2 flex-wrap"
-                                    />
-                                </Link>
-                            )}
+                            content={(vm) => {
+                                const path =
+                                    EXPERIENCE_PATH +
+                                    '/' +
+                                    vm?.type?.seo?.slug +
+                                    '/' +
+                                    detail?.seo?.slug +
+                                    '/' +
+                                    vm?.seo?.slug
+
+                                return (
+                                    <Link
+                                        href={path}
+                                        key={vm.id}
+                                        className="overflow-hidden vstack gap-2">
+                                        <div
+                                            style={{
+                                                width: 'auto',
+                                                height: '330px',
+                                            }}
+                                            className="overflow-hidden position-relative">
+                                            <WrapImageHoverOverlay
+                                                className="h-100"
+                                                contentOverlay={
+                                                    <div className="h-100 w-100 d-flex justify-content-center align-items-center">
+                                                        <BtnBasic className="btn-outline-white rounded-pill">
+                                                            <div className="hstack align-items-center gap-1">
+                                                                Explore{' '}
+                                                                <CodeIconArrow />
+                                                            </div>
+                                                        </BtnBasic>
+                                                    </div>
+                                                }>
+                                                <ValidImage
+                                                    src={imgReelConfig(
+                                                        vm.thumbnsil || '',
+                                                    )}
+                                                    alt={
+                                                        vm?.name || 'Experience'
+                                                    }
+                                                    fill
+                                                    className="object-fit-cover"
+                                                />
+                                            </WrapImageHoverOverlay>
+                                        </div>
+                                        <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
+                                            {vm?.name}
+                                        </p>
+                                        <ExpTagList
+                                            tags={vm?.tags}
+                                            className="hstack gap-2 flex-wrap"
+                                        />
+                                    </Link>
+                                )
+                            }}
                         />
                     </div>
                 </div>
@@ -314,12 +346,12 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                         <h1 className="text-uppercase fs-48 font-tt-drugs color-555">
                             Stay
                         </h1>
-                        <p className="m-0 fs-20 fw-light w-50">
-                            Nusa Lembongan has become one of Bali’s most
-                            sought-after retreat destinations. Just 30 minutes
-                            by fast boat from Bali, the island offers a peaceful
-                            setting for yoga retreats,
-                        </p>
+                        {/*<p className="m-0 fs-20 fw-light w-50">*/}
+                        {/*    Nusa Lembongan has become one of Bali’s most*/}
+                        {/*    sought-after retreat destinations. Just 30 minutes*/}
+                        {/*    by fast boat from Bali, the island offers a peaceful*/}
+                        {/*    setting for yoga retreats,*/}
+                        {/*</p>*/}
                     </div>
 
                     <BtnLinkBasic
@@ -355,7 +387,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                             content={(vm) => {
                                 const { slug } = vm.seo || {}
                                 const listDetail = slug
-                                    ? '/stay/' + slugify(slug)
+                                    ? `${STAY_PATH}/` + slugify(slug)
                                     : '#'
 
                                 const fineAmenities = (passName: string) => {

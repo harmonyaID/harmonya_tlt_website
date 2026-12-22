@@ -2,6 +2,9 @@ import { Fragment } from 'react'
 import RenderHtml from '@/component/general/RenderHtml'
 
 const BoatTransferCustomInfo = ({ info }: { info: any }) => {
+    const customInformations = info?.customInformations ?? []
+    const lastInfo = customInformations.at(-1)
+
     return (
         <table className="custom-table table">
             <thead>
@@ -9,9 +12,10 @@ const BoatTransferCustomInfo = ({ info }: { info: any }) => {
                     <th>{info?.name}</th>
                 </tr>
             </thead>
+
             <tbody>
-                {info?.customInformations?.map((vm, index) => (
-                    <Fragment key={index}>
+                {customInformations.slice(0, -1).map((vm, index) => (
+                    <Fragment key={vm.id ?? index}>
                         <tr>
                             <td>
                                 <p className="fw-semibold text-uppercase">
@@ -27,16 +31,18 @@ const BoatTransferCustomInfo = ({ info }: { info: any }) => {
                     </Fragment>
                 ))}
 
-                <tr>
-                    <td>
-                        <p className="fs-12">
-                            *Child 0-2 years old no charge. Older than it Kids
-                            price will be charged
-                        </p>
-                    </td>
-                </tr>
+                {lastInfo && (
+                    <tr>
+                        <td>
+                            <div className="fs-12">
+                                <RenderHtml html={lastInfo.value} />
+                            </div>
+                        </td>
+                    </tr>
+                )}
             </tbody>
         </table>
     )
 }
+
 export default BoatTransferCustomInfo
