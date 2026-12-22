@@ -55,7 +55,10 @@ const usePropertyManagementFormHook = () => {
         if (!isLoading) {
             setIsLoading(true)
 
-            createPropertyManagementForm(formRequest)
+            createPropertyManagementForm({
+                ...formRequest,
+                phoneNumber: formRequest.phoneNumber?.toString(),
+            })
                 .then((res) => {
                     if (isSuccess(res)) {
                         _handleResForm()

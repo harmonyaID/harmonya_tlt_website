@@ -66,7 +66,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
             show: true,
         },
     ]
-
+    // console.log(detail?.seo?.slug, detail?.experienceSection1)
     useEffect(() => {
         _handleGetOtherArea()
     }, [])
@@ -178,18 +178,26 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                 },
                             }}
                             content={(vm) => {
-                                const path = EXPERIENCE_PATH
+                                const path =
+                                    EXPERIENCE_PATH +
+                                    '/' +
+                                    vm?.type?.seo?.slug +
+                                    '/' +
+                                    detail?.seo?.slug +
+                                    '/' +
+                                    vm?.seo?.slug
 
                                 return (
                                     <div
                                         key={vm.id}
                                         className="overflow-hidden vstack gap-2 h-100">
-                                        <div
+                                        <Link
+                                            href={path}
                                             style={{
                                                 width: 'auto',
                                                 height: '577px',
                                             }}
-                                            className="overflow-hidden position-relative">
+                                            className="overflow-hidden position-relative d-block">
                                             <WrapImageHoverOverlay
                                                 className="h-100"
                                                 contentOverlay={
@@ -213,7 +221,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                                     className="object-fit-cover"
                                                 />
                                             </WrapImageHoverOverlay>
-                                        </div>
+                                        </Link>
                                         <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2 text-truncate">
                                             {vm?.name}
                                         </p>
@@ -272,48 +280,61 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                     loop: true,
                                 },
                             }}
-                            content={(vm) => (
-                                <Link
-                                    href={''}
-                                    key={vm.id}
-                                    className="overflow-hidden vstack gap-2">
-                                    <div
-                                        style={{
-                                            width: 'auto',
-                                            height: '330px',
-                                        }}
-                                        className="overflow-hidden position-relative">
-                                        <WrapImageHoverOverlay
-                                            className="h-100"
-                                            contentOverlay={
-                                                <div className="h-100 w-100 d-flex justify-content-center align-items-center">
-                                                    <BtnBasic className="btn-outline-white rounded-pill">
-                                                        <div className="hstack align-items-center gap-1">
-                                                            Explore{' '}
-                                                            <CodeIconArrow />
-                                                        </div>
-                                                    </BtnBasic>
-                                                </div>
-                                            }>
-                                            <ValidImage
-                                                src={imgReelConfig(
-                                                    vm.thumbnsil || '',
-                                                )}
-                                                alt={vm?.name || 'Experience'}
-                                                fill
-                                                className="object-fit-cover"
-                                            />
-                                        </WrapImageHoverOverlay>
-                                    </div>
-                                    <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
-                                        {vm?.name}
-                                    </p>
-                                    <ExpTagList
-                                        tags={vm?.tags}
-                                        className="hstack gap-2 flex-wrap"
-                                    />
-                                </Link>
-                            )}
+                            content={(vm) => {
+                                const path =
+                                    EXPERIENCE_PATH +
+                                    '/' +
+                                    vm?.type?.seo?.slug +
+                                    '/' +
+                                    detail?.seo?.slug +
+                                    '/' +
+                                    vm?.seo?.slug
+
+                                return (
+                                    <Link
+                                        href={path}
+                                        key={vm.id}
+                                        className="overflow-hidden vstack gap-2">
+                                        <div
+                                            style={{
+                                                width: 'auto',
+                                                height: '330px',
+                                            }}
+                                            className="overflow-hidden position-relative">
+                                            <WrapImageHoverOverlay
+                                                className="h-100"
+                                                contentOverlay={
+                                                    <div className="h-100 w-100 d-flex justify-content-center align-items-center">
+                                                        <BtnBasic className="btn-outline-white rounded-pill">
+                                                            <div className="hstack align-items-center gap-1">
+                                                                Explore{' '}
+                                                                <CodeIconArrow />
+                                                            </div>
+                                                        </BtnBasic>
+                                                    </div>
+                                                }>
+                                                <ValidImage
+                                                    src={imgReelConfig(
+                                                        vm.thumbnsil || '',
+                                                    )}
+                                                    alt={
+                                                        vm?.name || 'Experience'
+                                                    }
+                                                    fill
+                                                    className="object-fit-cover"
+                                                />
+                                            </WrapImageHoverOverlay>
+                                        </div>
+                                        <p className="color-555 m-0 font-tt-drugs fs-24 text-uppercase mt-2">
+                                            {vm?.name}
+                                        </p>
+                                        <ExpTagList
+                                            tags={vm?.tags}
+                                            className="hstack gap-2 flex-wrap"
+                                        />
+                                    </Link>
+                                )
+                            }}
                         />
                     </div>
                 </div>
