@@ -124,20 +124,28 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
                                     label="Whatsapp"
                                     value={whatsapp || '-'}
                                     className="mb-3"
-                                    href={`https://wa.me/${whatsapp}`}
+                                    href={
+                                        whatsapp
+                                            ? `https://wa.me/${whatsapp}`
+                                            : '#'
+                                    }
                                 />
 
                                 <ContactInformation
                                     label="Instagram"
                                     value={instagram || '-'}
                                     className="mb-3"
-                                    href={`https://www.instagram.com/${instagram}`}
+                                    href={
+                                        instagram
+                                            ? `https://www.instagram.com/${instagram}`
+                                            : '#'
+                                    }
                                 />
 
                                 <ContactInformation
                                     label="Website"
                                     value={website || '-'}
-                                    href={website}
+                                    href={website || '#'}
                                 />
 
                                 {/*<ContactInformation*/}
