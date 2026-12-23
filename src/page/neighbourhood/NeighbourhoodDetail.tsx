@@ -46,7 +46,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
     const _handleGetOtherArea = () => {
         getListExpArea({
             isRandom: 1,
-            limit: 3,
+            limit: 4,
             page: 1,
         }).then((res) => {
             if (isSuccess(res)) {
@@ -253,6 +253,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                     <BtnLinkBasic
                         isIconArrow
                         className="text-uppercase border fs-14 border-neutral-400 rounded-pill"
+                        href={`${EXPERIENCE_PATH}/${detail?.experienceSection2?.[0]?.type?.seo?.slug}`}
                         style={{
                             padding: '1em 1.5em',
                         }}>
@@ -355,6 +356,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                     </div>
 
                     <BtnLinkBasic
+                        href={STAY_PATH}
                         isIconArrow
                         className="text-uppercase border fs-14 border-neutral-400 rounded-pill"
                         style={{
@@ -532,7 +534,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                         {otherAreas?.map((vm, idx) => (
                             <div
                                 key={vm.id}
-                                className="col-md-4"
+                                className="col-md-3"
                                 style={{
                                     marginTop:
                                         (idx + 1) % 2 != 0 ? '150px' : '',
