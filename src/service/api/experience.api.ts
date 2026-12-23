@@ -2,6 +2,7 @@ import {
     _shapeMethodGet,
     _shapeMethodGetSearch,
 } from '@/service/api/@config/configAPIPublic'
+import { queryFilter } from '@/service/api/@config/configAxios'
 import {
     SrvContentExp,
     SrvContentExpArea,
@@ -11,11 +12,35 @@ import {
     SrvContentExpTypeDetail,
 } from '@/service/api/_crm.endPoint'
 
+// value array dikirim sebagai array query: { experienceTypeIds: [2, 3] }
+// -> experienceTypeIds[]=2&experienceTypeIds[]=3 (array kosong tidak dikirim)
+const toArrayQuery = (formSearch: any = {}) => {
+    const plain: any = {}
+    const arrays: string[] = []
+
+    Object.keys(formSearch || {}).forEach((key) => {
+        const value = formSearch[key]
+        if (!Array.isArray(value)) {
+            plain[key] = value
+            return
+        }
+        value
+            .filter((item) => item !== '' && item !== null && item !== undefined)
+            .forEach((item) =>
+                arrays.push(`${key}[]=${encodeURIComponent(String(item))}`),
+            )
+    })
+
+    const query = queryFilter(plain)
+    if (!arrays.length) return query
+    return query + (query ? '&' : '?') + arrays.join('&')
+}
+
 // `tc` berbeda per pemakai di halaman yang sama -> request tidak saling cancel
 export const getListExperiences = (
     formSearch: object,
     tc: string = 'tcSrvContentExp',
-) => _shapeMethodGetSearch(SrvContentExp, formSearch, tc)
+) => _shapeMethodGet(SrvContentExp + toArrayQuery(formSearch), tc)
 
 export const getDetailExperience = async (slug: string) =>
     await _shapeMethodGet(SrvContentExpDetail(slug), 'tcSrvContentExpDetail')
