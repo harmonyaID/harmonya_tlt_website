@@ -4,7 +4,17 @@ import { isEmpty } from 'lodash'
 import useExpListHook from '@/page/experience/hook/useExpList.hook'
 import useExpBlogsHook from '@/page/experience/hook/useExpBlogs.hook'
 import useGeneralDataList from '@/hook/useGeneralDataList.hook'
-import { getListExpArea } from '@/service/api/experience.api'
+import { useEffect, useState } from 'react'
+import { getListExpArea, getListExpTypes } from '@/service/api/experience.api'
+
+// "Wellness & Recovery" -> "wellness-recovery"
+const toSlug = (value: any) =>
+    String(value || '')
+        .toLowerCase()
+        .replace(/&/g, ' ')
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
 
 // jumlah item sebelum section blog disisipkan
 export const FIRST_CHUNK = 9
@@ -36,15 +46,49 @@ const useSectionExpListHook = ({
 
     const {
         list: expList,
-        isLoading: isLoadingExp,
+        isLoading: isLoadingExpList,
         pagination,
         _handleChangePage,
+        _handleSearch,
     } = useExpListHook({
-        configSearch: {
-            typeName: slug,
-        },
-        isAutoGet: isEat,
+        configSearch: { typeName: slug },
+        // fetch baru jalan setelah id type didapat (lihat effect di bawah)
+        isAutoGet: false,
     })
+
+    // Eat: ambil dulu list type experience -> cari id type sesuai slug ->
+    // list experience difilter `experienceTypeIds: [id]`
+    const [isLoadingType, setIsLoadingType] = useState(isEat)
+
+    useEffect(() => {
+        if (!isEat) return
+
+        let isActive = true
+
+        getListExpTypes({ limit: 50, page: 1 })
+            .then((res: any) => {
+                if (!isActive) return
+                const target = String(slug).toLowerCase()
+                const type = (res?.result || []).find(
+                    (vm: any) =>
+                        String(vm?.slug || '').toLowerCase() === target ||
+                        toSlug(vm?.name) === target,
+                )
+                const expTypeId = type?.id || typeId
+
+                if (expTypeId) _handleSearch({ experienceTypeIds: [expTypeId] })
+            })
+            .catch((err) => console.log('err: ', err))
+            .finally(() => {
+                if (isActive) setIsLoadingType(false)
+            })
+
+        return () => {
+            isActive = false
+        }
+    }, [isEat, slug])
+
+    const isLoadingExp = isLoadingType || isLoadingExpList
 
     // API area belum memfilter `typeId` di server -> ambil semua lalu
     // disaring di sini (jumlah area sedikit, tanpa pagination)
