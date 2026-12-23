@@ -224,13 +224,6 @@
   }
 }
 
-// tablet: 2 bulan berdampingan -> label harga sedikit dikecilkan
-@include media-breakpoint-between(md, lg) {
-  .availability-calendar__day-price {
-    font-size: 0.5625rem;
-  }
-}
-
 // =====================================================================
 // About Us & Property Management: jarak sisi + tipografi mobile/tablet
 // =====================================================================
