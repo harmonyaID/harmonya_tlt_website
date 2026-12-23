@@ -12,8 +12,8 @@ import PropertyFormInquiry from '@/page/property/container/PropertyFormInquiry'
 import PropertyInfoWhyYouLoveThis from '@/page/property/component/PropertyInfoWhyYouLoveThis'
 import usePropertyAccommodation from '@/page/property/hook/usePropertyAccommodation'
 import PropertyVariantBooking from '@/page/propertyVariant/container/PropertyVariantBooking'
-import ValidImage from '@/component/general/ValidImage'
 import AvailabilityCalendar from '@/component/general/AvailabilityCalendar'
+import PropertyFloorPlan from '@/page/property/component/PropertyFloorPlan'
 import usePropertyAvailabilityCalendar from '@/page/property/hook/usePropertyAvailabilityCalendar'
 import usePropertyVariantAvailability from '@/page/property/hook/usePropertyVariantAvailability'
 import useLocationCoordinate from '@/hook/useLocationCoordinate.hook'
@@ -310,17 +310,13 @@ const PropertyDetail = ({
                                         <div id="property-floor-plan">
                                             <TitleSection title="Floor Plan" />
                                             {/*Floor Plan*/}
-                                            <div className="w-100 h-320-px position-relative overflow-hidden">
-                                                <ValidImage
-                                                    src={floorplanImage}
-                                                    alt={
-                                                        detail.nickname ||
-                                                        'The Lembongan'
-                                                    }
-                                                    fill
-                                                    className="w-100 h-auto object-fit-cover position-relative"
-                                                />
-                                            </div>
+                                            <PropertyFloorPlan
+                                                src={floorplanImage}
+                                                alt={
+                                                    detail.nickname ||
+                                                    'The Lembongan'
+                                                }
+                                            />
                                         </div>
                                     </>
                                 ) : null}
