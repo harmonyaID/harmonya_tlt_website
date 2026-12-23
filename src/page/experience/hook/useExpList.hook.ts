@@ -52,6 +52,14 @@ const useExpListHook = ({
         })
     }
 
+    // gabung filter baru ke search, kembali ke page 1, lalu fetch
+    const _handleSearch = (passSearch: any = {}) => {
+        const newState = { ...search, ...passSearch, page: 1 }
+
+        setSearch(newState)
+        _handleGet(newState)
+    }
+
     useEffect(() => {
         if (isAutoGet) _handleGet(search)
     }, [])
@@ -62,6 +70,7 @@ const useExpListHook = ({
         isLoading,
         pagination,
         _handleChangePage,
+        _handleSearch,
     }
 }
 
