@@ -34,7 +34,7 @@ import {
     PROPERTY_PATH,
     STAY_PATH,
 } from '@/config/pagePath.config'
-import { getListExpArea } from '@/service/api/experience.api'
+import { getListExpArea, getListExpTypes } from '@/service/api/experience.api'
 import { isSuccess } from '@/helper/base/condition.helper'
 import { useEffect, useState } from 'react'
 import PropertySectionTab from '@/common/dataFeature/tab/PropertySectionTab'
@@ -42,15 +42,27 @@ import { stripHtml } from '@/helper/string.helper'
 
 const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
     const [otherAreas, setOtherAreas] = useState([])
+    const [typeEat, setTypeEat] = useState<any>()
 
-    const _handleGetOtherArea = () => {
+    const _handleGetOtherArea = (typeId: number) => {
         getListExpArea({
             isRandom: 1,
             limit: 4,
             page: 1,
+            experienceTypeId: typeId,
         }).then((res) => {
             if (isSuccess(res)) {
                 setOtherAreas(res.result)
+            }
+        })
+    }
+
+    const _handleGetType = () => {
+        getListExpTypes({
+            search: 'eat',
+        }).then((res) => {
+            if (isSuccess(res)) {
+                setTypeEat(res.result?.[0])
             }
         })
     }
@@ -66,10 +78,17 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
             show: true,
         },
     ]
+
     // console.log(detail?.seo?.slug, detail?.experienceSection1)
     useEffect(() => {
-        _handleGetOtherArea()
+        _handleGetType()
     }, [])
+
+    useEffect(() => {
+        if (typeEat) {
+            _handleGetOtherArea(typeEat?.id)
+        }
+    }, [typeEat])
 
     return (
         <>
