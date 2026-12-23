@@ -41,6 +41,7 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
         instagram = '',
         website = '',
         tags = [],
+        contactInfo = {},
     } = content || {}
 
     // tag yang punya nama saja; kosong -> blok tag tidak ditampilkan
@@ -122,11 +123,15 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
 
                                 <ContactInformation
                                     label="Whatsapp"
-                                    value={whatsapp || '-'}
+                                    value={
+                                        contactInfo && contactInfo?.whatsapp
+                                            ? contactInfo.whatsapp
+                                            : '-'
+                                    }
                                     className="mb-3"
                                     href={
-                                        whatsapp
-                                            ? `https://wa.me/${whatsapp}`
+                                        contactInfo && contactInfo.whatsapp
+                                            ? `https://wa.me/${contactInfo.whatsapp}`
                                             : '#'
                                     }
                                 />
