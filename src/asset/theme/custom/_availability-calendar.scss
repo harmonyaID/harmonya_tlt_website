@@ -39,7 +39,8 @@
         }
 
         &.is-mobile-only {
-            @include media-breakpoint-up(md) {
+            // bulan kedua tampil mulai xl (1200px)
+            @include media-breakpoint-up(xl) {
                 visibility: hidden;
             }
         }
