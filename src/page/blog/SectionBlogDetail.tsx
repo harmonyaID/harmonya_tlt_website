@@ -110,14 +110,14 @@ const SectionBlogDetail = ({ detail = {} }: { detail?: any }) => {
                         </>
                     ) : null}
 
-                    {detail?.excerpt ? (
-                        <SectionContent>
-                            <RenderHtml
-                                className="render-content"
-                                html={detail.excerpt}
-                            />
-                        </SectionContent>
-                    ) : null}
+                    {/*{detail?.excerpt ? (*/}
+                    {/*    <SectionContent>*/}
+                    {/*        <RenderHtml*/}
+                    {/*            className="render-content"*/}
+                    {/*            html={detail.excerpt}*/}
+                    {/*        />*/}
+                    {/*    </SectionContent>*/}
+                    {/*) : null}*/}
 
                     {detail?.content ? (
                         <>

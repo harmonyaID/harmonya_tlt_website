@@ -14,6 +14,7 @@ import PropertyFormInquiry from '@/page/property/container/PropertyFormInquiry'
 import PropertyInfoWhyYouLoveThis from '@/page/property/component/PropertyInfoWhyYouLoveThis'
 import PropertyVariantBooking from '@/page/propertyVariant/container/PropertyVariantBooking'
 import AvailabilityCalendar from '@/component/general/AvailabilityCalendar'
+import PropertyFloorPlan from '@/page/property/component/PropertyFloorPlan'
 import usePropertyAvailabilityCalendar from '@/page/property/hook/usePropertyAvailabilityCalendar'
 import useLocationCoordinate from '@/hook/useLocationCoordinate.hook'
 import PropertySectionTab from '@/common/dataFeature/tab/PropertySectionTab'
@@ -220,17 +221,13 @@ const PropertyVariantDetail = ({
                                         <div id="property-floor-plan">
                                             <TitleSection title="Floor Plan" />
                                             {/*Floor Plan*/}
-                                            <div className="w-100 h-320-px position-relative overflow-hidden">
-                                                <Image
-                                                    src={floorplanImage}
-                                                    alt={
-                                                        detail.nickname ||
-                                                        'The Lembongan'
-                                                    }
-                                                    fill
-                                                    className="w-100 h-auto object-fit-cover position-relative"
-                                                />
-                                            </div>
+                                            <PropertyFloorPlan
+                                                src={floorplanImage}
+                                                alt={
+                                                    detail.nickname ||
+                                                    'The Lembongan'
+                                                }
+                                            />
                                         </div>
                                     </>
                                 ) : null}
