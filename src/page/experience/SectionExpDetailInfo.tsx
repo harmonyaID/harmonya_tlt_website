@@ -41,6 +41,7 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
         instagram = '',
         website = '',
         tags = [],
+        contactInfo = {},
     } = content || {}
 
     // tag yang punya nama saja; kosong -> blok tag tidak ditampilkan
@@ -122,22 +123,34 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
 
                                 <ContactInformation
                                     label="Whatsapp"
-                                    value={whatsapp || '-'}
+                                    value={
+                                        contactInfo && contactInfo?.whatsapp
+                                            ? contactInfo.whatsapp
+                                            : '-'
+                                    }
                                     className="mb-3"
-                                    href={`https://wa.me/${whatsapp}`}
+                                    href={
+                                        contactInfo && contactInfo.whatsapp
+                                            ? `https://wa.me/${contactInfo.whatsapp}`
+                                            : '#'
+                                    }
                                 />
 
                                 <ContactInformation
                                     label="Instagram"
                                     value={instagram || '-'}
                                     className="mb-3"
-                                    href={`https://www.instagram.com/${instagram}`}
+                                    href={
+                                        instagram
+                                            ? `https://www.instagram.com/${instagram}`
+                                            : '#'
+                                    }
                                 />
 
                                 <ContactInformation
                                     label="Website"
                                     value={website || '-'}
-                                    href={website}
+                                    href={website || '#'}
                                 />
 
                                 {/*<ContactInformation*/}

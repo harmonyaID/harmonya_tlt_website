@@ -209,8 +209,9 @@ const AvailabilityCalendar: FC<AvailabilityCalendarProps> = ({
         return (
             <div
                 className={joinClassNameHelper(
-                    'col-md-6',
-                    position === 'second' ? 'd-none d-md-block' : '',
+                    // < 1200px cukup 1 bulan (label harga tidak berdempetan)
+                    'col-xl-6',
+                    position === 'second' ? 'd-none d-xl-block' : '',
                 )}>
                 <div className="availability-calendar__header">
                     <button
@@ -233,7 +234,7 @@ const AvailabilityCalendar: FC<AvailabilityCalendarProps> = ({
                         type="button"
                         className={joinClassNameHelper(
                             'availability-calendar__nav',
-                            // bulan pertama: next hanya tampil di mobile (bulan kedua di-hide)
+                            // bulan pertama: next hanya tampil < 1200px (bulan kedua di-hide)
                             position === 'second' ? '' : 'is-mobile-only',
                         )}
                         onClick={() => goMonth(1)}
