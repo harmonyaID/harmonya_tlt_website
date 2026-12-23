@@ -49,7 +49,7 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
         (tag: any) => tag?.name,
     )
 
-    console.log('content: ', content)
+    // console.log('content: ', content)
 
     return (
         <>
@@ -131,7 +131,7 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
                                     className="mb-3"
                                     href={
                                         contactInfo && contactInfo.whatsapp
-                                            ? `https://wa.me/${contactInfo.whatsapp}`
+                                            ? `https://wa.me/${contactInfo.whatsapp?.replace(/\D/g, '')}`
                                             : '#'
                                     }
                                 />
@@ -142,7 +142,7 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
                                     className="mb-3"
                                     href={
                                         instagram
-                                            ? `https://www.instagram.com/${instagram}`
+                                            ? `https://www.instagram.com/${instagram?.replace(/@/g, '')}`
                                             : '#'
                                     }
                                 />
