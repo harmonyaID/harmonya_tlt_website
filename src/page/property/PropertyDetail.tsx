@@ -12,8 +12,8 @@ import PropertyFormInquiry from '@/page/property/container/PropertyFormInquiry'
 import PropertyInfoWhyYouLoveThis from '@/page/property/component/PropertyInfoWhyYouLoveThis'
 import usePropertyAccommodation from '@/page/property/hook/usePropertyAccommodation'
 import PropertyVariantBooking from '@/page/propertyVariant/container/PropertyVariantBooking'
-import ValidImage from '@/component/general/ValidImage'
 import AvailabilityCalendar from '@/component/general/AvailabilityCalendar'
+import PropertyFloorPlan from '@/page/property/component/PropertyFloorPlan'
 import usePropertyAvailabilityCalendar from '@/page/property/hook/usePropertyAvailabilityCalendar'
 import usePropertyVariantAvailability from '@/page/property/hook/usePropertyVariantAvailability'
 import useLocationCoordinate from '@/hook/useLocationCoordinate.hook'
@@ -75,10 +75,14 @@ const PropertyDetail = ({
     // listing itu; property induk (tanpa guestyId) memakai accommodation
     // yang dipilih (default: yang pertama)
     const [availabilityVariantId, setAvailabilityVariantId] = useState('')
+    // urutan dari nomor unit (#1, #2, ...) sudah diatur di usePropertyAccommodation
+    const availabilityOptions = accommodations
     const availabilityVariant = detail?.guestyId
         ? null
-        : accommodations.find((a) => a.guestyId === availabilityVariantId) ||
-          accommodations[0] ||
+        : availabilityOptions.find(
+              (a) => a.guestyId === availabilityVariantId,
+          ) ||
+          availabilityOptions[0] ||
           null
     const availabilityGuestyId =
         detail?.guestyId || availabilityVariant?.guestyId || ''
@@ -306,17 +310,13 @@ const PropertyDetail = ({
                                         <div id="property-floor-plan">
                                             <TitleSection title="Floor Plan" />
                                             {/*Floor Plan*/}
-                                            <div className="w-100 h-320-px position-relative overflow-hidden">
-                                                <ValidImage
-                                                    src={floorplanImage}
-                                                    alt={
-                                                        detail.nickname ||
-                                                        'The Lembongan'
-                                                    }
-                                                    fill
-                                                    className="w-100 h-auto object-fit-cover position-relative"
-                                                />
-                                            </div>
+                                            <PropertyFloorPlan
+                                                src={floorplanImage}
+                                                alt={
+                                                    detail.nickname ||
+                                                    'The Lembongan'
+                                                }
+                                            />
                                         </div>
                                     </>
                                 ) : null}
@@ -326,10 +326,10 @@ const PropertyDetail = ({
                                     <TitleSection title="Availability" />
                                     {/*Availability*/}
                                     {!detail?.guestyId &&
-                                    accommodations.length > 1 ? (
-                                        <div className="d-md-none pb-4">
-                                            {/* mobile: nama accommodation
-                                                panjang -> dropdown */}
+                                    availabilityOptions.length > 1 ? (
+                                        <div className="pb-4">
+                                            {/* banyak accommodation -> dropdown
+                                                (badge terlalu memanjang) */}
                                             <select
                                                 className="form-select"
                                                 aria-label="Accommodation"
@@ -339,43 +339,16 @@ const PropertyDetail = ({
                                                         e.target.value,
                                                     )
                                                 }>
-                                                {accommodations.map((a) => (
-                                                    <option
-                                                        key={a.guestyId}
-                                                        value={a.guestyId}>
-                                                        {a.nickname}
-                                                    </option>
-                                                ))}
+                                                {availabilityOptions.map(
+                                                    (a) => (
+                                                        <option
+                                                            key={a.guestyId}
+                                                            value={a.guestyId}>
+                                                            {a.nickname}
+                                                        </option>
+                                                    ),
+                                                )}
                                             </select>
-                                        </div>
-                                    ) : null}
-                                    {!detail?.guestyId &&
-                                    accommodations.length > 1 ? (
-                                        <div className="d-none d-md-flex gap-2 flex-wrap pb-4">
-                                            {accommodations.map((a) => {
-                                                const isActive =
-                                                    a.guestyId ===
-                                                    availabilityGuestyId
-                                                return (
-                                                    <button
-                                                        key={a.guestyId}
-                                                        type="button"
-                                                        aria-pressed={isActive}
-                                                        onClick={() =>
-                                                            setAvailabilityVariantId(
-                                                                a.guestyId,
-                                                            )
-                                                        }
-                                                        className={
-                                                            'badge fs-14 border rounded-pill fw-300 px-3 py-2 ' +
-                                                            (isActive
-                                                                ? 'text-white border-primary bg-primary'
-                                                                : 'text-black bg-white')
-                                                        }>
-                                                        {a.nickname}
-                                                    </button>
-                                                )
-                                            })}
                                         </div>
                                     ) : null}
                                     <AvailabilityCalendar
