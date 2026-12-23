@@ -4,6 +4,28 @@ import { useEffect, useState } from 'react'
 import { getPropertyVariantList } from '@/service/api/propertyVariant.api'
 import { getListingGuestyV2 } from '@/service/api/guesty/guestyv2.api'
 
+// nomor unit dari nama: "Ocean Suite #12" -> 12, "Family Bungalow #4 & #5"
+// -> 4 (nomor pertama). Tanpa nomor -> taruh di akhir.
+const getUnitNumber = (name: string = '') => {
+    const match = String(name).match(/#\s*(\d+)/)
+    return match ? Number(match[1]) : Number.POSITIVE_INFINITY
+}
+
+// urut nomor unit; nomor sama / tanpa nomor -> nama A-Z (angka dibaca
+// sebagai angka: "Villa 2" sebelum "Villa 10")
+export const sortByUnitNumber = <T extends { nickname?: string }>(
+    list: T[] = [],
+) =>
+    [...list].sort((a, b) => {
+        const diff = getUnitNumber(a.nickname) - getUnitNumber(b.nickname)
+        if (diff) return diff > 0 ? 1 : -1
+        return String(a.nickname || '').localeCompare(
+            String(b.nickname || ''),
+            'en',
+            { sensitivity: 'base', numeric: true },
+        )
+    })
+
 const GUESTY_FIELDS =
     'nickname accommodates bedrooms bathrooms prices.basePrice prices.currency tags'
 
@@ -81,14 +103,9 @@ const usePropertyAccommodation = (propertyId?: string | number | null) => {
                 }
             })
 
-            // urut nama A-Z (tanpa beda huruf besar/kecil; angka dibaca
-            // sebagai angka: "Villa 2" sebelum "Villa 10")
-            return list.sort((a, b) =>
-                a.nickname.localeCompare(b.nickname, 'en', {
-                    sensitivity: 'base',
-                    numeric: true,
-                }),
-            )
+            // urut nomor unit (#1, #2, ... #12) -> dipakai bersama oleh
+            // Availability, list Accommodation & form booking
+            return sortByUnitNumber(list)
         }
 
         load()
