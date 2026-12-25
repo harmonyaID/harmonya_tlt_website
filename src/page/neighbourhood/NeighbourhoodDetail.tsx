@@ -335,7 +335,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                                 }>
                                                 <ValidImage
                                                     src={imgReelConfig(
-                                                        vm.thumbnsil || '',
+                                                        vm.thumbnail || '',
                                                     )}
                                                     alt={
                                                         vm?.name || 'Experience'
