@@ -50,6 +50,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
             limit: 4,
             page: 1,
             experienceTypeId: typeId,
+            excludeIds: detail?.id,
         }).then((res) => {
             if (isSuccess(res)) {
                 setOtherAreas(res.result)
@@ -335,7 +336,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                                 }>
                                                 <ValidImage
                                                     src={imgReelConfig(
-                                                        vm.thumbnsil || '',
+                                                        vm.thumbnail || '',
                                                     )}
                                                     alt={
                                                         vm?.name || 'Experience'
