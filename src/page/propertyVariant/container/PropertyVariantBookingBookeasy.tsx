@@ -17,6 +17,7 @@ import {
 import usePropertyVariantBookingBookeasy from '@/page/propertyVariant/hook/usePropertyVariantBookingBookeasy.hook'
 import LoadingSpinner from '@/component/loading/LoadingSpinner'
 import FormPhone from '@/component/form/FormPhone'
+import PropertyBookingActions from '@/page/propertyVariant/component/PropertyBookingActions'
 
 const LabelForm = ({ children }: { children?: ReactNode }) => (
     <p className="fs-14 text-neutral-500 mb-2 font-tt-drugs text-uppercase fw-500">
@@ -253,29 +254,9 @@ const PropertyVariantBookingBookeasy = ({
 
                 <hr />
 
-                <div className="row g-2">
-                    <div className="col-lg-6 col-md-12">
-                        <BtnPrimary
-                            type="button"
-                            className="rounded-pill w-100">
-                            <div className="hstack gap-2 align-items-center justify-content-center">
-                                <span> SHARE</span>
-                                <IconShare />
-                            </div>
-                        </BtnPrimary>
-                    </div>
-                    <div className="col-lg-6 col-md-12">
-                        <BtnPrimary
-                            type="button"
-                            className="rounded-pill w-100"
-                            isOutline>
-                            <div className="hstack gap-2 align-items-center justify-content-center">
-                                <IconMail />
-                                <span>ASK QUESTION</span>
-                            </div>
-                        </BtnPrimary>
-                    </div>
-                </div>
+                <PropertyBookingActions
+                    title={propertyVariant?.nickname || propertyVariant?.name}
+                />
             </div>
         </>
     )

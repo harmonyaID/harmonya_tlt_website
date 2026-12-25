@@ -26,9 +26,11 @@ export const currencyHelper = (
         return `IDR ${formatted} K`
     }
 
-    return new Intl.NumberFormat(locale ?? 'en-AU', {
+    const formatted = new Intl.NumberFormat(locale ?? 'en-AU', {
         style: 'currency',
         currency: 'AUD',
         maximumFractionDigits: maximumFractionDigits ?? 2,
     }).format(amount)
+
+    return formatted.replace(/\$/g, 'A$')
 }

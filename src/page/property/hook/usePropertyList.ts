@@ -19,7 +19,7 @@ const usePropertyList = () => {
         amenitiesId: '',
     })
 
-    const [isLoading, setIsLoading] = useState(false)
+    const [isLoading, setIsLoading] = useState(true)
 
     // true bila filter Type datang dari home (auto filter) -> dipakai auto scroll
     const [isPrefilled, setIsPrefilled] = useState(false)
@@ -33,7 +33,9 @@ const usePropertyList = () => {
         const { bathroom, bedroom, ...rest } = passSearch
         getPropertyList({
             ...rest,
-            ...(bathroom ? { bathroomMax: bathroom, bathroomMin: bathroom } : {}),
+            ...(bathroom
+                ? { bathroomMax: bathroom, bathroomMin: bathroom }
+                : {}),
             ...(bedroom ? { bedroomMax: bedroom, bedroomMin: bedroom } : {}),
             propertyTypeIds: Array.isArray(passSearch?.typeId)
                 ? passSearch.typeId

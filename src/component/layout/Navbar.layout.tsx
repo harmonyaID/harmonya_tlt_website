@@ -342,7 +342,7 @@ const MobilePromo = ({ item }: { item: any }) => {
                     tag="div"
                     className="nav-mobile-banner d-block">
                     <ValidImage
-                        src={promo.image}
+                        src={promo.image || ''}
                         alt={promo.label || promo.title || item.menuLabel}
                         className="object-fit-cover"
                         sizes="100vw"
