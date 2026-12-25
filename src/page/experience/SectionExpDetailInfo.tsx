@@ -1,3 +1,5 @@
+'use client'
+
 import RenderHtml from '@/component/general/RenderHtml'
 import joinClassNameHelper from '@/helper/joinClassName.helper'
 import ExpSlideImage from '@/page/experience/component/ExpSlideImage'
@@ -5,6 +7,9 @@ import ExpTagList from '@/page/experience/component/ExpTagList'
 import { BtnLinkBasic } from '@/component/general/Button'
 import * as vm from 'node:vm'
 import Link from 'next/link'
+import { MapPin } from 'feather-icons-react'
+import { URL_GOOGLE_MAPS_DIRECTION } from '@/config/url.config'
+import ValidImage from '@/component/general/ValidImage'
 
 const ContactInformation = ({
     label,
@@ -38,6 +43,7 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
         whatsapp,
         photos = [],
         mapLocationUrl,
+        mapImage,
         instagram = '',
         website = '',
         tags = [],
@@ -49,7 +55,7 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
         (tag: any) => tag?.name,
     )
 
-    // console.log('content: ', content)
+    console.log('content: ', content)
 
     return (
         <>
@@ -97,22 +103,43 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
 
                                 <hr />
 
-                                <RenderHtml
-                                    className="wp-font-tt-drugs fs-48 text-grey-200 pb-3"
-                                    html={'<h4>LOCATION</h4>'}
-                                />
-
-                                {mapLocationUrl ? (
-                                    <div className="w-100">
-                                        <iframe
-                                            src={mapLocationUrl}
-                                            loading="lazy"
-                                            width="100%"
-                                            height="392px"
-                                            className="exp-detail-map"
-                                        />
+                                <div>
+                                    <RenderHtml
+                                        className="wp-font-tt-drugs fs-48 text-grey-200 pb-3"
+                                        html={'<h4>LOCATION</h4>'}
+                                    />
+                                    {/*Location*/}
+                                    <div className="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-3">
+                                        <div className="hstack gap-2 align-items-start text-grey-300">
+                                            <MapPin
+                                                size="20"
+                                                className="flex-shrink-0 mt-1"
+                                            />
+                                            <p className="fs-20 mb-0">
+                                                {mapLocationUrl}
+                                            </p>
+                                        </div>
                                     </div>
-                                ) : null}
+
+                                    <div>
+                                        {mapImage ? (
+                                            <div
+                                                style={{
+                                                    height: '682px',
+                                                    width: '100%',
+                                                    position: 'relative',
+                                                    overflow: 'hidden',
+                                                }}>
+                                                <ValidImage
+                                                    src={mapImage || ''}
+                                                    alt="about home"
+                                                    fill
+                                                    className="object-fit-contain"
+                                                />
+                                            </div>
+                                        ) : null}
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div className="col-lg-4">
