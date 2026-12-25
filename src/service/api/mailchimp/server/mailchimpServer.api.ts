@@ -31,7 +31,6 @@ const getConfig = () => {
 // other value creates them as `pending` (Mailchimp sends a confirmation email).
 // Active subscribers are left unchanged; unsubscribed / archived contacts
 // always have to confirm again.
-// Returns whether the contact still has to confirm.
 export const subscribeNewsletter = async (email: string) => {
     const { apiKey, serverPrefix, audienceId } = getConfig()
     const statusIfNew =
@@ -76,9 +75,6 @@ export const subscribeNewsletter = async (email: string) => {
 
     const member = await putMember()
 
-    if (member?.status === 'subscribed') return { needsConfirmation: false }
-
-    if (member?.status !== 'pending') await putMember({ status: 'pending' })
-
-    return { needsConfirmation: true }
+    if (!['subscribed', 'pending'].includes(member?.status))
+        await putMember({ status: 'pending' })
 }

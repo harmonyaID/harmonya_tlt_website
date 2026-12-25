@@ -24,8 +24,8 @@ export const POST = async (request: Request) => {
     if (email.length > 254 || !EMAIL_PATTERN.test(email)) return invalidEmail()
 
     try {
-        const { needsConfirmation } = await subscribeNewsletter(email)
-        return NextResponse.json({ success: true, needsConfirmation })
+        await subscribeNewsletter(email)
+        return NextResponse.json({ success: true })
     } catch (err: any) {
         if (err instanceof MailchimpInvalidEmailError) return invalidEmail()
 

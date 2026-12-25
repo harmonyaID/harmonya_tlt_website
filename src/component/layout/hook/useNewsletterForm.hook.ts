@@ -1,17 +1,34 @@
 'use client'
 
-import { SyntheticEvent, useState } from 'react'
+import { SyntheticEvent, useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { post } from '@/service/api/@config/configAxios'
 import notify from '@/helper/base/notify.helper'
+import { pushToDataLayer } from '@/helper/gtm.helper'
+import {
+    GTM_NEWSLETTER_FORM_BEGIN_SUBSCRIBE,
+    GTM_NEWSLETTER_FORM_SUBSCRIBED,
+} from '@/config/gtm.config'
+import { THANK_YOU_SUBSCRIBE } from '@/config/pagePath.config'
 
 const initForm = { email: '', contactNote: '' }
 
 const useNewsletterFormHook = () => {
+    const router = useRouter()
+
     const [formRequest, setFormRequest] = useState({ ...initForm })
     const [isLoading, setIsLoading] = useState<boolean>(false)
+    const isFillingForm = useRef<boolean>(false)
 
-    const _handleChange = (name: keyof typeof initForm, value: string) =>
+    // The email itself is never pushed to the data layer (personal data)
+    const _handleChange = (name: keyof typeof initForm, value: string) => {
+        if (name === 'email' && !isFillingForm.current) {
+            pushToDataLayer({ event: GTM_NEWSLETTER_FORM_BEGIN_SUBSCRIBE })
+            isFillingForm.current = true
+        }
+
         setFormRequest((prev) => ({ ...prev, [name]: value }))
+    }
 
     const _handleSubmit = (e: SyntheticEvent) => {
         e.preventDefault()
@@ -20,14 +37,10 @@ const useNewsletterFormHook = () => {
         setIsLoading(true)
         // longer than the server's own Mailchimp timeout (10s)
         post('/api/newsletter/subscribe', formRequest, { timeout: 15000 })
-            .then((res) => {
+            .then(() => {
+                pushToDataLayer({ event: GTM_NEWSLETTER_FORM_SUBSCRIBED })
                 setFormRequest({ ...initForm })
-                notify.success(
-                    res.data?.needsConfirmation
-                        ? 'Please check your inbox or spam folder to confirm your subscription.'
-                        : 'You are subscribed to our newsletter.',
-                    { title: 'Thank you!' },
-                )
+                router.push(THANK_YOU_SUBSCRIBE)
             })
             .catch((err: any) => {
                 notify.error(
@@ -37,6 +50,10 @@ const useNewsletterFormHook = () => {
             })
             .finally(() => setIsLoading(false))
     }
+
+    useEffect(() => {
+        router.prefetch(THANK_YOU_SUBSCRIBE)
+    }, [router])
 
     return { formRequest, isLoading, _handleChange, _handleSubmit }
 }

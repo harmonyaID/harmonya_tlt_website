@@ -50,6 +50,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
             limit: 4,
             page: 1,
             experienceTypeId: typeId,
+            excludeIds: detail?.id,
         }).then((res) => {
             if (isSuccess(res)) {
                 setOtherAreas(res.result)
