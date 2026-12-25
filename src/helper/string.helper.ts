@@ -3,5 +3,8 @@ export const stripHtml = (html?: string): string => {
         return null
     }
 
-    return html.replace(/<[^>]*>/g, '').trim()
+    return html
+        .replace(/<(h[1-6])\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '') // headings + their text
+        .replace(/<[^>]*>/g, '')
+        .trim()
 }
