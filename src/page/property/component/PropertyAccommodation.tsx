@@ -4,6 +4,7 @@ import PropertyAmities from '@/page/property/component/PropertyAmities'
 import IconPropertyBad from '@/component/icon/IconPropertyBad'
 import IconPropertyGuest from '@/component/icon/IconPropertyGuest'
 import { imgReelConfig } from '@/config/urlImage.config'
+import joinClassNameHelper from '@/helper/joinClassName.helper'
 import { slugify } from '@/helper/slugify.helper'
 import { PropertyAccommodationItem } from '@/page/property/hook/usePropertyAccommodation'
 
@@ -13,11 +14,18 @@ const formatPrice = (price?: number | null, currency?: string | null) => {
         return new Intl.NumberFormat('en-US', {
             style: 'currency',
             currency: currency || 'AUD',
+            // angka bulat tanpa ".00" supaya harga panjang tetap muat
+            ...(Number.isInteger(Number(price))
+                ? { minimumFractionDigits: 0, maximumFractionDigits: 0 }
+                : {}),
         }).format(Number(price))
     } catch {
         return String(price)
     }
 }
+
+// harga lebih panjang dari ini (mis. "IDR 12,500,000") -> font lebih kecil
+const LONG_PRICE_LENGTH = 10
 
 const PropertyAccommodation = ({
     list = [],
@@ -69,7 +77,7 @@ const PropertyAccommodation = ({
 
                             <div className="col-md-7">
                                 <div className="row g-3">
-                                    <div className="col-lg-7">
+                                    <div className="col-xl">
                                         <p className="fs-20 text-uppercase font-tt-drugs mb-3">
                                             {item.nickname}
                                         </p>
@@ -111,11 +119,18 @@ const PropertyAccommodation = ({
                                     </div>
 
                                     {price ? (
-                                        <div className="col-lg-5 text-lg-end">
+                                        <div className="col-xl-auto text-xl-end">
                                             <p className="fs-12 mb-1">
                                                 Starting From
                                             </p>
-                                            <p className="fs-32 font-tt-drugs mb-1">
+                                            <p
+                                                className={joinClassNameHelper(
+                                                    'font-tt-drugs mb-1 text-nowrap',
+                                                    price.length >
+                                                        LONG_PRICE_LENGTH
+                                                        ? 'fs-24'
+                                                        : 'fs-32',
+                                                )}>
                                                 {price}
                                             </p>
                                             <p className="fs-12 text-grey-100 mb-0">

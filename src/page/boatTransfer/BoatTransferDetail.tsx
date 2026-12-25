@@ -200,7 +200,7 @@ const BoatTransferDetail = ({ detail }: { detail: any }) => {
                                 src={detail?.mapImage || ''}
                                 alt="about home"
                                 fill
-                                className="object-fit-cover"
+                                className="object-fit-contain"
                             />
                         </div>
                     </div>

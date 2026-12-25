@@ -49,6 +49,11 @@ export const GTM_CONTACT_FORM_VIEW = 'contact.form.view'
 export const GTM_CONTACT_FORM_BEGIN_CONTACT = 'contact.form.begin.contact'
 export const GTM_CONTACT_FORM_CONTACTED = 'contact.form.contacted'
 
+// Newsletter Form (footer)
+export const GTM_NEWSLETTER_FORM_BEGIN_SUBSCRIBE =
+    'newsletter.form.begin.subscribe'
+export const GTM_NEWSLETTER_FORM_SUBSCRIBED = 'newsletter.form.subscribed'
+
 // Property management Form
 export const GTM_PROPERTY_MANAGEMENT_VIEW = 'property.management.view.'
 export const GTM_PROPERTY_MANAGEMENT_BEGIN = 'property.management.begin.'

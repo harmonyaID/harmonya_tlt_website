@@ -61,5 +61,6 @@ export const PAYMENT_PATH = '/payment'
 export const THANK_YOU_GUESTY = '/success/guesty'
 export const THANK_YOU_CONTACT = '/success/contact'
 export const THANK_YOU_PROPERTY_INQUIRY = '/success/property-inquiry'
+export const THANK_YOU_SUBSCRIBE = '/success/subscribe'
 
 export const NEIGHBOURHOOD = '/neighbourhood/'
