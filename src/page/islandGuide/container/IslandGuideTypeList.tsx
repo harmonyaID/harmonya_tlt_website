@@ -22,7 +22,7 @@ const IslandGuideTypeList = ({ list = [] }: { list?: any }) => {
 
                         const dataProps = {
                             title: vm.name || '',
-                            subTitle: '',
+                            subTitle: vm.excerpt || '',
                             description: vm.description || '',
                             link: slug ? pathname + '/' + slugify(slug) : '#',
                             image: vm.featuredImage || '',
