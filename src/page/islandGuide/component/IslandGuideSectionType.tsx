@@ -29,9 +29,11 @@ const BlockInfo = ({
                 <h5 className="fs-48 fw-light text-uppercase mb-2 text-grey-200 island-guide-title">
                     {title}
                 </h5>
-                {/*<p className="fs-24 mb-0 text-uppercase text-grey-200">*/}
-                {/*    {subTitle}*/}
-                {/*</p>*/}
+                {subTitle ? (
+                    <div className="fs-24 mb-0 font-tt-drugs text-uppercase text-grey-200">
+                        <RenderHtml html={subTitle} />
+                    </div>
+                ) : null}
             </div>
 
             {/*<p className="fs-20 fw-light mb-3 text-grey-400 mb-4">*/}

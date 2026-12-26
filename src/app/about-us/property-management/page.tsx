@@ -17,6 +17,7 @@ const AboutPropertyManagementPage = () => {
                     image: BGHero,
                 }}
             />
+            <title>The Lembongan Traveller | Property Management</title>
             <section className="container py-4">
                 <Breadcrumb />
             </section>
