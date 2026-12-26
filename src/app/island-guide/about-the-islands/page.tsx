@@ -2,6 +2,9 @@ import { getPageDetail } from '@/service/api/contentPage.api'
 import IslandGuideAboutTheIslandTemplate from '@/page/@template/IslandGuideAboutTheIslandTemplate'
 import { TEMPLATE_ISLAND_GUIDE_ABOUT_THE_ISLAND } from '@/config/pageTemplate.config'
 
+// Always render at request time so CMS updates show without a rebuild
+export const dynamic = 'force-dynamic'
+
 const IslandGuideAboutTheIsland = async ({
     params,
 }: {
