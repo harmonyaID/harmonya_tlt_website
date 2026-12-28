@@ -37,6 +37,7 @@ import {
 import { getListExpArea, getListExpTypes } from '@/service/api/experience.api'
 import { isSuccess } from '@/helper/base/condition.helper'
 import { useEffect, useState } from 'react'
+import NeighbourhoodMap from '@/page/neighbourhood/component/NeighbourhoodMap'
 import PropertySectionTab from '@/common/dataFeature/tab/PropertySectionTab'
 import { stripHtml } from '@/helper/string.helper'
 
@@ -153,13 +154,14 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                 </div>
             </div>
 
-            <div className="section-space-small mt-70">
-                <div
-                    style={{ height: '620px', width: 'auto' }}
-                    className="position-relative">
-                    <ValidImage alt="map" src={detail?.mapImage} fill />
+            {detail?.mapImage ? (
+                <div className="section-space-small mt-70">
+                    <NeighbourhoodMap
+                        src={detail.mapImage}
+                        title={detail?.name}
+                    />
                 </div>
-            </div>
+            ) : null}
 
             <div className="section-space-small" id="thingsToSeeAndDo">
                 <div className="container">
@@ -550,7 +552,8 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                         Explore further
                     </h1>
 
-                    <div className="row mt-70 g-5">
+                    <div
+                        className={`row mt-70 g-5 ${otherAreas?.length < 4 ? 'justify-content-center' : ''}`}>
                         {otherAreas?.map((vm, idx) => (
                             <div
                                 key={vm.id}
