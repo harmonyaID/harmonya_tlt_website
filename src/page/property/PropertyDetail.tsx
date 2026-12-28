@@ -531,7 +531,7 @@ const PropertyDetail = ({
                 </div>
             </section>
 
-            <PropertyThingsToExplore />
+            <PropertyThingsToExplore experiences={detail?.experiences} />
             <PropertyOther allSlug={allSlug} />
             <PropertyFormInquiry propertyId={id} property={detail} />
         </>
