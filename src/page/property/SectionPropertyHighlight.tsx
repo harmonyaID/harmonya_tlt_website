@@ -15,14 +15,14 @@ const SectionPropertyHighlight = ({ content = {} }: { content?: any }) => {
                             <div className="property-stay-highlight-banner position-relative w-100">
                                 <ValidImage
                                     src={content.backgroundImage || ''}
-                                    className="w-100 h-100 object-cover"
+                                    className="w-100 h-100 object-fit-cover"
                                     alt="villa stay"
                                     fill
                                 />
                             </div>
                         </div>
                         <div className="col-md-6">
-                            <div className="ps-md-5 ms-md-5">
+                            <div className="ps-md-3 ps-lg-5 ms-lg-5">
                                 <p className="fs-16 text-green-300">
                                     {content?.label || ''}
                                 </p>

@@ -30,7 +30,9 @@ const ThankYouPageTemplate = ({
                 <div className="">
                     <Image
                         src={imgLandscapeConfig(BGHero404)}
-                        className="h-100 thank-you-overlay"
+                        className="h-100 object-fit-cover thank-you-overlay"
+                        // section min. 90vh, foto 3:2 -> lebar foto 135vh di layar tegak
+                        sizes="(max-aspect-ratio: 3/2) 135vh, 100vw"
                         alt={
                             'The Lembongan Traveller - Your Guide to Nusa Lembongan'
                         }
@@ -38,25 +40,17 @@ const ThankYouPageTemplate = ({
                     />
                 </div>
 
-                <div className="top-0 position-absolute w-100 h-100 z-1 text-center">
-                    <div className="vstack w-100 h-100 gap-5 justify-content-center align-items-center">
-                        <h1
-                            className="font-tt-drugs text-white text-uppercase"
-                            style={{
-                                fontSize: '46px',
-                            }}>
+                <div className="thank-you-content text-center">
+                    <div className="vstack w-100 gap-5 justify-content-center align-items-center">
+                        <h1 className="thank-you-title font-tt-drugs text-white text-uppercase">
                             {title}
                         </h1>
 
-                        <div
-                            className="mx-auto"
-                            style={{
-                                width: '40%',
-                            }}>
+                        <div className="thank-you-desc mx-auto">
                             {description}
                         </div>
 
-                        <div className="hstack gap-3 justify-content-center text-uppercase">
+                        <div className="hstack flex-wrap gap-3 justify-content-center text-uppercase">
                             {button2 && (
                                 <BtnLinkBasic
                                     style={{
