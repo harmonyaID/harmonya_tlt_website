@@ -550,7 +550,8 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                         Explore further
                     </h1>
 
-                    <div className="row mt-70 g-5">
+                    <div
+                        className={`row mt-70 g-5 ${otherAreas?.length < 4 ? 'justify-content-center' : ''}`}>
                         {otherAreas?.map((vm, idx) => (
                             <div
                                 key={vm.id}
