@@ -57,7 +57,7 @@ const PropertyFormInquiry = ({
                                             <div className="flex-fill">
                                                 <FormInput
                                                     label="Email"
-                                                    placeholder="e.g jhondoe@gmail.com"
+                                                    placeholder="e.g johndoe@gmail.com"
                                                     name="email"
                                                     type="email"
                                                     required
