@@ -592,6 +592,23 @@ a {text-decoration: none;}
   position: relative;
   min-height: 90vh;
   width: 100%;
+
+  // tinggi mengikuti isi jika layar pendek; padding atas-bawah = ruang navbar
+  .thank-you-content {
+    position: relative;
+    z-index: 1;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 7rem 1rem;
+
+    // navbar desktop lebih tinggi (ada baris menu)
+    @media (min-width: 992px) { padding: 10rem 1rem; }
+  }
+
+  .thank-you-title { font-size: clamp(1.75rem, 1.2rem + 3vw, 46px); }
+
+  .thank-you-desc { width: min(100%, max(40%, 28rem)); }
 }
 
 .section-about-banner-reel {
@@ -605,6 +622,25 @@ a {text-decoration: none;}
 .property-stay-highlight-banner {
   height: 430px !important;
   width: 100%;
+
+  // tablet & mobile: tinggi mengikuti lebar kolom agar foto tidak terpotong banyak
+  @media (max-width: 991.98px) {
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+// Neighbourhood: peta selebar layar, tinggi mengikuti rasio asli peta
+.neighbourhood-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2880 / 935;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  cursor: zoom-in;
 }
 
 @import 'base/_typography';

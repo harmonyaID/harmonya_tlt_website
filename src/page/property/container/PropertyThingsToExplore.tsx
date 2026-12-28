@@ -1,52 +1,131 @@
 'use client'
-import useExpAreaListHook from '@/page/experience/hook/useExpAreaList.hook'
+import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import type { Swiper as SwiperType } from 'swiper'
 import { BtnBasic, CodeIconArrow } from '@/component/general/Button'
-import Image from 'next/image'
 import { imgReelConfig } from '@/config/urlImage.config'
 import { WrapImageHoverOverlay } from '@/component/general/WrapImage'
-import { useRef } from 'react'
-import type { Swiper as SwiperType } from 'swiper'
-import IconPropertyBad from '@/component/icon/IconPropertyBad'
-import Link from 'next/link'
 import canonicalURLHelper from '@/helper/canonicalURL.helper'
-import { countTotalBeds } from '@/helper/count.helper'
-import IconPropertyGuest from '@/component/icon/IconPropertyGuest'
-import PropertyAmities from '@/page/property/component/PropertyAmities'
-import IconPropertyEat from '@/component/icon/IconPropertyEat'
-import IconPropertyPool from '@/component/icon/IconPropertyPool'
-import { BadgeTag } from '@/component/general/Badge'
+import { slugify } from '@/helper/slugify.helper'
 import SwipeSlideBanner from '@/component/swiperSlide/SwipeSlideBanner'
-import RenderHtml from '@/component/general/RenderHtml'
-import useExpListHook from '@/page/experience/hook/useExpList.hook'
 import ValidImage from '@/component/general/ValidImage'
+import {
+    getListExpArea,
+    getListExperiences,
+    getListExpTypes,
+} from '@/service/api/experience.api'
 
-const PropertyThingsToExplore = () => {
+// Swiper loop butuh slide >= ceil(slidesPerView) + 1 (3.5 -> 5);
+// kalau kurang -> "Swiper Loop Warning" & slider macet, jadi pakai rewind
+const MIN_LOOP_SLIDES = 5
+
+type ExpRouteData = {
+    // id experience -> id area (response property belum membawa `area`)
+    expArea: Record<string, string>
+    // id area -> seo.slug area ("MUSHROOM &  SANDY BAY" -> "mushroom-and-sandy-bay")
+    areaSlug: Record<string, string>
+    // id type -> seo.slug type (cadangan bila `type.seo` tidak ada)
+    typeSlug: Record<string, string>
+}
+
+const EMPTY_ROUTE_DATA: ExpRouteData = {
+    expArea: {},
+    areaSlug: {},
+    typeSlug: {},
+}
+
+// diambil sekali (3 request kecil) lalu dipakai ulang antar halaman
+let routeDataCache: Promise<ExpRouteData> | null = null
+const loadRouteData = () => {
+    if (!routeDataCache) {
+        routeDataCache = Promise.all([
+            getListExperiences({ limit: 0 }, 'tcThingsToExploreExp'),
+            getListExpArea({ limit: 0 }, 'tcThingsToExploreArea'),
+            getListExpTypes({ limit: 50, page: 1 }),
+        ])
+            .then(([exps, areas, types]: any[]) => {
+                const data: ExpRouteData = {
+                    expArea: {},
+                    areaSlug: {},
+                    typeSlug: {},
+                }
+                ;(exps?.result || []).forEach((e: any) => {
+                    if (e?.id && e?.area?.id)
+                        data.expArea[String(e.id)] = String(e.area.id)
+                })
+                ;(areas?.result || []).forEach((a: any) => {
+                    if (a?.id && a?.seo?.slug)
+                        data.areaSlug[String(a.id)] = a.seo.slug
+                })
+                ;(types?.result || []).forEach((t: any) => {
+                    if (t?.id && t?.seo?.slug)
+                        data.typeSlug[String(t.id)] = t.seo.slug
+                })
+                return data
+            })
+            .catch(() => {
+                routeDataCache = null
+                return EMPTY_ROUTE_DATA
+            })
+    }
+    return routeDataCache
+}
+
+// URL detail experience:
+// 1. seo.canonicalUrl bila ada
+// 2. susun: /experience/{type}/{area}/{slug}
+//    contoh: /experience/play/padel/jungle-padel-lembongan
+const experienceHref = (vm: any, route: ExpRouteData) => {
+    const { slug = '', canonicalUrl = '' } = vm?.seo || {}
+    if (canonicalUrl) return canonicalURLHelper(canonicalUrl)
+    if (!slug) return '#'
+
+    const typeSlug =
+        vm?.type?.seo?.slug ||
+        route.typeSlug[String(vm?.type?.id)] ||
+        slugify(vm?.type?.name || '')
+
+    const areaId = vm?.area?.id || route.expArea[String(vm?.id)]
+    const areaSlug =
+        vm?.area?.seo?.slug ||
+        (areaId ? route.areaSlug[String(areaId)] : '') ||
+        slugify(vm?.area?.name || '')
+
+    return ['/experience', typeSlug, areaSlug, slug].filter(Boolean).join('/')
+}
+
+/**
+ * Things to Explore: experience yang dipilih untuk property ini
+ * (`experiences` dari response detail property). Kosong -> tidak tampil.
+ */
+const PropertyThingsToExplore = ({
+    experiences = [],
+}: {
+    experiences?: any[]
+}) => {
     const swiperRef = useRef<SwiperType | null>(null)
 
-    // const { list, isLoading, pagination, _handleChangePage } =
-    //     useExpAreaListHook({
-    //         configSearch: {
-    //             // search: 'play',
-    //             typeId: 2,
-    //         },
-    //     })
+    const list = (Array.isArray(experiences) ? experiences : []).filter(
+        (vm) => vm && vm.isActive !== false,
+    )
+    const hasList = list.length > 0
 
-    // Swiper loop butuh slide >= ceil(slidesPerView) + 1 (3.5 -> 5);
-    // kalau kurang -> "Swiper Loop Warning" & slider macet, jadi pakai rewind
-    const MIN_LOOP_SLIDES = 5
+    const [routeData, setRouteData] = useState<ExpRouteData>(EMPTY_ROUTE_DATA)
 
-    const { list } = useExpListHook({
-        configSearch: {
-            typeId: 1,
-            limit: 20,
-        },
-    })
-
-    const playList = (list || []).filter((vm) => vm?.type?.name === 'Play')
+    useEffect(() => {
+        if (!hasList) return
+        let isActive = true
+        loadRouteData().then((data) => {
+            if (isActive) setRouteData(data)
+        })
+        return () => {
+            isActive = false
+        }
+    }, [hasList])
 
     return (
         <>
-            {list && list.length > 0 ? (
+            {hasList ? (
                 <section className="section-space-small bg-neutral-100">
                     <div className="container">
                         <div className="row gy-3 mb-4">
@@ -58,10 +137,10 @@ const PropertyThingsToExplore = () => {
                         </div>
 
                         <SwipeSlideBanner
-                            items={playList}
+                            items={list}
                             isNavigation={false}
                             swiperConfig={
-                                playList.length >= MIN_LOOP_SLIDES
+                                list.length >= MIN_LOOP_SLIDES
                                     ? { loop: true }
                                     : { rewind: true }
                             }
@@ -72,14 +151,13 @@ const PropertyThingsToExplore = () => {
                                 1200: { slidesPerView: 3.5, spaceBetween: 24 },
                             }}
                             contentElement={(dataElement: any) => {
-                                const { seo = {} } = dataElement
-
                                 return (
                                     <>
                                         <Link
                                             className="w-100 vstack gap-3 text-grey-200 wp-hover-image overflow-hidden property-card-slider"
-                                            href={canonicalURLHelper(
-                                                seo?.canonicalUrl,
+                                            href={experienceHref(
+                                                dataElement,
+                                                routeData,
                                             )}>
                                             <WrapImageHoverOverlay
                                                 className="banner"
@@ -93,25 +171,13 @@ const PropertyThingsToExplore = () => {
                                                         </BtnBasic>
                                                     </div>
                                                 }>
-                                                {/*<Image*/}
-                                                {/*    src={imgReelConfig(*/}
-                                                {/*        dataElement?.thumbnail,*/}
-                                                {/*    )}*/}
-                                                {/*    alt={*/}
-                                                {/*        dataElement.name ||*/}
-                                                {/*        'Area Play'*/}
-                                                {/*    }*/}
-                                                {/*    fill*/}
-                                                {/*    className="object-fit-cover"*/}
-                                                {/*/>*/}
-
                                                 <ValidImage
                                                     src={imgReelConfig(
                                                         dataElement?.thumbnail,
                                                     )}
                                                     alt={
                                                         dataElement.name ||
-                                                        'Area Play'
+                                                        'Things to explore'
                                                     }
                                                     fill
                                                     className="object-fit-cover"
@@ -123,17 +189,6 @@ const PropertyThingsToExplore = () => {
                                                     <p className="fs-20 mb-0 font-tt-drugs">
                                                         {dataElement.name}
                                                     </p>
-
-                                                    {/*<p className="fs-14 mb-0">*/}
-                                                    {/*    {*/}
-                                                    {/*        dataElement.description*/}
-                                                    {/*    }*/}
-                                                    {/*</p>*/}
-                                                    <RenderHtml
-                                                        html={
-                                                            dataElement.description
-                                                        }
-                                                    />
                                                 </div>
                                             </div>
                                         </Link>
@@ -141,51 +196,6 @@ const PropertyThingsToExplore = () => {
                                 )
                             }}
                         />
-
-                        {/*{!isLoading ? (*/}
-                        {/*    <div className="row pt-5 pb-4">*/}
-                        {/*        {list*/}
-                        {/*            ?.filter((vm) => vm?.type?.id === 2)*/}
-                        {/*            .map((vm, index) => {*/}
-                        {/*                return (*/}
-                        {/*                    <div*/}
-                        {/*                        className="col-md-4 col-lg-3"*/}
-                        {/*                        key={index}>*/}
-                        {/*                        <WrapImageHoverOverlay*/}
-                        {/*                            className="section-blog-banner-reel"*/}
-                        {/*                            contentOverlay={*/}
-                        {/*                                <div className="h-100 w-100 d-flex justify-content-center align-items-center">*/}
-                        {/*                                    <BtnBasic className="btn-outline-white rounded-pill">*/}
-                        {/*                                        <div className="hstack align-items-center gap-1">*/}
-                        {/*                                            Explore{' '}*/}
-                        {/*                                            <CodeIconArrow />*/}
-                        {/*                                        </div>*/}
-                        {/*                                    </BtnBasic>*/}
-                        {/*                                </div>*/}
-                        {/*                            }>*/}
-                        {/*                            <Image*/}
-                        {/*                                src={imgReelConfig(*/}
-                        {/*                                    vm?.banner,*/}
-                        {/*                                )}*/}
-                        {/*                                alt={*/}
-                        {/*                                    vm.name ||*/}
-                        {/*                                    'Area Paly'*/}
-                        {/*                                }*/}
-                        {/*                                fill*/}
-                        {/*                                className="object-fit-cover"*/}
-                        {/*                            />*/}
-                        {/*                        </WrapImageHoverOverlay>*/}
-
-                        {/*                        <div className="pt-3">*/}
-                        {/*                            <p className="font-tt-drugs mb-0 fs-32 text-white text-center fw-light">*/}
-                        {/*                                {vm.name}*/}
-                        {/*                            </p>*/}
-                        {/*                        </div>*/}
-                        {/*                    </div>*/}
-                        {/*                )*/}
-                        {/*            })}*/}
-                        {/*    </div>*/}
-                        {/*) : null}*/}
                     </div>
                 </section>
             ) : null}
