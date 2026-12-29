@@ -126,51 +126,55 @@ const BoatTransferDetail = ({ detail }: { detail: any }) => {
 
             <section className=" font-tt-drugs">
                 <div className="container">
-                    <SectionTitle className=" text-uppercase fs-32 fw-light mb-5">
-                        Price
-                    </SectionTitle>
+                    {detail?.customInformations?.length ? (
+                        <SectionTitle className=" text-uppercase fs-32 fw-light mb-5">
+                            Price
+                        </SectionTitle>
+                    ) : null}
 
                     {detail?.promoPhotos?.length > 0 && (
-                        <div className="boat-transfer-banner-sm">
-                            <ValidImage
-                                src={imgReelConfig(
-                                    detail?.promoPhotos?.[0]?.file,
-                                )}
-                                alt="about home"
-                                fill
-                                priority
-                                className="object-fit-cover"
-                            />
+                        <>
+                            <div className="boat-transfer-banner-sm">
+                                <ValidImage
+                                    src={imgReelConfig(
+                                        detail?.promoPhotos?.[0]?.file,
+                                    )}
+                                    alt="about home"
+                                    fill
+                                    priority
+                                    className="object-fit-cover"
+                                />
 
-                            {/*<div className="px-50 position-relative d-flex flex-column justify-content-center align-items-end h-100 text-white">*/}
-                            {/*    <div>*/}
-                            {/*        <div className="vstack gap-1">*/}
-                            {/*            <div className="discount hstack align-items-end  font-tt-drugs">*/}
-                            {/*                <h1 className="mb-0 p-0">20</h1>*/}
-                            {/*                <div className="vstack justify-content-end">*/}
-                            {/*                    <h4 className="mb-0 p-0 fw-bold">*/}
-                            {/*                        % OFF*/}
-                            {/*                    </h4>*/}
-                            {/*                    <p className="mb-0 p-0">*/}
-                            {/*                        BOAT TRANSFER*/}
-                            {/*                    </p>*/}
-                            {/*                </div>*/}
-                            {/*            </div>*/}
+                                {/*<div className="px-50 position-relative d-flex flex-column justify-content-center align-items-end h-100 text-white">*/}
+                                {/*    <div>*/}
+                                {/*        <div className="vstack gap-1">*/}
+                                {/*            <div className="discount hstack align-items-end  font-tt-drugs">*/}
+                                {/*                <h1 className="mb-0 p-0">20</h1>*/}
+                                {/*                <div className="vstack justify-content-end">*/}
+                                {/*                    <h4 className="mb-0 p-0 fw-bold">*/}
+                                {/*                        % OFF*/}
+                                {/*                    </h4>*/}
+                                {/*                    <p className="mb-0 p-0">*/}
+                                {/*                        BOAT TRANSFER*/}
+                                {/*                    </p>*/}
+                                {/*                </div>*/}
+                                {/*            </div>*/}
 
-                            {/*            <div className="bg-white bookings text-uppercase text-black px-3 py-2  font-tt-drugs">*/}
-                            {/*                With accommodation bookings*/}
-                            {/*            </div>*/}
+                                {/*            <div className="bg-white bookings text-uppercase text-black px-3 py-2  font-tt-drugs">*/}
+                                {/*                With accommodation bookings*/}
+                                {/*            </div>*/}
 
-                            {/*            <p className="mb-0 text-center exclude">*/}
-                            {/*                *exclude private boat transfers*/}
-                            {/*            </p>*/}
-                            {/*        </div>*/}
-                            {/*    </div>*/}
-                            {/*</div>*/}
-                        </div>
+                                {/*            <p className="mb-0 text-center exclude">*/}
+                                {/*                *exclude private boat transfers*/}
+                                {/*            </p>*/}
+                                {/*        </div>*/}
+                                {/*    </div>*/}
+                                {/*</div>*/}
+                            </div>
+                        </>
                     )}
 
-                    {detail?.customInformations && (
+                    {detail?.customInformations?.length ? (
                         <div className="row mt-70">
                             {detail?.customInformations?.map((info, index) => (
                                 <div className="col-md-6" key={index}>
@@ -178,7 +182,7 @@ const BoatTransferDetail = ({ detail }: { detail: any }) => {
                                 </div>
                             ))}
                         </div>
-                    )}
+                    ) : null}
                 </div>
             </section>
 

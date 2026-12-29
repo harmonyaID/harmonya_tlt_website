@@ -309,10 +309,9 @@ const usePaymentBook = () => {
         // Data tamu (nama, email, telepon) sengaja tidak dikirim.
         pushToDataLayer({
             event:
-                (booking.isPropertyVariant === false
+                booking.isPropertyVariant === false
                     ? GTM_PROPERTY_GUESTY_BOOKED
-                    : GTM_PROPERTY_VARIENAT_GUESTY_BOOKED) +
-                (booking.propertySlug || ''),
+                    : GTM_PROPERTY_VARIENAT_GUESTY_BOOKED,
             property: {
                 guestyId: booking.listingId,
                 name: booking.propertyName,
