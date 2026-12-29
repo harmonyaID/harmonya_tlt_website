@@ -92,7 +92,7 @@ const AboutUsMain = ({
                                                 )}
                                                 alt={dataElement.year}
                                                 fill
-                                                className="object-fit-cover"
+                                                className="object-fit-contain"
                                             />
                                         </WrapImageHoverOverlay>
                                     </Link>

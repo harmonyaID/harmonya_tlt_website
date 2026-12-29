@@ -9,19 +9,18 @@ export const GTM_BOAT_BOOKED = 'boat.booked.'
 export const GTM_PROPERTY_BOOKEASY_VIEW = 'property.bookeasy.view.'
 export const GTM_PROPERTY_BOOKEASY_BEGIN_BOOKING =
     'property.bookeasy.begin.booking.'
-export const GTM_PROPERTY_BOOKEASY_BOOKED = 'property.bookeasy.booked.'
+export const GTM_PROPERTY_BOOKEASY_BOOKED = 'property.bookeasy.booked'
 
 // Property Guesty
 export const GTM_PROPERTY_GUESTY_VIEW = 'property.guesty.view.'
 export const GTM_PROPERTY_GUESTY_BEGIN_BOOKING =
     'property.guesty.begin.booking.'
-export const GTM_PROPERTY_GUESTY_BOOKED = 'property.guesty.booked.'
+export const GTM_PROPERTY_GUESTY_BOOKED = 'purchase'
 
 export const GTM_PROPERTY_VARIENAT_GUESTY_VIEW = 'property.variant.guesty.view.'
 export const GTM_PROPERTY_VARIENAT_GUESTY_BEGIN_BOOKING =
     'property.variant.guesty.begin.booking.'
-export const GTM_PROPERTY_VARIENAT_GUESTY_BOOKED =
-    'property.variant.guesty.booked.'
+export const GTM_PROPERTY_VARIENAT_GUESTY_BOOKED = 'purchase'
 
 // Tahapan booking Guesty (setelah prefix property di atas, sebelum slug):
 //   property.guesty.<action>.<slug> / property.variant.guesty.<action>.<slug>
