@@ -121,9 +121,7 @@ const usePropertyVariantBookingBookeasy = (propertyVariant: any) => {
             .then((res) => {
                 if (isSuccess(res)) {
                     pushToDataLayer({
-                        event:
-                            GTM_PROPERTY_BOOKEASY_BOOKED +
-                            propertyVariant?.seo?.slug,
+                        event: GTM_PROPERTY_BOOKEASY_BOOKED,
                         property: propertyVariant,
                         form: formRequest,
                     })
