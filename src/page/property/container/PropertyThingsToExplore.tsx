@@ -9,6 +9,8 @@ import canonicalURLHelper from '@/helper/canonicalURL.helper'
 import { slugify } from '@/helper/slugify.helper'
 import SwipeSlideBanner from '@/component/swiperSlide/SwipeSlideBanner'
 import ValidImage from '@/component/general/ValidImage'
+import IconArrowLeft from '@/component/icon/IconArrowLeft'
+import IconArrowRight from '@/component/icon/IconArrowRight'
 import {
     getListExpArea,
     getListExperiences,
@@ -128,12 +130,34 @@ const PropertyThingsToExplore = ({
             {hasList ? (
                 <section className="section-space-small bg-neutral-100">
                     <div className="container">
-                        <div className="row gy-3 mb-4">
-                            <div className="col-md-6">
-                                <p className="fs-40 text-grey-200 font-tt-drugs fs-48 fw-400 mb-0">
-                                    THINGS TO EXPLORE
-                                </p>
-                            </div>
+                        {/* judul + tombol geser sejajar */}
+                        <div className="hstack justify-content-between align-items-center gap-3 mb-4">
+                            <p className="fs-40 text-grey-200 font-tt-drugs fs-48 fw-400 mb-0">
+                                THINGS TO EXPLORE
+                            </p>
+
+                            {list.length > 1 ? (
+                                <div className="hstack gap-3 flex-shrink-0">
+                                    <button
+                                        type="button"
+                                        aria-label="Previous"
+                                        onClick={() =>
+                                            swiperRef.current?.slidePrev()
+                                        }
+                                        className="box-40 p-0 bg-transparent border-gray-200 border rounded-circle d-flex justify-content-center align-items-center text-grey-200">
+                                        <IconArrowLeft />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        aria-label="Next"
+                                        onClick={() =>
+                                            swiperRef.current?.slideNext()
+                                        }
+                                        className="box-40 p-0 bg-transparent border-gray-200 border rounded-circle d-flex justify-content-center align-items-center text-grey-200">
+                                        <IconArrowRight />
+                                    </button>
+                                </div>
+                            ) : null}
                         </div>
 
                         <SwipeSlideBanner

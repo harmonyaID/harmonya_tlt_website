@@ -64,7 +64,7 @@ const PropertyManagementForm = ({ content = {} }: { content?: any }) => {
                                         <div className="col-md-6">
                                             <FormInput
                                                 label="Email"
-                                                placeholder="e.g john@gmail.com"
+                                                placeholder="e.g johndoe@gmail.com"
                                                 name="email"
                                                 type="email"
                                                 required
