@@ -7,47 +7,38 @@ import IconIG from '@/asset/image/footer/footer-icon-ig.svg'
 import IconFB from '@/asset/image/footer/footer-icon-fb.svg'
 import IconTiktok from '@/asset/image/footer/footer-icon-tiktok.svg'
 import IconYoutube from '@/asset/image/footer/footer-icon-youtube.svg'
-import {
-    ABOUT_US_PATH,
-    BLOG_PATH,
-    BOAT_TRANSFERS_PATH,
-    COMMUNITY_PATH,
-    CONTACT_PATH,
-    CONTACT_US_PATH,
-    COPYRIGHT_AND_LEGAL_NOTICE_PATH,
-    EXPERIENCE_PATH,
-    FAQ_PATH,
-    HOME_PATH,
-    ISLAND_GUIDE_PATH,
-    OFFER_PATH,
-    PRESS_AND_MEDIA_PATH,
-    PRIVACY_POLICY_PATH,
-    PROPERTY_PATH,
-    STAY_PATH,
-    TERMS_AND_CONDITION_PATH,
-    VILLA_MANAGEMENT_PATH,
-} from '@/config/pagePath.config'
-import {
-    ABOUT_US_MENU,
-    BLOG_MENU,
-    BOAT_TRANSFERS_MENU,
-    CONTACT_MENU,
-    EXPERIENCE_MENU,
-    FAQ_MENU,
-    ISLAND_GUIDE_MENU,
-    PRESS_AND_MEDIA_MENU,
-    PRIVACY_POLICY_MENU,
-    STAY_MENU,
-    TERMS_AND_CONDITION_MENU,
-} from '@/config/pageMenu.config'
+import { HOME_PATH } from '@/config/pagePath.config'
 import WhatsAppChat from '@/component/general/WhatsappChat'
 import useWebInformation from '@/hook/useWebInformation.hook'
-import { formatPhoneNumberIntl } from 'react-phone-number-input'
+import useMenuFooter from '@/hook/useMenuFooter.hook'
 
-const shapeMenu = (name: string, href: any = '#') => ({
-    name,
-    href,
-})
+const isExternalUrl = (url: string = '') => /^(https?:)?\/\//i.test(url)
+
+// Jumlah kolom placeholder selama menu dimuat, supaya layout tidak loncat
+const PLACEHOLDER_COLUMNS = 2
+
+const FooterMenuLink = ({
+    url,
+    label,
+    className,
+}: {
+    url: string
+    label: string
+    className: string
+}) =>
+    isExternalUrl(url) ? (
+        <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={className}>
+            {label}
+        </a>
+    ) : (
+        <Link href={url} className={className}>
+            {label}
+        </Link>
+    )
 
 const iconMap = {
     youtube: IconYoutube,
@@ -59,31 +50,7 @@ const iconMap = {
 const FooterLayout = () => {
     const { __webInformation } = useWebInformation()
 
-    const listMenusOne = [
-        shapeMenu(ABOUT_US_MENU, ABOUT_US_PATH),
-        shapeMenu(STAY_MENU, STAY_PATH),
-        shapeMenu(BOAT_TRANSFERS_MENU, BOAT_TRANSFERS_PATH),
-        shapeMenu(EXPERIENCE_MENU, EXPERIENCE_PATH),
-        shapeMenu(ISLAND_GUIDE_MENU, ISLAND_GUIDE_PATH),
-        shapeMenu(PRESS_AND_MEDIA_MENU, PRESS_AND_MEDIA_PATH),
-        shapeMenu(CONTACT_MENU, CONTACT_PATH),
-
-        // Old
-        // shapeMenu('PROPERTIES', PROPERTY_PATH),
-        // shapeMenu('OFFERS', OFFER_PATH),
-        // shapeMenu('VILLA MANAGEMENT', VILLA_MANAGEMENT_PATH),
-        // shapeMenu('COMMUNITY', COMMUNITY_PATH),
-        // shapeMenu('BLOG', BLOG_PATH),
-        // shapeMenu('CONTACT US', CONTACT_US_PATH),
-    ]
-
-    const listMenusTwo = [
-        shapeMenu(BLOG_MENU, BLOG_PATH),
-        shapeMenu(FAQ_MENU, FAQ_PATH),
-        shapeMenu(TERMS_AND_CONDITION_MENU, TERMS_AND_CONDITION_PATH),
-        shapeMenu(PRIVACY_POLICY_MENU, PRIVACY_POLICY_PATH),
-        // shapeMenu('COPYRIGHT & LEGAL NOTICE', COPYRIGHT_AND_LEGAL_NOTICE_PATH),
-    ]
+    const { columns: menuColumns, isLoaded: isMenuLoaded } = useMenuFooter()
 
     return (
         <>
@@ -118,32 +85,34 @@ const FooterLayout = () => {
                             {/*    </div>*/}
                             {/*</div>*/}
 
-                            <div className="col-lg">
-                                <ul className="list-unstyled list-group gap-2">
-                                    {listMenusOne.map((menu, index) => (
-                                        <li key={index}>
-                                            <Link
-                                                className="text-white font-tt-drugs"
-                                                href={menu.href}>
-                                                {menu.name}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                            <div className="col-lg">
-                                <ul className="list-unstyled list-group gap-2">
-                                    {listMenusTwo.map((menu, index) => (
-                                        <li key={index}>
-                                            <Link
-                                                className="text-white"
-                                                href={menu.href}>
-                                                {menu.name}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
+                            {isMenuLoaded
+                                ? menuColumns.map((column, colIdx) => (
+                                      <div
+                                          className="col-lg"
+                                          key={column.id ?? colIdx}>
+                                          <ul className="list-unstyled list-group gap-2">
+                                              {column.links.map((link: any) => (
+                                                  <li key={link.id}>
+                                                      <FooterMenuLink
+                                                          url={link.menuUrl}
+                                                          label={link.menuLabel}
+                                                          className={`text-white text-uppercase${colIdx === 0 ? ' font-tt-drugs' : ''}`}
+                                                      />
+                                                  </li>
+                                              ))}
+                                          </ul>
+                                      </div>
+                                  ))
+                                : Array.from({
+                                      length: PLACEHOLDER_COLUMNS,
+                                  }).map((_, idx) => (
+                                      <div
+                                          className="col-lg"
+                                          aria-hidden="true"
+                                          key={`placeholder-${idx}`}
+                                      />
+                                  ))}
+
                             <div className="col-lg">
                                 <div className="vstack gap-3">
                                     {__webInformation?.emails?.map(

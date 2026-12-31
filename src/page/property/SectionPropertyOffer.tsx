@@ -33,11 +33,13 @@ const SectionPropertyOffer = ({
                     </SectionTitle>
 
                     {!isEmpty(list) ? (
-                        <div className="row gx-4">
+                        <div className="row gx-4 gx-lg-5 gy-5">
                             {list?.map((vm: any, index) => {
                                 const { seo = {} } = vm
                                 return (
-                                    <div className="col-md-6" key={index}>
+                                    <div
+                                        className="col-md-6 d-flex flex-column"
+                                        key={vm?.id ?? index}>
                                         <WrapImageHoverOverlay className="h-320-px w-100">
                                             <ValidImage
                                                 // src={vm.image}
@@ -60,13 +62,18 @@ const SectionPropertyOffer = ({
                                             className="mb-3 text-grey-400 fs-13"
                                         />
 
-                                        <BtnLinkBasic
-                                            href={canonicalURLHelper(
-                                                seo?.canonicalUrl || '#',
-                                            )}
-                                            className="rounded-pill btn-outline-grey-100 mt-4">
-                                            <BtnIcon>EXPLORE DETAILS</BtnIcon>
-                                        </BtnLinkBasic>
+                                        {/* mt-auto: tombol sejajar di bawah walau panjang teks berbeda */}
+                                        <div className="mt-auto pt-4">
+                                            <BtnLinkBasic
+                                                href={canonicalURLHelper(
+                                                    seo?.canonicalUrl || '#',
+                                                )}
+                                                className="rounded-pill btn-outline-grey-100">
+                                                <BtnIcon>
+                                                    EXPLORE DETAILS
+                                                </BtnIcon>
+                                            </BtnLinkBasic>
+                                        </div>
                                     </div>
                                 )
                             })}
