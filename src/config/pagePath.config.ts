@@ -27,7 +27,7 @@ export const PRESS_AND_MEDIA_PATH = '/press-and-media'
 
 export const ABOUT_PATH = '/about'
 
-export const CONTACT_PATH = '/contact'
+export const CONTACT_PATH = '/contact-us'
 
 export const SEARCH_PATH = '/search'
 
@@ -51,7 +51,7 @@ export const ABOUT_PROPERTY_MANAGEMENT_PATH = '/about-us/property-management'
 export const ABOUT_HOLIDAY_BOOKING_PATH = '/about-us/holiday-booking'
 
 // Offer's
-export const OFFER_PATH = '/offer'
+export const OFFER_PATH = '/offers'
 export const OFFER_SLUG_PATH = '/offer/'
 
 // Thank You
