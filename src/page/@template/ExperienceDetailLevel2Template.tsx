@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation'
 import NavbarLayout from '@/component/layout/Navbar.layout'
 import Breadcrumb from '@/component/general/Breadcrumb'
 import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterStatic.layout'
@@ -20,11 +21,19 @@ const ExperienceDetailLevel2Template = async ({
 
     const { name, banner, id, type, featuredImage, seo = {} } = areaDetail || {}
 
+    // area Eat (Jungutbatu, dst.) hanya berisi restaurant, area Play/Wellness
+    // hanya aktivitas. Dibuka lewat type yang salah, mis.
+    // /experience/play/jungutbatu -> kembali ke /experience/play
+    const isEatArea = String(type?.name || '').toLowerCase() === 'eat'
+    const isEatUrl = String(allSlug?.[1] || '').toLowerCase() === 'eat'
+
+    if (id && type?.id && isEatArea !== isEatUrl) {
+        redirect(`/${allSlug[0]}/${allSlug[1]}`)
+    }
+
     // judul section hanya untuk type Eat (dari type area, atau slug type di
     // URL /experience/eat/<area>); type lain tanpa judul
-    const isEat =
-        String(type?.name || '').toLowerCase() === 'eat' ||
-        String(allSlug?.[1] || '').toLowerCase() === 'eat'
+    const isEat = isEatArea || isEatUrl
 
     return (
         <>
