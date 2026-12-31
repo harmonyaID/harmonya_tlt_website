@@ -215,6 +215,26 @@ a {text-decoration: none;}
   width: fit-content;
 }
 
+// badge dengan nama panjang: teks turun baris, tidak keluar layar
+.badge.badge-wrap {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  line-height: 1.2;
+  border-radius: 1.25rem;
+}
+
+// tablet ke atas: card sempit -> nama panjang dipotong "..."
+@media (min-width: 768px) {
+  .badge.badge-wrap.badge-truncate-md {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 .img-cover-general {
   object-fit: cover;
   position: relative !important;
