@@ -7,6 +7,7 @@ import {
     getListExpArea,
     getListExperiences,
 } from '@/service/api/experience.api'
+import { withAreaSlug } from '@/helper/experienceArea.helper'
 import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
 import SectionHeroHalfScreen from '@/component/general/SectionHeroHalfScreen'
 
@@ -15,19 +16,6 @@ interface PageProps {
         slug: string
     }>
 }
-
-// response detail area belum membawa `area` di tiap experience -> dilengkapi
-// slug area aslinya: "utopia-catamaran" -> "ocean-adventure"
-const withAreaSlug = (items: any, exps: any[], areas: any[]) =>
-    (Array.isArray(items) ? items : []).map((vm: any) => {
-        const areaId = exps.find((e) => String(e?.id) === String(vm?.id))?.area
-            ?.id
-        const area = areaId
-            ? areas.find((a) => String(a?.id) === String(areaId))
-            : null
-
-        return { ...vm, areaSlug: area?.seo?.slug || '' }
-    })
 
 const NeigbourhoodPage = async ({ params }: PageProps) => {
     const { slug } = await params

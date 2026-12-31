@@ -1,12 +1,43 @@
-import { redirect } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import NavbarLayout from '@/component/layout/Navbar.layout'
 import Breadcrumb from '@/component/general/Breadcrumb'
 import FooterNewsLatterStaticLayout from '@/component/layout/FooterNewsLatterStatic.layout'
 import FooterLayout from '@/component/layout/Footer.layout'
 import SectionHeroSecondSmall from '@/component/general/SectionHeroSecondSmall'
-import { getDetailExpArea } from '@/service/api/experience.api'
+import {
+    getDetailExpAreaStrict,
+    getDetailExperienceStrict,
+    getListExpAreaStrict,
+    getListExpTypesStrict,
+} from '@/service/api/experience.api'
 import ExpMainList from '@/page/experience/container/ExpMainList'
 import SEOBasicGeneral from '@/component/seo/SEOBasicGeneral'
+
+// URL lama tanpa area: /experience/eat/amara
+// -> /experience/eat/jungutbatu/amara
+// bukan area & bukan experience -> 404
+const redirectOldExperienceUrl = async (slug: string, pageSlug: string) => {
+    const experience = (await getDetailExperienceStrict(slug))?.result
+    if (!experience?.id) notFound()
+
+    const { area, type } = experience
+    // experience belum punya area di CMS -> tidak ada URL tujuan
+    if (!area?.id) return
+
+    const [areas, types] = await Promise.all([
+        getListExpAreaStrict({ limit: 0 }),
+        getListExpTypesStrict({ limit: 50, page: 1 }),
+    ])
+    const findSlug = (list: any, id: any) =>
+        (list?.result || []).find((vm: any) => String(vm?.id) === String(id))
+            ?.seo?.slug
+
+    const areaSlug = findSlug(areas, area.id)
+    const typeSlug = findSlug(types, type?.id)
+
+    if (areaSlug && typeSlug)
+        redirect(`/${pageSlug}/${typeSlug}/${areaSlug}/${slug}`)
+}
 
 const ExperienceDetailLevel2Template = async ({
     slug,
@@ -15,9 +46,11 @@ const ExperienceDetailLevel2Template = async ({
     slug: string
     allSlug?: any
 }) => {
-    const areaDetail = await getDetailExpArea(slug, 'tcGetDetailExpArea').then(
+    const areaDetail = await getDetailExpAreaStrict(slug).then(
         (res) => res?.result || {},
     )
+
+    if (!areaDetail?.id) await redirectOldExperienceUrl(slug, allSlug[0])
 
     const { name, banner, id, type, featuredImage, seo = {} } = areaDetail || {}
 

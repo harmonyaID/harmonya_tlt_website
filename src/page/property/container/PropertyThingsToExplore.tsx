@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import Link from 'next/link'
 import type { Swiper as SwiperType } from 'swiper'
 import { BtnBasic, CodeIconArrow } from '@/component/general/Button'
@@ -11,87 +11,23 @@ import SwipeSlideBanner from '@/component/swiperSlide/SwipeSlideBanner'
 import ValidImage from '@/component/general/ValidImage'
 import IconArrowLeft from '@/component/icon/IconArrowLeft'
 import IconArrowRight from '@/component/icon/IconArrowRight'
-import {
-    getListExpArea,
-    getListExperiences,
-    getListExpTypes,
-} from '@/service/api/experience.api'
 
 // Swiper loop butuh slide >= ceil(slidesPerView) + 1 (3.5 -> 5);
 // kalau kurang -> "Swiper Loop Warning" & slider macet, jadi pakai rewind
 const MIN_LOOP_SLIDES = 5
 
-type ExpRouteData = {
-    // id experience -> id area (response property belum membawa `area`)
-    expArea: Record<string, string>
-    // id area -> seo.slug area ("MUSHROOM &  SANDY BAY" -> "mushroom-and-sandy-bay")
-    areaSlug: Record<string, string>
-    // id type -> seo.slug type (cadangan bila `type.seo` tidak ada)
-    typeSlug: Record<string, string>
-}
-
-const EMPTY_ROUTE_DATA: ExpRouteData = {
-    expArea: {},
-    areaSlug: {},
-    typeSlug: {},
-}
-
-// diambil sekali (3 request kecil) lalu dipakai ulang antar halaman
-let routeDataCache: Promise<ExpRouteData> | null = null
-const loadRouteData = () => {
-    if (!routeDataCache) {
-        routeDataCache = Promise.all([
-            getListExperiences({ limit: 0 }, 'tcThingsToExploreExp'),
-            getListExpArea({ limit: 0 }, 'tcThingsToExploreArea'),
-            getListExpTypes({ limit: 50, page: 1 }),
-        ])
-            .then(([exps, areas, types]: any[]) => {
-                const data: ExpRouteData = {
-                    expArea: {},
-                    areaSlug: {},
-                    typeSlug: {},
-                }
-                ;(exps?.result || []).forEach((e: any) => {
-                    if (e?.id && e?.area?.id)
-                        data.expArea[String(e.id)] = String(e.area.id)
-                })
-                ;(areas?.result || []).forEach((a: any) => {
-                    if (a?.id && a?.seo?.slug)
-                        data.areaSlug[String(a.id)] = a.seo.slug
-                })
-                ;(types?.result || []).forEach((t: any) => {
-                    if (t?.id && t?.seo?.slug)
-                        data.typeSlug[String(t.id)] = t.seo.slug
-                })
-                return data
-            })
-            .catch(() => {
-                routeDataCache = null
-                return EMPTY_ROUTE_DATA
-            })
-    }
-    return routeDataCache
-}
-
 // URL detail experience:
 // 1. seo.canonicalUrl bila ada
 // 2. susun: /experience/{type}/{area}/{slug}
 //    contoh: /experience/play/padel/jungle-padel-lembongan
-const experienceHref = (vm: any, route: ExpRouteData) => {
+//    `areaSlug` dilengkapi di server (lihat PropertyDetailTemplate)
+const experienceHref = (vm: any) => {
     const { slug = '', canonicalUrl = '' } = vm?.seo || {}
     if (canonicalUrl) return canonicalURLHelper(canonicalUrl)
     if (!slug) return '#'
 
-    const typeSlug =
-        vm?.type?.seo?.slug ||
-        route.typeSlug[String(vm?.type?.id)] ||
-        slugify(vm?.type?.name || '')
-
-    const areaId = vm?.area?.id || route.expArea[String(vm?.id)]
-    const areaSlug =
-        vm?.area?.seo?.slug ||
-        (areaId ? route.areaSlug[String(areaId)] : '') ||
-        slugify(vm?.area?.name || '')
+    const typeSlug = vm?.type?.seo?.slug || slugify(vm?.type?.name || '')
+    const areaSlug = vm?.areaSlug || ''
 
     return ['/experience', typeSlug, areaSlug, slug].filter(Boolean).join('/')
 }
@@ -111,19 +47,6 @@ const PropertyThingsToExplore = ({
         (vm) => vm && vm.isActive !== false,
     )
     const hasList = list.length > 0
-
-    const [routeData, setRouteData] = useState<ExpRouteData>(EMPTY_ROUTE_DATA)
-
-    useEffect(() => {
-        if (!hasList) return
-        let isActive = true
-        loadRouteData().then((data) => {
-            if (isActive) setRouteData(data)
-        })
-        return () => {
-            isActive = false
-        }
-    }, [hasList])
 
     return (
         <>
@@ -179,10 +102,7 @@ const PropertyThingsToExplore = ({
                                     <>
                                         <Link
                                             className="w-100 vstack gap-3 text-grey-200 wp-hover-image overflow-hidden property-card-slider"
-                                            href={experienceHref(
-                                                dataElement,
-                                                routeData,
-                                            )}>
+                                            href={experienceHref(dataElement)}>
                                             <WrapImageHoverOverlay
                                                 className="banner"
                                                 contentOverlay={
