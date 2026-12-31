@@ -27,7 +27,7 @@ export const PRESS_AND_MEDIA_PATH = '/press-and-media'
 
 export const ABOUT_PATH = '/about'
 
-export const CONTACT_PATH = '/contact'
+export const CONTACT_PATH = '/contact-us'
 
 export const SEARCH_PATH = '/search'
 
