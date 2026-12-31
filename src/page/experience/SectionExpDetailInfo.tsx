@@ -55,7 +55,7 @@ const SectionExpDetailInfo = ({ content = {} }: { content?: any }) => {
         (tag: any) => tag?.name,
     )
 
-    console.log('content: ', content)
+    // console.log('content: ', content)
 
     return (
         <>

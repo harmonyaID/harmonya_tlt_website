@@ -70,14 +70,14 @@ const BoatTransferMain = ({
         <>
             <section className="section-space-small">
                 <div className="container">
-                    <div className="row mb-90">
+                    <div className="row gy-3 gy-md-0 mb-90">
                         <div className="col-md-7">
                             <SectionTitle className="font-tt-drugs text-uppercase fw-light">
                                 {SECTION2.title}
                             </SectionTitle>
                         </div>
 
-                        <div className="col-md-4 offset-1">
+                        <div className="col-md-4 offset-md-1">
                             <p className="font-tt-drugs">{SECTION2.subTitle}</p>
                         </div>
                     </div>
@@ -126,14 +126,14 @@ const BoatTransferMain = ({
                 className="section-space-small bg-neutral-100"
                 id="private-charter">
                 <div className="container">
-                    <div className="row">
+                    <div className="row gy-3 gy-md-0">
                         <div className="col-md-7">
                             <SectionTitle className="font-tt-drugs text-uppercase fw-light">
                                 {SECTION3.title}
                             </SectionTitle>
                         </div>
 
-                        <div className="col-md-4 offset-1">
+                        <div className="col-md-4 offset-md-1">
                             <p className="font-tt-drugs">{SECTION3.subTitle}</p>
                         </div>
                     </div>
