@@ -81,7 +81,7 @@ const SectionBlogHero = ({
                                     {blog.categories?.map((cat) => (
                                         <div
                                             key={cat.id}
-                                            className="badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2"
+                                            className="badge badge-wrap fs-14 width-fit-content fw-300 px-3 mb-2"
                                             style={{
                                                 border: '1px solid #ffff',
                                                 color: '#ffff',

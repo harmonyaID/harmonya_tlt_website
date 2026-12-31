@@ -9,6 +9,7 @@ import {
 import RenderHtml from '@/component/general/RenderHtml'
 import { imgLandscapeConfig } from '@/config/urlImage.config'
 import ValidImage from '@/component/general/ValidImage'
+import { OFFER_PATH } from '@/config/pagePath.config'
 
 const SectionHomeBook = ({
     items = [],
@@ -68,7 +69,7 @@ const SectionHomeBook = ({
                                                                 '1rem 1.5rem',
                                                         }}
                                                         href={
-                                                            seo?.canonicalUrl ||
+                                                            `${OFFER_PATH}/${vm?.seo?.slug}` ||
                                                             '#'
                                                         }>
                                                         Take me back

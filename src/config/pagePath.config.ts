@@ -51,7 +51,7 @@ export const ABOUT_PROPERTY_MANAGEMENT_PATH = '/about-us/property-management'
 export const ABOUT_HOLIDAY_BOOKING_PATH = '/about-us/holiday-booking'
 
 // Offer's
-export const OFFER_PATH = '/offer'
+export const OFFER_PATH = '/offers'
 export const OFFER_SLUG_PATH = '/offer/'
 
 // Thank You

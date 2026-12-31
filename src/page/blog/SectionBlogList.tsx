@@ -35,15 +35,14 @@ const CategoryBadge = ({
     <div
         title={title}
         className={joinClassNameHelper(
-            'badge fs-14 width-fit-content rounded-pill fw-300 px-3 mb-2',
-            truncate ? 'text-truncate' : '',
+            'badge badge-wrap fs-14 width-fit-content fw-300 px-3 mb-2',
+            truncate ? 'badge-truncate-md' : '',
         )}
         style={{
             background: '#EBF7F6',
             border: '1px solid #98C9C9',
             color: '#555555',
             minWidth: 0,
-            maxWidth: truncate ? 140 : undefined,
             flexShrink: truncate ? 1 : 0,
         }}>
         {children}
@@ -94,7 +93,7 @@ const SectionBlogList = () => {
                                 }}
                                 onClick={() => _handleChangeCategory(cat.id)}
                                 className={joinClassNameHelper(
-                                    'badge fs-16 border rounded-pill fw-300 width-fit-content',
+                                    'badge badge-wrap fs-16 border fw-300 width-fit-content',
                                     search?.categoryIds === cat.id
                                         ? 'text-white border-primary bg-primary'
                                         : 'text-black bg-white',
