@@ -32,6 +32,9 @@ type BreadcrumbProps = {
     isLabelHome?: boolean
 }
 
+// path tanpa halaman sendiri -> tampil sebagai teks, bukan link
+const NO_PAGE_PATHS = ['/boats']
+
 function formatSegment(segment: string) {
     return decodeURIComponent(segment)
         .replace(/-/g, ' ')
@@ -68,7 +71,8 @@ export default function Breadcrumb({
         const isLast = index === segments.length - 1
         // segment terakhir pakai `title` kalau disediakan, sisanya auto-format dari URL
         const label = isLast && title ? title : formatSegment(segment)
-        return { href, label, isLast }
+        const isLink = !isLast && !NO_PAGE_PATHS.includes(href)
+        return { href, label, isLink }
     })
 
     const olClassName =
@@ -87,7 +91,7 @@ export default function Breadcrumb({
                     </li>
                 ) : null}
 
-                {crumbs.map(({ href, label, isLast }) => (
+                {crumbs.map(({ href, label, isLink }) => (
                     <Fragment key={href}>
                         {/*<li*/}
                         {/*    // aria-hidden="true"*/}
@@ -95,16 +99,16 @@ export default function Breadcrumb({
                         {/*    /*/}
                         {/*</li>*/}
                         <li className="breadcrumb-item" aria-current="page">
-                            {isLast ? (
-                                <span className="text-gray-300 font-medium">
-                                    {label}
-                                </span>
-                            ) : (
+                            {isLink ? (
                                 <Link
                                     href={href}
                                     className="text-gray-300 transition-colors">
                                     {label}
                                 </Link>
+                            ) : (
+                                <span className="text-gray-300 font-medium">
+                                    {label}
+                                </span>
                             )}
                         </li>
                     </Fragment>

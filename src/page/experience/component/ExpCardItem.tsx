@@ -15,11 +15,11 @@ const ExpCardItem = ({
     pathname: string
 }) => {
     const { slug } = vm?.seo || {}
-    const { name } = vm?.area || {}
+    const { name, seo } = vm?.area || {}
 
     const href =
-        slug && name
-            ? pathname + '/' + slugify(name) + '/' + slug
+        seo && name
+            ? pathname + '/' + seo?.slug + '/' + slug
             : slug
               ? pathname + '/' + slug
               : '#'

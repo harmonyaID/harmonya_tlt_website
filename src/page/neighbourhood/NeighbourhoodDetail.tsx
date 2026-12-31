@@ -205,7 +205,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                     '/' +
                                     vm?.type?.seo?.slug +
                                     '/' +
-                                    detail?.seo?.slug +
+                                    (vm?.areaSlug || detail?.seo?.slug) +
                                     '/' +
                                     vm?.seo?.slug
 
@@ -309,7 +309,7 @@ const NeighbourhoodDetail = ({ detail }: { detail: any }) => {
                                     '/' +
                                     vm?.type?.seo?.slug +
                                     '/' +
-                                    detail?.seo?.slug +
+                                    (vm?.areaSlug || detail?.seo?.slug) +
                                     '/' +
                                     vm?.seo?.slug
 

@@ -1,6 +1,8 @@
 import {
     _shapeMethodGet,
     _shapeMethodGetSearch,
+    _shapeMethodGetSearchStrict,
+    _shapeMethodGetStrict,
 } from '@/service/api/@config/configAPIPublic'
 import { queryFilter } from '@/service/api/@config/configAxios'
 import {
@@ -65,3 +67,17 @@ export const getDetailExpArea = async (
     slug?: string,
     tc = 'tcSrvContentExpAreaDetail',
 ) => await _shapeMethodGet(SrvContentExpAreaDetail(slug), tc)
+
+// Versi strict (SSR): null = data memang tidak ada,
+// throw ApiUnavailableError = API gagal (lihat _shapeMethodGetStrict)
+export const getDetailExpAreaStrict = (slug: string) =>
+    _shapeMethodGetStrict(SrvContentExpAreaDetail(slug))
+
+export const getDetailExperienceStrict = (slug: string) =>
+    _shapeMethodGetStrict(SrvContentExpDetail(slug))
+
+export const getListExpAreaStrict = (formSearch: object) =>
+    _shapeMethodGetSearchStrict(SrvContentExpArea, formSearch)
+
+export const getListExpTypesStrict = (formSearch: object) =>
+    _shapeMethodGetSearchStrict(SrvContentExpType, formSearch)
